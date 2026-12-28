@@ -59,7 +59,7 @@
       <figure class="s-portrait"><img :src="profile.portrait" alt="Portrait of Ali Haider" width="810" height="1080" loading="lazy" /></figure>
       <div>
         <h2 id="s-about" class="mono s-h">05 — The Person</h2>
-        <p class="display s-big">Enterprise engineer, <span class="serif-italic">product founder.</span></p>
+        <p class="display s-big">Product founder, <span class="serif-italic">enterprise engineer.</span></p>
         <p v-for="(line, i) in story" :key="i" class="s-soft">{{ line }}</p>
       </div>
     </section>

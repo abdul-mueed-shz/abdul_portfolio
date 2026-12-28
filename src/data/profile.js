@@ -34,8 +34,8 @@ export const contactLinks = [
 /** Concise, first-person story used by Chapter 05 and the static portfolio. */
 export const story = [
   'I started in enterprise frontend engineering: large Angular applications where real-time data, security and test discipline are not optional.',
-  'At ibex I built and maintained the Angular frontend of the workspace 5,000+ support agents use to answer chat, social and voice conversations from one screen.',
-  'Alongside that work I took whole products from idea to launch: Raahee, with its client, and TheXperto. I also co-founded Intevo, where I build the interfaces of products such as Intevo Pulse.',
+  'Today I am a co-founder of Intevo, the company behind Intevo Pulse: AI voice agents that answer and place business calls. I build its interfaces, including the dashboard where clients monitor live calls.',
+  'At ibex I built and maintained the Angular frontend of the workspace 5,000+ support agents use for chat, social and voice. I also took Raahee, with its client, and TheXperto from idea to launch.',
   'I care about the space between an idea and a working product: the structure, the motion and the details that make software feel considered.'
 ]
 
@@ -48,23 +48,23 @@ export const expertise = {
 }
 
 /**
- * Timeline. ibex ran May 2023 — Oct 2026 (confirmed by Ali, Dec 2026). Intevo's start (Sep 2025) and every
+ * Timeline, most recent first: current work, then by end date. ibex ran May 2023 — Oct 2026 (confirmed by Ali, Dec 2026). Intevo's start (Sep 2025) and every
  * other date match the PDF resume; change both together.
  */
 export const experience = [
-  {
-    id: 'ibex',
-    period: 'May 2023 — Oct 2026',
-    role: 'Analyst Software Engineer',
-    org: 'ibex',
-    note: 'Angular frontend of a contact-center workspace; attendance and access-control portal; analytics dashboards; HR portal.'
-  },
   {
     id: 'intevo',
     period: 'Sep 2025 — Present',
     role: 'Co-Founder',
     org: 'Intevo',
     note: 'Product and technology engineering company. Frontend engineering, product building and interface development, including the Intevo Pulse interfaces and the Intevo company site.'
+  },
+  {
+    id: 'ibex',
+    period: 'May 2023 — Oct 2026',
+    role: 'Analyst Software Engineer',
+    org: 'ibex',
+    note: 'Angular frontend of a contact-center workspace; attendance and access-control portal; analytics dashboards; HR portal.'
   },
   {
     id: 'freelance',

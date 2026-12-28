@@ -95,7 +95,7 @@
       </figure>
       <div class="person-text">
         <p class="mono kicker">05 — The Person</p>
-        <h2 id="person-title" class="display person-title">Enterprise engineer,<br /><span class="serif-italic">product founder.</span></h2>
+        <h2 id="person-title" class="display person-title">Product founder,<br /><span class="serif-italic">enterprise engineer.</span></h2>
         <p v-for="(line, i) in personStory" :key="i">{{ line }}</p>
         <a class="certs-link ink-link" href="#/glance">See {{ certifications.length }} certifications →</a>
       </div>

@@ -314,7 +314,7 @@ export const projectById = id => projects.find(p => p.id === id)
  * Recruiter view: the facts a hiring manager needs in under a minute. Every line is from the resume.
  */
 export const atAGlance = {
-  headline: 'Frontend-focused full-stack engineer — Angular, Next.js & TypeScript',
+  headline: 'Frontend-focused full-stack engineer',
   facts: [
     { label: 'Experience', value: '~4 years of professional software engineering' },
     { label: 'Currently', value: 'Co-Founder of Intevo, the company behind Intevo Pulse' },

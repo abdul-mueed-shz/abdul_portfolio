@@ -1,8 +1,11 @@
 <template>
   <section class="glance glass" :aria-labelledby="`${uid}-title`">
     <div class="g-top">
+      <span class="g-face"><img :src="profile.portrait" alt="Portrait of Ali Haider" width="810" height="1080" loading="lazy" decoding="async" /></span>
+      <div>
       <p class="mono g-kicker">At a glance — for recruiters</p>
       <h2 :id="`${uid}-title`" class="g-title">{{ atAGlance.headline }}</h2>
+      </div>
     </div>
     <dl class="g-facts">
       <div v-for="f in atAGlance.facts" :key="f.label">
@@ -50,6 +53,9 @@ defineProps({ uid: { type: String, default: 'glance' } })
 
 <style scoped>
 .glance { display: grid; gap: 22px; padding: clamp(20px, 2.4vw, 32px); }
+.g-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
+.g-face { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: #ecdcc2; box-shadow: 0 0 0 1px var(--gold); }
+.g-face img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 0%; filter: sepia(0.28) contrast(1.04); mix-blend-mode: multiply; transform: scale(2.2); transform-origin: 54% 5%; }
 .g-kicker { color: var(--gold); margin-bottom: 10px; }
 .g-title { font-size: var(--step-2); font-stretch: 112%; font-weight: 300; line-height: 1.1; }
 .g-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 0; }

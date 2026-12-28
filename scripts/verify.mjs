@@ -104,13 +104,13 @@ try {
     await scrollToProgress(page, 0.57)
     await settle(page, 0.57, 1500)
     const screens = (await diag(page)).projectScreen
-    const target = screens.find(s => s.id === 'raahee')
+    const target = screens.find(s => s.id === 'agent-workspace')
     if (mobile) await page.touchscreen.tap(target.x, target.y)
     else { await page.mouse.move(target.x, target.y); await wait(400); await page.mouse.click(target.x, target.y) }
-    await page.waitForFunction(() => location.hash === '#/work/raahee', { timeout: 8000 }).catch(() => {})
+    await page.waitForFunction(() => location.hash === '#/work/agent-workspace', { timeout: 8000 }).catch(() => {})
     await page.waitForSelector('.case h1', { timeout: 8000 }).catch(() => {})
     const caseTitle = await page.$eval('.case h1', e => e.textContent).catch(() => null)
-    check(`${name}: tapping/clicking an exhibit opens its case study`, caseTitle === 'Raahee', `hash ${await page.evaluate(() => location.hash)}`)
+    check(`${name}: tapping/clicking an exhibit opens its case study`, caseTitle === 'Agent Workspace', `hash ${await page.evaluate(() => location.hash)}`)
     await wait(1400)
     await page.screenshot({ path: `${OUT}/frames/${name}-case-study.png` })
     await page.click('.case .back')

@@ -340,6 +340,9 @@ export class Environment {
     // Environment lighting
     this.scene.environment = P > 0.55 ? this.envBright.texture : this.envDark.texture
     this.scene.environmentIntensity = st.env * (P > 0.55 ? 0.85 : this.tier.mobile ? 1.35 : 1)
+    // The sculpture carries its own copy of the map: three.js ignores envMapIntensity on scene.environment
+    this.mats.blade.envMap = this.scene.environment
+    this.mats.blade.envMapIntensity = st.env * (P > 0.55 ? 0.9 : (this.tier.mobile ? 4.5 : 2.1) * (1 - st.hall * 0.5))
     this.hemi.intensity = 0.45 + P * 1.6
     this.hemi.color.set('#3d2a1a').lerp(c.keyDusk, D * 0.35).lerp(c.skyTopP, P)
     this.hemi.groundColor.set('#150e0a').lerp(c.skyBotP, P)

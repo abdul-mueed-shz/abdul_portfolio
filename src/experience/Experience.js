@@ -24,7 +24,7 @@ import { keyframes, focusPose } from './director/keyframes.js'
 import { PerformanceManager, initialTier } from './core/PerformanceManager.js'
 import { Interaction } from './input/Interaction.js'
 import { installToneMapping } from './core/toneMapping.js'
-import { EXHIBITS, FINAL_ORIGIN, chapterAt, exhibitProgress } from './layout.js'
+import { EXHIBITS, FINAL_ORIGIN, SCULPTURE_ORIGIN, chapterAt, exhibitProgress } from './layout.js'
 
 
 async function fontsReady() {
@@ -66,8 +66,6 @@ export class Experience {
     renderer.setPixelRatio(Math.min(devicePixelRatio, tier.dpr))
     renderer.outputColorSpace = SRGBColorSpace
     installToneMapping()
-    // Glass plates redraw the scene behind them; their blur hides the lower resolution
-    renderer.transmissionResolutionScale = 0.5
     renderer.toneMapping = CustomToneMapping
     renderer.toneMappingExposure = 1
     renderer.shadowMap.enabled = tier.shadows
@@ -81,14 +79,12 @@ export class Experience {
     await fontsReady()
     if (this.disposed) return
 
-    this.mats = new MaterialLibrary({ transmission: tier.transmission })
+    this.mats = new MaterialLibrary()
     this.env = new Environment(renderer, this.scene, this.mats, tier)
     this.fold = new ImpossibleFold(this.mats, { quality: tier.mobile ? 'mobile' : 'high' })
     this.gallery = new Gallery(projects, this.mats)
     this.atrium = new EngineerAtrium(this.mats)
     this.scene.add(this.fold.group, this.gallery.group, this.atrium.group)
-    this.glassMeshes = []
-    this.scene.traverse(o => { if (o.isMesh && (o.material === this.mats.glass || (Array.isArray(o.material) && o.material.includes(this.mats.glass)))) this.glassMeshes.push(o) })
 
     this.rig = new CameraRig(this.camera)
     this.scroll = new ScrollController(this.track, { lambda: tier.mobile ? 5.5 : 4 })
@@ -131,7 +127,8 @@ export class Experience {
     const { w, h } = this.size
     const pr = this.renderer.getPixelRatio()
     // Multisampled targets combined with UnrealBloom render black on some ANGLE/D3D11 drivers,
-    // so anti-aliasing is done with FXAA after tone mapping instead.
+    // and on integrated GPUs they cost half the frame rate, so anti-aliasing is done with FXAA after tone
+    // mapping. Every desktop tier keeps the grade pass on, otherwise it would lose FXAA and look jagged.
     const rt = new WebGLRenderTarget(w * pr, h * pr, { type: HalfFloatType })
     const composer = new EffectComposer(this.renderer, rt)
     composer.addPass(new RenderPass(this.scene, this.camera))
@@ -162,7 +159,6 @@ export class Experience {
     // Shadows are a high-tier luxury; dropping them costs one shader recompile, once.
     if (tier.name !== 'high' && this.env.key.castShadow) this.env.key.castShadow = false
     this.env.setReflectorScale(tier.reflector, Math.min(devicePixelRatio, tier.dpr))
-    this.mats.setTransmission(tier.transmission, this.glassMeshes)
     this.setupComposer()
     this.resize(true)
   }
@@ -290,7 +286,7 @@ export class Experience {
     const weight = Math.max(0, 1 - Math.max(0, p - 0.16) / 0.1)
     this._ray ||= new Vector3()
     this._ray.set(this.rig.pointer.x, this.rig.pointer.y, 0.5).unproject(this.camera).sub(this.camera.position).normalize()
-    const d = this.camera.position.distanceTo(this.fold.core.position) * 0.7
+    const d = this.camera.position.distanceTo(SCULPTURE_ORIGIN) * 0.7
     light.position.copy(this.camera.position).addScaledVector(this._ray, d)
     light.intensity = 28 * weight * Math.min(1, this.cursorEnergy * 1.5)
   }

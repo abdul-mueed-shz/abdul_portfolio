@@ -26,7 +26,6 @@ const toggles = {
   noBloom: 'e.bloom && (e.bloom.enabled=false)',
   noEnv: 'e.scene.environment=null',
   noFold: 'e.fold.group.visible=false',
-  noTransmission: 'e.mats.setTransmission(false, e.glassMeshes)'
 }
 for (const [name, code] of Object.entries(toggles)) {
   await page.evaluate(code => {

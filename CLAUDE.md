@@ -5,9 +5,11 @@ Durable guidance for future sessions. Read this before changing anything. Deeper
 
 ## Who this is for
 - **Syed Ali Haider Abedi**, public name **ALI HAIDER**. Lahore, Pakistan. Open to international remote roles.
-- Positioning: **Senior Frontend Engineer · Software Engineer · Product Builder · Co-Founder of Intevo**.
+- Positioning: **Frontend-focused Full-Stack Engineer · Product Builder · Co-Founder of Intevo** (Ali's decision, Dec 2026: clients must
+  see he can build the whole product). Proof: Raahee, where he was the only engineer (Next.js, Supabase, Resend, Vercel),
+  and TheXperto end to end. His ibex roles stay described as frontend. Python/FastAPI is not claimed: it is not his daily work.
 - ~4 years of experience. Strongest: **Angular, TypeScript**, JavaScript, RxJS, NgRx, Signals, SignalR,
-  responsive/enterprise frontend. Not primarily React, not a backend/infra or 3D-artist professional —
+  responsive/enterprise frontend. Not primarily React, not an infra specialist or a 3D artist —
   the site's artistry is the showcase, not a job title.
 
 ## Truthfulness rules (non-negotiable)
@@ -18,14 +20,20 @@ Durable guidance for future sessions. Read this before changing anything. Deeper
 - **ibex: May 2023 — Oct 2026** (Analyst Software Engineer; confirmed by Ali in Dec 2026).
   Use past tense for ibex work. Ali is Co-Founder of Intevo (Sep 2025 — Present, per the resume).
 - **Raahee** is a freelance project delivered **with the client** (resume wording), not Ali's own product.
-- The resume is a general, two-page CV (label: "PDF · 2 pages"). Certifications on the site match it.
+- **Never publish the names of ibex products or their clients** (Ali asked, Dec 2026). Describe the work instead: "Agent
+  Workspace", "Attendance Portal", "an electricity utility". Same for the internship projects at Voltro. Ali worked on the
+  frontend of the attendance portal (RFID, face recognition, Hikvision, turnstiles, used across Pakistan; told by Ali).
+- The resume is a general, one-page CV (label: "PDF · 1 page"). Edit `resume/resume.html`, then run
+  `node scripts/build-resume.mjs`. Keep one column, standard headings, "title, then date" lines and no icons: ATS parsers
+  read the text layer in order. Certifications come from it
+  and from Ali's LinkedIn (six links opened and checked in Dec 2026; the other two have no public link).
 - AI-assisted development is described by naming **Claude Code**.
 - **Intevo** = the company (product & technology engineering, theintevo.com). Ali is a **Co-Founder**.
   **Intevo Pulse** = an AI voice product of Intevo (intevopulse.ai, app., ops.). Separate case studies.
   Ali delivered Pulse's client app, Ops dashboard and product site; do NOT claim the AI/telephony/backend.
-- Verified numbers only: 5,000+ Enteract Engage agents; KE Listening across millions of customers;
+- Verified numbers only: 5,000+ agents on the workspace; utility analytics across millions of customers;
   Raahee 30 verified operators; TheXperto 20+ orders; supported 3–4 interns at Voltro.
-- Enteract Engage and Voltro visuals are **labelled conceptual illustrations** (`conceptArt.js`).
+- The Agent Workspace and Attendance Portal visuals are **labelled conceptual illustrations** (`conceptArt.js`).
 - Portrait: `public/images/profile.jpeg` (real photograph supplied by Ali, white background, 810×1080),
   cropped to head and shoulders and lightly desaturated in Chapter 05 and the static page. The old
   `public/profile.png` (AI-generated) is no longer used.
@@ -39,11 +47,12 @@ Vue 3.5 + Vite 7 (plain JS), Three.js 0.186, GSAP 3 + ScrollTrigger. No router l
 no UI framework, no Lenis (native scroll + engine damping), no React. Puppeteer-core + local Chrome for verification.
 
 ## Creative concept
-**THE SPACE BETWEEN — a portfolio by Ali Haider.** The signature object is **THE IMPOSSIBLE FOLD**: a creased
-Möbius band of 28 thick folded plates (champagne gold, dark bronze, ivory porcelain, amber glass,
-a few polished gold plates; polished edges; amber crease seams; slots and windows cut on grid lines) around an
-internal louvre core. Narrative: the idea is pulled apart, the visitor passes through an opening iris of its
-plates, the plates become the gallery architecture, the sun sets over the hall, then they fly ahead and re-assemble
+**THE SPACE BETWEEN — a portfolio by Ali Haider.** The signature object is **THE IMPOSSIBLE FOLD**: a ring of 140
+slender gold blades (deep bronze at the spine, pale gold at the tips) whose direction turns once around the loop,
+held on a thin line of light, with an empty centre. One form, one metal; do not add materials, holes or a core back.
+Blades move in 28 groups of five ("plates" in the code). Narrative: the idea loosens, the visitor passes through an
+opening iris of its blades, the blades become the gallery architecture, the sun sets over the hall, then they fly
+ahead and re-assemble
 above still water in golden daylight.
 
 Chapters (progress): 01 Arrival 0–.18 · 02 Transformation + passage .18–.47 · 03 Selected Work .47–.755 ·
@@ -69,8 +78,9 @@ Geist Mono for labels.
 Cost follows the tier through `<html data-glass>`: `full` (high tier, Chromium: refraction) · `blur` (medium) ·
 `lite` (low, minimal, phones: solid tint, no backdrop filter). Zoom streaks need the grade pass (not on phones).
 **Rules:** never put opacity, filter or will-change on an ancestor of a glass element (the blur dies); fade the
-glass element itself. Keep the NaN guard in the bloom high-pass (one bad pixel blacked out whole frames) and
-`transmissionResolutionScale = 0.5` (the glass plates redraw the scene; full size costs about 30% of the frame rate).
+glass element itself. Keep the NaN guard in the bloom high-pass (one bad pixel blacked out whole frames). No
+transmission materials: they redraw the scene, and removing them roughly doubled the high-tier frame rate.
+`envMapIntensity` is ignored on `scene.environment`, so the blades get their own `envMap` in `Environment.update`.
 
 ## Architecture
 ```
@@ -112,10 +122,11 @@ src/experience/navigation.js    chapter timing; no three.js import (keeps the st
 - No scroll hijacking; native scroll with damping. Menu jumps are flown (`ScrollController.jump`).
 
 ## Desktop / mobile
-- Tiers: high (bloom, grade, FXAA, shadows, transmission, reflector .5) → medium → low → minimal; mobile →
-  mobileLow. Sustained < 42 fps steps down, never up. `?quality=<tier>` locks a tier; feature overrides
-  `&bloom=0&transmission=0&reflector=0.3&dpr=1` exist for diagnosis.
-- Mobile: own camera path and FOV, stacked name wall, fewer segments, no bloom/transmission/shadows, CSS
+- Tiers: high (bloom, grade, FXAA, shadows, reflector .5) → medium → low → minimal; mobile →
+  mobileLow. Sustained low fps steps down (42 / 38 / 30 for high / medium / low), never up. Every desktop tier
+  keeps the grade pass because FXAA lives there; without it the blades look jagged. `?quality=<tier>` locks a tier; feature overrides
+  `&bloom=0&reflector=0.3&dpr=1` exist for diagnosis.
+- Mobile: own camera path and FOV, stacked name wall, fewer segments, no bloom/shadows, CSS
   grain, larger tap targets, captions at the bottom.
 - Do not use MSAA render targets with UnrealBloom (renders black on ANGLE/D3D11) — FXAA is used instead.
 

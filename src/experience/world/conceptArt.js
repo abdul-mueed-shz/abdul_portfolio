@@ -10,8 +10,8 @@ function canvas(w, h) {
   return [c, c.getContext('2d')]
 }
 
-/** Original conceptual illustration for Enteract Engage (confidential enterprise product). */
-function enteractConcept() {
+/** Original conceptual illustration of the agent workspace (internal ibex product, never named). */
+function workspaceConcept() {
   const [c, g] = canvas(1440, 960)
   const bg = g.createLinearGradient(0, 0, 1440, 960)
   bg.addColorStop(0, '#2a1a10'); bg.addColorStop(1, '#160e09')
@@ -51,43 +51,58 @@ function enteractConcept() {
     g.fillStyle = 'rgba(247, 238, 223, 0.14)'; g.fillRect(1074, 240 + i * 62, 230 - (i % 3) * 50, 8)
     g.fillStyle = 'rgba(216, 199, 172, 0.4)'; g.fillRect(1074, 256 + i * 62, 90, 5)
   }
-  g.fillStyle = palette.ivory; g.font = `400 64px ${FONT_SERIF}`; g.fillText('Enteract Engage', 90, 100)
+  g.fillStyle = palette.ivory; g.font = `400 64px ${FONT_SERIF}`; g.fillText('Agent Workspace', 90, 100)
   g.font = `400 20px ${FONT_MONO}`; g.fillStyle = palette.amber; g.fillText('● LIVE', 1270, 100)
   g.fillStyle = 'rgba(216, 199, 172, 0.75)'; g.fillText('CONCEPTUAL ILLUSTRATION — NOT THE PRODUCTION INTERFACE', 90, 900)
   return c
 }
 
-/** Original conceptual illustration for MICELOC & JetClass (no approved imagery available). */
-function voltroConcept() {
+/** Original conceptual illustration of the attendance portal: a card, a face, a gate. No product screens. */
+function attendanceConcept() {
   const [c, g] = canvas(1440, 960)
   g.fillStyle = '#f4e6cd'; g.fillRect(0, 0, 1440, 960)
-  g.strokeStyle = 'rgba(21, 14, 10, 0.08)'
-  for (let y = 0; y < 960; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(1440, y); g.stroke() }
-  // room grid (group booking)
-  for (let r = 0; r < 5; r++) for (let k = 0; k < 9; k++) {
-    const sel = (r === 2 && k > 2 && k < 7) || (r === 3 && k > 3 && k < 6)
-    g.fillStyle = sel ? palette.cocoa : 'rgba(21, 14, 10, 0.1)'
-    g.fillRect(110 + k * 64, 470 + r * 64, 52, 52)
+  g.fillStyle = palette.espresso; g.font = `400 124px ${FONT_SERIF}`
+  g.fillText('A card, a face, a gate.', 100, 206)
+  g.lineCap = 'round'; g.lineJoin = 'round'
+  // RFID card and its field
+  g.fillStyle = palette.cocoa; g.beginPath(); g.roundRect(110, 470, 270, 176, 20); g.fill()
+  g.fillStyle = '#ddb15c'; g.beginPath(); g.roundRect(140, 510, 52, 40, 8); g.fill()
+  g.fillStyle = 'rgba(247, 238, 223, 0.5)'; g.fillRect(140, 594, 130, 8); g.fillRect(140, 614, 84, 8)
+  g.strokeStyle = palette.amber; g.lineWidth = 9
+  for (let k = 0; k < 3; k++) { g.globalAlpha = 1 - k * 0.27; g.beginPath(); g.arc(384, 558, 42 + k * 34, -0.62, 0.62); g.stroke() }
+  g.globalAlpha = 1
+  // face as a field of measured points inside a scan frame
+  const fx = 720, fy = 560
+  for (let r = -9; r <= 9; r++) for (let k = -7; k <= 7; k++) {
+    const x = k * 17, y = r * 17
+    const w = y > 0 ? 104 - y * 0.32 : 104
+    if ((x / w) ** 2 + (y / 154) ** 2 > 1) continue
+    const eye = Math.hypot(Math.abs(x) - 42, y + 24) < 17, mouth = Math.abs(y - 72) < 9 && Math.abs(x) < 40, nose = Math.abs(x) < 9 && y > -18 && y < 36
+    g.fillStyle = eye || mouth || nose ? palette.espresso : 'rgba(47, 30, 20, 0.34)'
+    g.beginPath(); g.arc(fx + x, fy + y, eye || mouth || nose ? 6.4 : 3.6, 0, Math.PI * 2); g.fill()
   }
-  g.font = `400 20px ${FONT_MONO}`; g.fillStyle = 'rgba(21, 14, 10, 0.6)'
-  g.fillText('GROUP BOOKING — ROOMS & VENUES', 110, 440)
-  // flight arc
-  g.setLineDash([10, 12]); g.strokeStyle = palette.cocoa; g.lineWidth = 3
-  g.beginPath(); g.moveTo(780, 780); g.bezierCurveTo(900, 300, 1200, 260, 1330, 520); g.stroke(); g.setLineDash([])
-  g.fillStyle = palette.amber; g.beginPath(); g.arc(1330, 520, 12, 0, Math.PI * 2); g.fill()
-  g.fillStyle = palette.espresso; g.beginPath(); g.arc(780, 780, 9, 0, Math.PI * 2); g.fill()
-  g.fillStyle = palette.espresso; g.font = `400 132px ${FONT_SERIF}`
-  g.fillText('MICELOC', 104, 300)
-  g.font = `italic 400 96px ${FONT_SERIF}`; g.fillText('& JetClass', 820, 210)
-  g.font = `400 20px ${FONT_MONO}`; g.fillStyle = 'rgba(21, 14, 10, 0.65)'
-  g.fillText('VUE 2 · VUEX · VUETIFY · LARAVEL', 104, 360)
-  g.fillText('CONCEPTUAL ILLUSTRATION — NO PRODUCT SCREENS SHOWN', 104, 900)
+  g.strokeStyle = palette.cocoa; g.lineWidth = 7
+  for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+    const x = fx + sx * 158, y = fy + sy * 196
+    g.beginPath(); g.moveTo(x, y - sy * 54); g.lineTo(x, y); g.lineTo(x - sx * 54, y); g.stroke()
+  }
+  g.strokeStyle = palette.amber; g.lineWidth = 5; g.beginPath(); g.moveTo(fx - 158, fy + 24); g.lineTo(fx + 158, fy + 24); g.stroke()
+  // turnstile
+  g.fillStyle = palette.cocoa; g.beginPath(); g.roundRect(1196, 440, 96, 316, 18); g.fill()
+  g.strokeStyle = palette.espresso; g.lineWidth = 17
+  for (const a of [Math.PI, Math.PI * 0.72, Math.PI * 1.28]) { g.beginPath(); g.moveTo(1212, 520); g.lineTo(1212 + Math.cos(a) * 172, 520 - Math.sin(a) * 172); g.stroke() }
+  g.fillStyle = '#ddb15c'; g.beginPath(); g.arc(1212, 520, 24, 0, Math.PI * 2); g.fill()
+  g.fillStyle = palette.amber; g.beginPath(); g.arc(1244, 474, 9, 0, Math.PI * 2); g.fill()
+  g.fillStyle = 'rgba(21, 14, 10, 0.16)'; g.fillRect(104, 794, 1232, 2)
+  g.font = `400 20px ${FONT_MONO}`; g.fillStyle = 'rgba(21, 14, 10, 0.68)'
+  g.fillText('RFID', 110, 840); g.fillText('FACE SCAN', 562, 840); g.fillText('TURNSTILE', 1040, 840)
+  g.fillText('CONCEPTUAL ILLUSTRATION — NO PRODUCT SCREENS SHOWN', 104, 904)
   return c
 }
 
 /** Canvas for a project's conceptual illustration (used by WebGL exhibits and case-study pages). */
 export function drawConcept(id) {
-  return id === 'enteract-engage' ? enteractConcept() : voltroConcept()
+  return id === 'agent-workspace' ? workspaceConcept() : attendanceConcept()
 }
 
 const cache = {}

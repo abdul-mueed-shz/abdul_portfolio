@@ -53,7 +53,7 @@ function stoneTexture(size = 256) {
  * emphasis comes from roughness/clearcoat contrast rather than emissive glow.
  */
 export class MaterialLibrary {
-  constructor({ transmission = true } = {}) {
+  constructor() {
     this.textures = { brushed: brushedTexture(), stone: stoneTexture() }
     this.textures.brushed.repeat.set(2, 1)
     this.textures.stone.repeat.set(3, 3)
@@ -97,20 +97,11 @@ export class MaterialLibrary {
       clearcoatRoughness: 0.1,
       envMapIntensity: 1.45
     })
-    this.glassPhysical = new MeshPhysicalMaterial({
+    // The sculpture's blades: one metal, deep bronze at the spine and pale gold at the tips (vertex colours)
+    this.bladeColors = [new Color('#8a5426'), new Color('#e0a548'), new Color('#ffe0a6')]
+    this.blade = new MeshStandardMaterial({ name: 'blade-gold', vertexColors: true, metalness: 1, roughness: 0.3 })
+    this.glass = new MeshPhysicalMaterial({
       name: 'amber-glass',
-      color: new Color('#fff0c8'),
-      metalness: 0,
-      roughness: 0.14,
-      transmission: 1,
-      thickness: 0.5,
-      ior: 1.46,
-      attenuationColor: new Color('#d9b45c'),
-      attenuationDistance: 1.1,
-      envMapIntensity: 1.2
-    })
-    this.glassLite = new MeshPhysicalMaterial({
-      name: 'amber-glass-lite',
       color: new Color('#7a4a1f'),
       metalness: 0.1,
       roughness: 0.1,
@@ -120,7 +111,6 @@ export class MaterialLibrary {
       clearcoat: 1,
       envMapIntensity: 1.4
     })
-    this.glass = transmission ? this.glassPhysical : this.glassLite
     this.edge = new MeshStandardMaterial({
       name: 'polished-edge',
       color: new Color('#f0cf96'),
@@ -143,17 +133,6 @@ export class MaterialLibrary {
     this.obsidianEnv = 0.32
   }
 
-  /** Called when the adaptive quality tier drops transmission. */
-  setTransmission(on, meshes) {
-    const next = on ? this.glassPhysical : this.glassLite
-    if (next === this.glass) return
-    for (const m of meshes) {
-      if (Array.isArray(m.material)) m.material = m.material.map(x => (x === this.glass ? next : x))
-      else if (m.material === this.glass) m.material = next
-    }
-    this.glass = next
-  }
-
   /** Environment shift toward golden daylight at the end of the journey. */
   applyPorcelain(t) {
     this.obsidian.color.copy(this.obsidianBase).lerp(this.obsidianDaylight, t)
@@ -164,6 +143,6 @@ export class MaterialLibrary {
 
   dispose() {
     for (const t of Object.values(this.textures)) t.dispose()
-    for (const k of ['titanium', 'graphite', 'porcelain', 'iridescent', 'glassPhysical', 'glassLite', 'edge', 'obsidian']) this[k].dispose()
+    for (const k of ['titanium', 'graphite', 'porcelain', 'iridescent', 'blade', 'glass', 'edge', 'obsidian']) this[k].dispose()
   }
 }

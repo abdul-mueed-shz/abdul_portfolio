@@ -20,7 +20,7 @@ vec3 horizonGlow(vec3 dir, vec3 sunDir, vec3 band, float amount){
 
 /**
  * Crease seams of the Fold. aS is the global position along the band (0..1), so pulses travel around
- * the whole Möbius loop continuously even though each seam is a separate mesh on its own plate.
+ * the whole loop continuously even though each seam is a separate mesh on its own plate.
  */
 export function seamMaterial() {
   return new ShaderMaterial({
@@ -343,7 +343,8 @@ export function portalMaterial() {
         float lip = smoothstep(edge - .05, edge + .12, r) * (1. - smoothstep(edge + .12, edge + .75, r)) * step(.001, uOpen);
         float fall = 1. - smoothstep(1.4, 5.6, r);
         vec3 col = mix(uAmber, uGold, n) * (.16 + rings * .42) * skin * fall + uGold * exp(-r * r * .9) * .55 * skin + vec3(1., .66, .24) * lip * .95;
-        gl_FragColor = vec4(col * uPortal, 1.);
+        // Fades out above the floor, so the plane never shows as a hard line where it meets it
+        gl_FragColor = vec4(col * uPortal * smoothstep(-3.35, -1.3, vP.y), 1.);
         #include <colorspace_fragment>
       }`,
     transparent: true,

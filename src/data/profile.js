@@ -9,9 +9,10 @@
 export const profile = {
   name: 'Ali Haider',
   fullName: 'Syed Ali Haider Abedi',
-  role: 'Software Engineer / Product Builder',
-  roleLong: 'Senior Frontend Engineer · Product Builder · Co-Founder of Intevo',
+  role: 'Full-Stack Engineer / Product Builder',
+  roleLong: 'Frontend-focused Full-Stack Engineer · Product Builder · Co-Founder of Intevo',
   location: 'Lahore, Pakistan',
+  proof: 'Built Angular software used by 5,000+ support agents.',
   availability: 'Open to international remote engineering roles and selected collaborations.',
   email: 'haiderabedi26@gmail.com',
   links: {
@@ -27,14 +28,14 @@ export const contactLinks = [
   { id: 'email', label: 'Email', value: 'haiderabedi26@gmail.com', href: profile.links.email },
   { id: 'linkedin', label: 'LinkedIn', value: 'syed-ali-haider-abedi', href: profile.links.linkedin, external: true },
   { id: 'github', label: 'GitHub', value: 'iamshah26', href: profile.links.github, external: true },
-  { id: 'resume', label: 'Resume', value: 'PDF · 2 pages', href: profile.links.resume, external: true }
+  { id: 'resume', label: 'Resume', value: 'PDF · 1 page', href: profile.links.resume, external: true }
 ]
 
 /** Concise, first-person story used by Chapter 05 and the static portfolio. */
 export const story = [
   'I started in enterprise frontend engineering: large Angular applications where real-time data, security and test discipline are not optional.',
-  'At ibex I built and maintained the Angular frontend of Enteract Engage, the workspace 5,000+ support agents use to answer chat, social and voice conversations from one screen.',
-  'Alongside that work I took freelance products from idea to launch — Raahee, with its client, and TheXperto — and co-founded Intevo, where I build the interfaces of products such as Intevo Pulse.',
+  'At ibex I built and maintained the Angular frontend of the workspace 5,000+ support agents use to answer chat, social and voice conversations from one screen.',
+  'Alongside that work I took whole products from idea to launch: Raahee, with its client, and TheXperto. I also co-founded Intevo, where I build the interfaces of products such as Intevo Pulse.',
   'I care about the space between an idea and a working product: the structure, the motion and the details that make software feel considered.'
 ]
 
@@ -42,8 +43,8 @@ export const expertise = {
   primary: ['Angular', 'TypeScript'],
   reactive: ['RxJS', 'NgRx', 'Signals', 'SignalR'],
   craft: ['Responsive application engineering', 'Real-time interfaces', 'Enterprise state management', 'Testing with Jasmine & Karma', 'SonarQube quality gates', 'GitLab CI/CD'],
-  additional: ['JavaScript (ES6+)', 'Next.js', 'Vue.js', 'Nuxt.js', 'Tailwind CSS', 'Supabase', 'Node.js / Express', 'REST APIs', 'Claude Code'],
-  statement: 'Angular and TypeScript first. Reactive state with RxJS, NgRx and Signals. Real-time interfaces over SignalR. Tested, reviewed and shipped.'
+  additional: ['JavaScript (ES6+)', 'Next.js', 'Vue.js', 'Nuxt.js', 'Tailwind CSS', 'Node.js / Express', 'Supabase', 'Resend', 'Vercel', 'REST APIs', 'Claude Code'],
+  statement: 'Angular and TypeScript first, and the rest of the stack when a product needs it: Next.js, Supabase and Node.js. Tested, reviewed and shipped.'
 }
 
 /**
@@ -56,7 +57,7 @@ export const experience = [
     period: 'May 2023 — Oct 2026',
     role: 'Analyst Software Engineer',
     org: 'ibex',
-    note: 'Angular frontend of Enteract Engage; KE Listening dashboards; Enteract.Access and Highnoon HRM interfaces.'
+    note: 'Angular frontend of a contact-center workspace; attendance and access-control portal; analytics dashboards; HR portal.'
   },
   {
     id: 'intevo',
@@ -70,21 +71,21 @@ export const experience = [
     period: 'Aug 2025 — Jan 2026',
     role: 'Freelance Software Engineer',
     org: 'Independent',
-    note: 'Worked directly with clients: designed, built and launched Raahee; delivered TheXperto end to end.'
+    note: 'Full-stack work: designed, built and launched Raahee with its client; delivered TheXperto end to end.'
   },
   {
     id: 'voltro',
     period: 'Oct 2022 — Apr 2023',
     role: 'Software Engineer Intern',
     org: 'Voltro by Falkenherz',
-    note: 'MICELOC group-booking flows in Vue 2, Vuex and Vuetify; JetClass landing page.'
+    note: 'Booking features in Vue 2, Vuex and Vuetify; an integration that turns application errors into Jira tickets.'
   },
   {
     id: 'comsats',
     period: 'Aug 2022',
     role: 'BS Software Engineering',
     org: 'COMSATS University Islamabad, Lahore Campus',
-    note: 'Certifications: Claude 101 and AI Fluency (Claude Academy, 2026), Angular (TestDome), JavaScript Algorithms & Data Structures (freeCodeCamp).'
+    note: ''
   }
 ]
 
@@ -95,26 +96,25 @@ export const experience = [
  */
 export const projects = [
   {
-    id: 'enteract-engage',
+    id: 'agent-workspace',
     index: '01',
-    title: 'Enteract Engage',
-    kicker: 'Enterprise engineering',
+    title: 'Agent Workspace',
+    kicker: 'Omnichannel support · ibex',
     org: 'ibex',
     period: 'May 2023 — Oct 2026',
     role: 'Analyst Software Engineer — Angular frontend',
     accent: '#ddb15c',
     concept: true,
-    conceptNote: 'Conceptual illustration. Enteract Engage is a confidential enterprise system, so no production screens are shown.',
+    conceptNote: 'Conceptual illustration. This is an internal system at ibex, so its product name and screens are not shown.',
     image: null,
     links: [],
-    overview: 'Enteract Engage is an omnichannel customer-engagement workspace. Support agents handle Facebook, Instagram, WhatsApp and live voice interactions from a single screen. It is used by 5,000+ support agents.',
+    overview: 'An omnichannel workspace for contact-center agents. They handle Facebook, Instagram, WhatsApp and live voice interactions from a single screen. It is used by 5,000+ people.',
     problem: 'Agents work many conversations at once across very different channels. New chats and calls have to appear immediately, state has to stay consistent while events stream in, and the whole interface has to meet enterprise security and quality standards.',
-    responsibility: 'I built and maintained the Angular frontend of Enteract Engage as part of the engineering team at ibex, and delivered Angular interfaces for related products.',
+    responsibility: 'I built and maintained the Angular frontend as part of the engineering team at ibex, and delivered Angular interfaces for related products.',
     features: [
       'Unified agent workspace for Facebook, Instagram, WhatsApp and live voice conversations.',
       'Real-time messaging and voice events, so new chats and calls reach agents without manual page refreshes.',
-      'KE Listening analytics dashboards giving K-Electric a consolidated view of customer statistics across millions of customers.',
-      'Angular interfaces for Enteract.Access, a face-recognition attendance and access-control product, and for the Highnoon HRM portal.'
+      'Related interfaces: analytics dashboards for an electricity utility, covering statistics across millions of customers, and an HR management portal.'
     ],
     challenges: [
       'Merging continuous SignalR event streams into predictable reactive application state.',
@@ -131,8 +131,7 @@ export const projects = [
     ],
     outcomes: [
       'The workspace is used by 5,000+ support agents.',
-      'New chats and calls reach agents immediately, without manual refreshes.',
-      'K-Electric received a consolidated statistics view across millions of customers through KE Listening.'
+      'New chats and calls reach agents immediately, without manual refreshes.'
     ],
     stack: ['Angular', 'TypeScript', 'RxJS', 'NgRx', 'Signals', 'SignalR', 'Jasmine', 'Karma', 'GitLab CI/CD', 'SonarQube']
   },
@@ -143,13 +142,13 @@ export const projects = [
     kicker: 'Travel booking platform',
     org: 'Freelance client project',
     period: 'Aug 2025 — Jan 2026',
-    role: 'Designer and engineer — scoped, built and launched with the client',
+    role: 'Only engineer — designed, built and launched with the client',
     accent: '#f0923a',
     image: '/images/products/raahee.webp',
     links: [{ label: 'raahee.pk', href: 'https://raahee.pk' }],
     overview: 'Raahee describes itself as Pakistan\'s tourism operating system: a group-tour marketplace connecting travellers with verified tour operators, with transparent pricing and bookable departures.',
     problem: 'Group trips in Pakistan are still commonly arranged through social-media messages, with advance payments sent to operators travellers cannot verify and little visibility once a trip departs.',
-    responsibility: 'I worked directly with the client to design, build and launch the platform: product design, user experience, application implementation, booking workflows and integrations. When a native app did not fit, I proposed and built web-based live location sharing instead, then kept monitoring live bookings and fixing production issues after launch.',
+    responsibility: 'I was the only engineer on the project. I worked directly with the client to design, build and launch the platform: product design, user experience, application implementation, booking workflows and integrations. When a native app did not fit, I proposed and built web-based live location sharing instead, then kept monitoring live bookings and fixing production issues after launch.',
     features: [
       'Trip discovery by destination and date.',
       'Verified tour-operator profiles and an operator partner path.',
@@ -275,39 +274,36 @@ export const projects = [
     stack: ['Next.js', 'TypeScript', 'Vue.js']
   },
   {
-    id: 'voltro',
+    id: 'attendance-portal',
     index: '06',
-    title: 'MICELOC & JetClass',
-    kicker: 'Earlier experience · Voltro by Falkenherz',
-    org: 'Voltro by Falkenherz',
-    period: 'Oct 2022 — Apr 2023',
-    role: 'Software Engineer Intern',
+    title: 'Attendance Portal',
+    kicker: 'Access control · ibex',
+    org: 'ibex',
+    period: 'May 2023 — Oct 2026',
+    role: 'Analyst Software Engineer — frontend',
     accent: '#d8c7ac',
     concept: true,
-    conceptNote: 'Conceptual illustration. No approved product imagery is available for this work.',
+    conceptNote: 'Conceptual illustration. This is an internal system at ibex, so its product name and screens are not shown.',
     image: null,
     links: [],
-    overview: 'At Voltro by Falkenherz I worked on MICELOC, a worldwide hotel and venue group-booking platform, and on JetClass, a private-jet booking brand.',
-    problem: 'Group bookings for hotels and venues involve long, stateful flows. Developers also lost time turning application errors into bug reports by hand.',
-    responsibility: 'As a software engineer intern I delivered user-facing features and tooling, and supported junior interns.',
+    overview: 'An attendance and access-control portal used across Pakistan. It brings RFID cards, face recognition, Hikvision devices and turnstiles together in one web interface.',
+    problem: 'Attendance starts at a door: a card, a face, a turnstile. The people who manage it need those different devices to make sense in one place.',
+    responsibility: 'I worked on the frontend as part of the engineering team at ibex. The devices, their integration on the server and the infrastructure are the work of the wider team.',
     features: [
-      'User-facing group-booking flows for MICELOC.',
-      'A Vue/Laravel integration that automatically turns application exceptions into Jira tickets.',
-      'The responsive JetClass private-jet booking landing page.'
+      'Attendance from RFID cards and face scans in one portal.',
+      'Interfaces for access control with Hikvision devices and turnstiles.'
     ],
     challenges: [
-      'Managing multi-step booking state cleanly in Vue 2 and Vuex.',
-      'Capturing useful error context automatically.'
+      'Presenting several kinds of device through one consistent interface.',
+      'Keeping attendance from many locations easy to read.'
     ],
     implementation: [
-      'Vue 2, Vuex and Vuetify for booking flows.',
-      'Vue and Laravel integration with the Jira API for automatic ticket creation.'
+      'Angular and TypeScript frontend, connected to REST APIs with the backend team.'
     ],
     outcomes: [
-      'Reduced manual bug-report creation for the development team.',
-      'Supported 3–4 junior interns through code reviews and pairing sessions.'
+      'The portal is used for attendance across Pakistan.'
     ],
-    stack: ['Vue 2', 'Vuex', 'Vuetify', 'Laravel', 'Jira API']
+    stack: ['Angular', 'TypeScript', 'REST APIs', 'RFID', 'Face recognition', 'Hikvision']
   }
 ]
 
@@ -317,12 +313,12 @@ export const projectById = id => projects.find(p => p.id === id)
  * Recruiter view: the facts a hiring manager needs in under a minute. Every line is from the resume.
  */
 export const atAGlance = {
-  headline: 'Senior frontend engineer — Angular & TypeScript',
+  headline: 'Frontend-focused full-stack engineer — Angular, Next.js & TypeScript',
   facts: [
     { label: 'Experience', value: '~4 years of professional software engineering' },
     { label: 'Currently', value: 'Co-Founder of Intevo' },
-    { label: 'Core stack', value: 'Angular, TypeScript, RxJS, NgRx, Signals, SignalR' },
-    { label: 'Also', value: 'Next.js, Vue.js, Nuxt.js, Tailwind CSS, Supabase, Node.js' },
+    { label: 'Frontend', value: 'Angular, TypeScript, RxJS, NgRx, Signals, SignalR, Next.js, Vue.js' },
+    { label: 'Backend', value: 'Supabase (PostgreSQL, authentication), Node.js, Express, Resend, Vercel' },
     { label: 'AI tooling', value: 'Claude Code, used at ibex and on freelance work' },
     { label: 'Quality', value: 'Jasmine, Karma, Jest, SonarQube, GitLab CI/CD' },
     { label: 'Based in', value: 'Lahore, Pakistan · PKT (UTC+5)' },
@@ -331,19 +327,43 @@ export const atAGlance = {
     { label: 'Languages', value: 'Urdu (native), English (professional working proficiency)' }
   ],
   highlights: [
-    'Built and maintained the Angular frontend of Enteract Engage at ibex, used by 5,000+ support agents.',
-    'Designed, built and launched Raahee with its client (30 verified tour operators) and delivered TheXperto (20+ orders).',
+    'Built and maintained the Angular frontend of an omnichannel agent workspace at ibex, used by 5,000+ support agents.',
+    'Worked on the frontend of an attendance portal used across Pakistan, with RFID, face recognition and turnstiles.',
+    'Full-stack: designed, built and launched Raahee as the only engineer (30 verified tour operators) and delivered TheXperto (20+ orders).',
     'Co-founder of Intevo; delivered the Intevo Pulse client app, Ops dashboard and product site.'
   ]
 }
+
+/**
+ * How Ali works. Each step is backed by something in the resume: the live-location decision, the tests and
+ * quality gates at ibex, and the support after Raahee's launch.
+ */
+export const approach = [
+  { title: 'Find the real need', text: 'I talk to the client before choosing a solution. For Raahee, live location sharing on the web met the need at a fraction of the cost of a native app.' },
+  { title: 'Build it in TypeScript', text: 'Angular for large applications, Next.js for new products, with Claude Code in my workflow at ibex and on client projects.' },
+  { title: 'Test before release', text: 'Unit tests, code reviews and SonarQube checks in GitLab CI/CD, the habits I worked with at ibex.' },
+  { title: 'Launch and stay', text: 'After Raahee went live I monitored bookings and fixed production issues without interrupting them.' }
+]
+
+/** From the resume and Ali's LinkedIn profile. Every link was opened and showed his certificate (Dec 2026). */
+export const certifications = [
+  { name: 'Angular, top 25%', issuer: 'TestDome, 2023', href: 'https://www.testdome.com/certificates/0e5848e79e8e4a9495ade58dbe2948a3' },
+  { name: 'Claude 101', issuer: 'Claude Academy, 2026', href: 'https://academy.claude.com/verify/078efbd7ea7cf339f6f8e2efa9cf4648' },
+  { name: 'AI Fluency: Framework and foundations', issuer: 'Claude Academy, 2026', href: 'https://academy.claude.com/verify/dbf5b4bc74eece2b1c2cb758112bfbd4' },
+  { name: 'Google Project Management', issuer: 'Google on Coursera, 2025', href: 'https://coursera.org/verify/professional-cert/BQWMDOEVSA2R' },
+  { name: 'Introduction to Software Product Management', issuer: 'University of Alberta on Coursera, 2024', href: 'https://www.coursera.org/account/accomplishments/verify/DW6F5NTWAEGF' },
+  { name: 'JavaScript Algorithms and Data Structures', issuer: 'freeCodeCamp, 2023', href: 'https://freecodecamp.org/certification/iamabedi_26/javascript-algorithms-and-data-structures' },
+  { name: 'Angular Essential Training', issuer: 'LinkedIn Learning, 2023' },
+  { name: 'Product Management', issuer: 'Great Learning, 2023' }
+]
 
 /** Client view: what Ali can be engaged for, grounded in shipped work. */
 export const offer = {
   title: 'What we can build together',
   items: [
-    { title: 'Complex Angular frontends', text: 'Real-time, data-dense enterprise interfaces with reactive state, tests and quality gates.' },
-    { title: 'Products from zero to launch', text: 'Idea to live product — design, build, booking flows, email automation and deployment.' },
-    { title: 'Frontend for AI and SaaS products', text: 'Client apps, operations dashboards and product sites for teams shipping new platforms.' }
+    { title: 'Full-stack products, idea to launch', text: 'Design, interface, database, booking flows, email automation and deployment.' },
+    { title: 'Complex Angular applications', text: 'Real-time, data-dense enterprise interfaces with reactive state, tests and quality gates.' },
+    { title: 'Interfaces for AI and SaaS products', text: 'Client apps, operations dashboards and product sites for teams shipping new platforms.' }
   ],
   startProject:
     'mailto:haiderabedi26@gmail.com?subject=' +

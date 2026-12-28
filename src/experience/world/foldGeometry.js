@@ -1,12 +1,12 @@
-import { BufferGeometry, Float32BufferAttribute, Matrix4, Quaternion, Vector3 } from 'three'
+import { BufferGeometry, Color, Float32BufferAttribute, Matrix4, Quaternion, Vector3 } from 'three'
 
 /**
- * The Fold's spine: a superelliptic loop with a saddle in depth. The band's width direction turns half a
- * revolution along the loop, which makes the surface one-sided (a Möbius band).
+ * The Fold's spine: a circle. The direction the blades point in turns one full revolution along the loop, so the
+ * row of blades passes through the inside of the ring and comes out again without a seam.
  */
 export class BandCurve {
-  constructor({ a = 3.6, b = 2.75, n = 2.25, saddle = 1.25, twist0 = 0.9, samples = 2048 } = {}) {
-    Object.assign(this, { a, b, n, saddle, twist0 })
+  constructor({ a = 2.6, b = 2.6, n = 2, saddle = 0, twist0 = 0.5, turns = 1, span = 2.5, samples = 2048 } = {}) {
+    Object.assign(this, { a, b, n, saddle, twist0, turns, span })
     this.lengths = new Float32Array(samples + 1)
     this.samples = samples
     let prev = this.raw(0), total = 0
@@ -47,10 +47,6 @@ export class BandCurve {
     return ((i - 1 + f) / this.samples) * Math.PI * 2
   }
 
-  width(th) {
-    return 1.45 + 0.75 * (0.5 + 0.5 * Math.cos(th + 0.6))
-  }
-
   /** Orthonormal frame at s: T tangent, W across the band, D surface normal (thickness). */
   frame(s) {
     const th = this.theta(s)
@@ -59,102 +55,64 @@ export class BandCurve {
     const radial = new Vector3(p.x, p.y, 0).normalize()
     const N0 = radial.sub(T.clone().multiplyScalar(radial.dot(T))).normalize()
     const B0 = new Vector3().crossVectors(T, N0).normalize()
-    const phi = th / 2 + this.twist0
+    const phi = this.turns * th + this.twist0
     const W = N0.clone().multiplyScalar(Math.cos(phi)).add(B0.multiplyScalar(Math.sin(phi))).normalize()
     const D = new Vector3().crossVectors(T, W).normalize()
-    return { p, T, W, D, th, width: this.width(th), radial: new Vector3(p.x, p.y, 0).normalize() }
+    return { p, T, W, D, th, width: this.span, radial: new Vector3(p.x, p.y, 0).normalize() }
   }
 }
 
 /**
- * Thick, curved leaf (half a plate) between s0..s1 on one side of the crease, in the local frame of
- * the plate centre. Cells listed in `holes` are cut out cleanly with inner walls (precision openings).
- * Group 0 = faces, group 1 = walls (rendered as polished edges).
+ * Half a plate as a small fan of slender blades. Each blade is a lens in section, tapers to a fine tip and
+ * curves as it leaves the spine, so light runs along it like a drawn line. Vertex colour deepens to bronze at
+ * the spine and pales towards the tip. Everything is expressed in the local frame of the plate centre.
  */
-export function buildLeaf(curve, s0, s1, side, frame0, { nu = 18, nv = 7, thickness = 0.11, crease = 0.014, holes = null } = {}) {
-  const R = new Matrix4().makeBasis(frame0.T, frame0.W, frame0.D)
-  const Rinv = R.clone().invert()
-  const O = frame0.p
-  const grid = []
-  const normals = []
-  for (let u = 0; u <= nu; u++) {
-    const s = s0 + ((s1 - s0) * u) / nu
-    const f = curve.frame(s)
+export function buildBlades(curve, s0, s1, side, frame0, {
+  count = 5, nu = 16, na = 10, chord = 0.34, thickness = 0.045, pitch = 0.75, twist = 0.7, bow = 0.2, sweep = 0.55, colors
+} = {}) {
+  const inv = new Matrix4().makeBasis(frame0.T, frame0.W, frame0.D).invert()
+  const pos = [], nor = [], col = [], idx = []
+  const e1 = new Vector3(), e2 = new Vector3(), n = new Vector3(), c = new Color()
+  const eps = 1e-3
+  for (let b = 0; b < count; b++) {
+    const f = curve.frame(s0 + ((s1 - s0) * (b + 0.5)) / count)
     const half = f.width / 2
-    const col = [], ncol = []
-    for (let v = 0; v <= nv; v++) {
-      const w = side * (crease + (half - crease) * (v / nv))
-      const base = f.p.clone().addScaledVector(f.W, w)
-      const top = base.clone().addScaledVector(f.D, thickness / 2).sub(O).applyMatrix4(Rinv)
-      const bot = base.clone().addScaledVector(f.D, -thickness / 2).sub(O).applyMatrix4(Rinv)
-      col.push([top, bot])
-      ncol.push(f.D.clone().applyMatrix4(Rinv).normalize())
+    /** v: spine (0) to tip (1); a: angle around the lens section. */
+    const point = (v, a) => {
+      const k = Math.min(1, Math.abs(v))
+      const taper = Math.max(0.02, Math.pow(1 - Math.pow(k, 2.4), 0.75))
+      const ang = pitch + twist * v * side
+      const x = Math.cos(a) * (chord / 2) * taper
+      const y = Math.sin(a) * (thickness / 2) * Math.max(0.35, taper)
+      return f.p.clone()
+        .addScaledVector(f.W, side * v * half)
+        .addScaledVector(f.D, bow * v * v + x * Math.sin(ang) + y * Math.cos(ang))
+        .addScaledVector(f.T, sweep * v * v * side + x * Math.cos(ang) - y * Math.sin(ang))
     }
-    grid.push(col)
-    normals.push(ncol)
-  }
-  const kept = (u, v) => u >= 0 && v >= 0 && u < nu && v < nv && !(holes && holes(u, v, nu, nv))
-
-  const pos = [], nor = [], uv = []
-  const lenScale = (curve.total * (s1 - s0)) / 1.4
-  const tri = (a, b, c, na, nb, nc, ua, ub, uc) => {
-    pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z)
-    nor.push(na.x, na.y, na.z, nb.x, nb.y, nb.z, nc.x, nc.y, nc.z)
-    uv.push(...ua, ...ub, ...uc)
-  }
-  const e1 = new Vector3(), e2 = new Vector3(), fn = new Vector3()
-  const quad = (a, b, c, d, na, nb, nc, nd, ua, ub, uc, ud, desired) => {
-    fn.crossVectors(e1.subVectors(b, a), e2.subVectors(c, a))
-    if (fn.dot(desired) < 0) {
-      tri(a, c, b, na, nc, nb, ua, uc, ub)
-      tri(a, d, c, na, nd, nc, ua, ud, uc)
-    } else {
-      tri(a, b, c, na, nb, nc, ua, ub, uc)
-      tri(a, c, d, na, nc, nd, ua, uc, ud)
-    }
-  }
-  const U = (u, v) => [(u / nu) * lenScale, (v / nv) * 0.6]
-
-  // Faces
-  for (let u = 0; u < nu; u++) for (let v = 0; v < nv; v++) {
-    if (!kept(u, v)) continue
-    for (const layer of [0, 1]) {
-      const sgn = layer === 0 ? 1 : -1
-      const p = (uu, vv) => grid[uu][vv][layer]
-      const n = (uu, vv) => normals[uu][vv].clone().multiplyScalar(sgn)
-      quad(p(u, v), p(u + 1, v), p(u + 1, v + 1), p(u, v + 1),
-        n(u, v), n(u + 1, v), n(u + 1, v + 1), n(u, v + 1),
-        U(u, v), U(u + 1, v), U(u + 1, v + 1), U(u, v + 1), n(u, v))
+    const base = pos.length / 3
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= na; j++) {
+      const v = i / nu, a = (j / na) * Math.PI * 2
+      const p = point(v, a)
+      e1.subVectors(point(v + eps, a), point(v - eps, a))
+      e2.subVectors(point(v, a + eps), point(v, a - eps))
+      n.crossVectors(e1, e2).multiplyScalar(-side).normalize().transformDirection(inv)
+      p.sub(frame0.p).applyMatrix4(inv)
+      pos.push(p.x, p.y, p.z)
+      nor.push(n.x, n.y, n.z)
+      c.copy(colors[0]).lerp(colors[1], Math.min(1, v * 2.2)).lerp(colors[2], Math.max(0, v * 1.7 - 0.7))
+      col.push(c.r, c.g, c.b)
+      if (i < nu && j < na) {
+        const k = base + i * (na + 1) + j, m = k + na + 1
+        if (side > 0) idx.push(k, k + 1, m, k + 1, m + 1, m)
+        else idx.push(k, m, k + 1, k + 1, m, m + 1)
+      }
     }
   }
-  const faceCount = pos.length / 3
-
-  // Walls on every boundary edge of the kept region (outer rim and hole rims)
-  const centre = (u, v) => grid[u][v][0].clone().add(grid[u + 1][v + 1][0]).multiplyScalar(0.5)
-  const edges = [
-    [0, -1, (u, v) => [[u, v], [u + 1, v]]],
-    [0, 1, (u, v) => [[u, v + 1], [u + 1, v + 1]]],
-    [-1, 0, (u, v) => [[u, v], [u, v + 1]]],
-    [1, 0, (u, v) => [[u + 1, v], [u + 1, v + 1]]]
-  ]
-  for (let u = 0; u < nu; u++) for (let v = 0; v < nv; v++) {
-    if (!kept(u, v)) continue
-    for (const [du, dv, get] of edges) {
-      if (kept(u + du, v + dv)) continue
-      const [[ua, va], [ub, vb]] = get(u, v)
-      const a = grid[ua][va][0], b = grid[ub][vb][0], c = grid[ub][vb][1], d = grid[ua][va][1]
-      const mid = a.clone().add(b).multiplyScalar(0.5)
-      const out = mid.sub(centre(u, v)).normalize()
-      quad(a, b, c, d, out, out, out, out, [0, 0], [1, 0], [1, 0.1], [0, 0.1], out)
-    }
-  }
-
   const g = new BufferGeometry()
   g.setAttribute('position', new Float32BufferAttribute(pos, 3))
   g.setAttribute('normal', new Float32BufferAttribute(nor, 3))
-  g.setAttribute('uv', new Float32BufferAttribute(uv, 2))
-  g.addGroup(0, faceCount, 0)
-  g.addGroup(faceCount, pos.length / 3 - faceCount, 1)
+  g.setAttribute('color', new Float32BufferAttribute(col, 3))
+  g.setIndex(idx)
   g.computeBoundingSphere()
   return g
 }

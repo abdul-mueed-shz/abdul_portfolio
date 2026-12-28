@@ -3,10 +3,10 @@
     <!-- 01 Arrival -->
     <section class="arrival" :style="gate(-1, 0, 0.075, 0.11)" :aria-hidden="vis(-1, 0, 0.075, 0.11) ? null : 'true'">
       <p class="mono kicker" :style="fade(-1, 0, 0.075, 0.11)">The Space Between — a portfolio</p>
-      <p class="role display" :style="fade(-1, 0, 0.075, 0.11)" aria-label="Software engineer and product builder">
+      <p class="role display" :style="fade(-1, 0, 0.075, 0.11)" aria-label="Full-stack engineer and product builder">
         <template v-for="(word, w) in roleWords" :key="w"><span class="word" aria-hidden="true"><span v-for="(ch, i) in word.chars" :key="i" class="ch" :style="{ '--d': `${0.6 + (word.offset + i) * 0.022}s` }">{{ ch }}</span></span>{{ ' ' }}</template>
       </p>
-      <p class="where" :style="fade(-1, 0, 0.075, 0.11)">Based in Lahore, Pakistan.<br />Open to remote roles worldwide.</p>
+      <p class="where" :style="fade(-1, 0, 0.075, 0.11)">{{ profile.proof }}<br />Lahore, Pakistan. Open to remote roles worldwide.</p>
       <div class="arrival-actions" :inert="vis(-1, 0, 0.075, 0.11) ? null : true">
         <button type="button" class="btn-gold" :style="fade(-1, 0, 0.075, 0.11)" @click="$emit('navigate', 'work')">See the work <span aria-hidden="true">→</span></button>
         <button type="button" class="btn-glass glass glass-pill" :style="fade(-1, 0, 0.075, 0.11)" @click="$emit('navigate', 'contact')">Get in touch</button>
@@ -97,7 +97,18 @@
         <p class="mono kicker">05 — The Person</p>
         <h2 id="person-title" class="display person-title">Enterprise engineer,<br /><span class="serif-italic">product founder.</span></h2>
         <p v-for="(line, i) in personStory" :key="i">{{ line }}</p>
+        <a class="certs-link ink-link" href="#/glance">See {{ certifications.length }} certifications →</a>
       </div>
+    </section>
+    <section class="certs glass-light" :style="fade(0.865, 0.882, 0.915, 0.93)" :inert="vis(0.865, 0.882, 0.915, 0.93) ? null : true" aria-labelledby="certs-title">
+      <h2 id="certs-title" class="mono certs-title">Certifications</h2>
+      <ul>
+        <li v-for="c in certifications" :key="c.name">
+          <a v-if="c.href" class="ink-link" :href="c.href" target="_blank" rel="noopener noreferrer">{{ c.name }} ↗<span class="sr-only"> (verify certificate, opens in a new tab)</span></a>
+          <template v-else>{{ c.name }}</template>
+          <span>{{ c.issuer }}</span>
+        </li>
+      </ul>
     </section>
 
     <!-- 06 Final scene -->
@@ -141,7 +152,7 @@
 
 <script setup>
 import { computed, reactive, watch } from 'vue'
-import { expertise, experience, profile, projects, story } from '../../data/profile.js'
+import { certifications, expertise, experience, profile, projects, story } from '../../data/profile.js'
 import { CHAPTERS, exhibitProgress, exhibitSide } from '../../experience/navigation.js'
 import ContactLinks from '../ui/ContactLinks.vue'
 import ClientOffer from '../ui/ClientOffer.vue'
@@ -170,7 +181,7 @@ const fade = (a, b, c, d) => {
 /** Visibility only, for sections whose children carry their own fade. */
 const gate = (a, b, c, d) => ({ visibility: win(a, b, c, d) < 0.01 ? 'hidden' : 'visible' })
 let offset = 0
-const roleWords = 'SOFTWARE ENGINEER / PRODUCT BUILDER'.split(' ').map(word => { const w = { chars: [...word], offset }; offset += word.length + 1; return w })
+const roleWords = 'FULL-STACK ENGINEER / PRODUCT BUILDER'.split(' ').map(word => { const w = { chars: [...word], offset }; offset += word.length + 1; return w })
 const kinetic = [
   { serif: 'Abstract', text: 'ideas,' },
   { serif: '', text: 'folded into structure,' },
@@ -227,7 +238,7 @@ function finalWordStyle(i) {
 @keyframes chIn { to { opacity: 1; transform: none; } }
 .where { margin-top: 16px; color: var(--ink-soft); font-size: var(--step-0); line-height: 1.6; letter-spacing: 0.02em; }
 
-.cue { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; color: var(--ink-soft); transition: opacity 0.6s; }
+.cue { position: absolute; left: 41%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 12px; color: var(--ink-soft); transition: opacity 0.6s; }
 .cue i { width: 1px; height: 46px; background: linear-gradient(var(--ivory), transparent); animation: cue 2.4s var(--ease-in-out) infinite; transform-origin: top; }
 @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
@@ -288,6 +299,14 @@ function finalWordStyle(i) {
 .person-title .serif-italic { color: var(--copper); font-stretch: normal; }
 .person-text p:not(.kicker) { color: rgba(21, 14, 10, 0.78); margin-top: 10px; }
 
+.certs { position: absolute; right: var(--gutter); bottom: clamp(72px, 12vh, 130px); width: min(360px, 27vw); padding: clamp(18px, 1.7vw, 26px); color: var(--espresso); }
+.certs-title { color: var(--copper); font-weight: 400; margin-bottom: 8px; }
+.certs ul { list-style: none; margin: 0; padding: 0; }
+.certs li { padding: 8px 0; border-top: 1px solid rgba(21, 14, 10, 0.16); font-size: var(--step--1); line-height: 1.35; }
+.certs li:first-child { border-top: 0; }
+.certs li span:not(.sr-only) { display: block; color: rgba(21, 14, 10, 0.72); }
+.certs-link { display: none; margin-top: 12px; color: var(--copper); }
+
 /* Final */
 .final { position: absolute; inset: auto var(--gutter) clamp(28px, 5vh, 56px); color: var(--espresso); }
 .final .kicker { color: rgba(21, 14, 10, 0.75); }
@@ -340,7 +359,9 @@ function finalWordStyle(i) {
 .mobile .t-org { display: none; }
 .mobile .t-period { grid-row: auto; }
 .mobile .person { bottom: 56px; grid-template-columns: 88px 1fr; gap: 18px; left: 12px; right: 12px; padding: 18px; align-items: start; }
-.mobile .person-text p:not(.kicker):last-child { display: none; }
+.mobile .person-text p:not(.kicker):last-of-type { display: none; }
+.mobile .certs { display: none; }
+.mobile .certs-link { display: inline-block; padding: 6px 0; }
 .mobile .final .kicker { display: none; }
 .mobile .final-title { font-size: clamp(1.9rem, 10.2vw, 3.6rem); }
 .mobile .final { left: 12px; right: 12px; bottom: 14px; }
@@ -356,6 +377,12 @@ function finalWordStyle(i) {
   .mobile .final-title { font-size: clamp(1.5rem, 8vw, 2rem); margin-bottom: 14px; }
 }
 
+/* No room for the certificates beside the story: link to the list instead */
+@media (max-width: 1180px) {
+  .certs { display: none; }
+  .certs-link { display: inline-block; }
+}
+
 /* Short laptop windows */
 @media (max-height: 820px) and (min-width: 900px) {
   .eng-text, .eng-marbles :deep(.m-note) { display: none; }
@@ -363,6 +390,8 @@ function finalWordStyle(i) {
   .eng-marbles { margin-top: 16px; }
   .engineer { bottom: 62px; }
   .timeline li { padding: 7px 0; }
+  .certs { bottom: 78px; }
+  .certs li { padding: 5px 0; }
   .final { bottom: 24px; }
   .final .kicker, .colophon { display: none; }
   .final-title { font-size: min(clamp(2.3rem, 0.6rem + 5vw, 6rem), 10.5vh); }
@@ -380,8 +409,11 @@ function finalWordStyle(i) {
   .c-text { display: none; }
   .rail { display: none; }
   .engineer .timeline { display: none; }
-  .person .portrait { display: none; }
-  .person-text p:not(.kicker):last-child { display: none; }
+  .person .portrait, .certs { display: none; }
+  .person { grid-template-columns: minmax(0, 60ch); bottom: 44px; padding: 14px 20px; }
+  .person-title { font-size: 1.5rem; margin-bottom: 8px; }
+  .certs-link { display: inline-block; }
+  .person-text p:not(.kicker):last-of-type { display: none; }
   .final { bottom: 14px; }
   .final .kicker, .final-note, .colophon, .final-offer, .eng-marbles { display: none; }
   .final-plate { width: auto; }

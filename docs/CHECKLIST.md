@@ -79,3 +79,13 @@ by `scripts/verify.mjs` or by reviewing rendered frames — not inferred from co
   ever looks too clean; the procedural pipeline is the current source of truth.
 - Consider an opt-in ambient score (off by default) only if it is composed for this piece.
 - Every push to `main` updates the live site; ask Ali first.
+
+## New sculpture and content (December 2026)
+- [x] Impossible Fold rebuilt as a ring of gold blades; three shapes compared in the real scene first.
+- [x] Frame rate at 1536 × 730, 1.25 scale, uncapped, start of the page: high 18 → 41 fps, low 44 → 57 fps.
+- [x] Jagged edges on the lightest desktop tier fixed (FXAA was missing there) and the tier keeps full resolution.
+- [x] Arrival proof line, "How I work" and eight certifications (six with checked links) in At a glance and the static page.
+- [x] Still and share image rendered again.
+- [x] Certificates shown in Chapter 05 (panel on wide screens, link to the list on small ones).
+- [x] ibex product and client names removed everywhere; exhibit 06 is now the Attendance Portal.
+- [x] Resume rebuilt from `resume/resume.html`: one page, 13 of 13 parsing checks (the old file passed 7).

@@ -9,12 +9,13 @@
       <div class="s-hero-text">
         <p class="mono kicker">The Space Between — a portfolio</p>
         <h1 class="display s-name">ALI HAIDER</h1>
-        <p class="display s-role">Software Engineer / Product Builder</p>
+        <p class="display s-role">{{ profile.role }}</p>
         <p class="s-line serif-italic">The space between an idea and a working product.</p>
+        <p class="s-where">{{ profile.proof }}</p>
         <p class="s-where">{{ profile.roleLong }}. Based in {{ profile.location }}.</p>
       </div>
       <figure v-if="stillOk" class="s-still">
-        <img :src="stillSrc" alt="Rendered still of The Impossible Fold, the portfolio's sculptural installation" width="1600" height="1000" @error="stillOk = false" />
+        <img :src="stillSrc" alt="Rendered still of The Impossible Fold, a ring of slender gold blades and the portfolio's signature sculpture" width="1600" height="1000" @error="stillOk = false" />
       </figure>
     </header>
 
@@ -49,7 +50,7 @@
         <li v-for="e in experience" :key="e.id">
           <span class="mono">{{ e.period }}</span>
           <strong>{{ e.role }} — {{ e.org }}</strong>
-          <span class="s-soft">{{ e.note }}</span>
+          <span v-if="e.note" class="s-soft">{{ e.note }}</span>
         </li>
       </ol>
     </section>

@@ -57,7 +57,7 @@ export function signatureObject(id, mats) {
   g.name = `signature-${id}`
   const add = (geo, mat, x = 0, y = 0, z = 0) => { const m = new Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; g.add(m); return m }
 
-  if (id === 'enteract-engage') {
+  if (id === 'agent-workspace') {
     // Three channel panes held in depth: social, messaging, voice
     for (let i = 0; i < 3; i++) {
       const pane = add(new RoundedBoxGeometry(0.62, 0.82, 0.03, 2, 0.012), i === 1 ? mats.porcelain : mats.glass, (i - 1) * 0.16, 0.45 + i * 0.05, (i - 1) * 0.22)
@@ -99,10 +99,12 @@ export function signatureObject(id, mats) {
     const a = add(geo, mats.iridescent, -0.17, 0.55, 0); a.rotation.y = 0.55
     const b = add(geo, mats.titanium, 0.17, 0.55, 0); b.rotation.y = -0.55
   } else {
-    // Flight arc over a stack of rooms
-    for (let k = 0; k < 4; k++) add(new BoxGeometry(0.42, 0.12, 0.42), k % 2 ? mats.graphite : mats.porcelain, -0.25, 0.06 + k * 0.13, 0)
-    const arc = new CatmullRomCurve3([new Vector3(-0.25, 0.55, 0), new Vector3(0.05, 1.05, 0.05), new Vector3(0.45, 0.85, 0), new Vector3(0.6, 0.2, 0)])
-    add(new TubeGeometry(arc, 48, 0.012, 6, false), mats.edge)
+    // A small turnstile: post, hub and three arms
+    add(new RoundedBoxGeometry(0.2, 0.95, 0.34, 2, 0.03), mats.graphite, 0.24, 0.475, 0)
+    const hub = add(new BoxGeometry(0.1, 0.13, 0.13), mats.titanium, 0.1, 0.72, 0)
+    hub.rotation.x = Math.PI / 4
+    const arm = new BoxGeometry(0.52, 0.035, 0.035)
+    for (const a of [0, 0.85, -0.85]) add(arm, mats.edge, 0.08 - Math.cos(a) * 0.26, 0.72 + Math.sin(a) * 0.26, 0).rotation.z = -a
   }
   return g
 }

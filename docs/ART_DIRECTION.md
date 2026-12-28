@@ -26,20 +26,21 @@ What made the references work, and what we took as principles:
 ## Concept
 
 **THE SPACE BETWEEN.** Ali's work happens between an abstract idea and a shipped product. The installation
-makes that literal: an impossible, one-sided folded form is taken apart, the visitor passes through its
-centre, and its plates become the architecture that holds the real work.
+makes that literal: a ring of gold blades is loosened, the visitor passes through its
+centre, and its blades become the architecture that holds the real work.
 
 ## The Impossible Fold
-- **Why a Möbius band:** an endless, one-sided surface is a recognisable sculptural silhouette (in the
-  lineage of Max Bill's *Endless Ribbon*) that is neither a sphere/torus nor a particle cloud. The twist reads
-  differently from every camera angle, which rewards an orbiting camera.
-- **Why plates:** a continuous ribbon was tried in the previous prototype and read as "wireframe ribbons".
-  Thick plates with real hinges, polished edges and precision cuts read as fabricated objects. Plates also
-  give the transformation a vocabulary: slide apart, fold, gather into an iris, become partitions.
-- **Construction:** superelliptic spine (n = 2.25) with a 1.25 m saddle; width 1.45–2.2 m; 28 plates; each
-  plate is two hinged leaves meeting at a crease (dihedral 158° at rest, 72° at peak fold); slots on every
-  fourth plate, a window on others; walls rendered as polished edges.
-- **Core:** an 11-louvre twisted stack that fans open and splits to form a doorway during the passage.
+- **Why it changed (December 2026):** the first Fold was a Möbius band of 28 plates in five materials with slots,
+  windows and a louvre core. Ali asked for something more premium. The honest critique: too many parts competing.
+  Three replacements were rendered in the real scene: a ring of blades, a winged band and a smooth ribbon. The
+  ribbon read as plastic, the wing had a weak silhouette, the ring read as jewellery.
+- **Why blades:** 140 repeated, slightly different edges catch the light one after another, so a small camera move
+  makes a highlight travel around the whole form. It also keeps the old vocabulary: loosen, gather into an iris,
+  become architecture.
+- **Construction:** circular spine (radius 2.6 m); the blade direction turns 360° around the loop, so the ring closes
+  without a seam. Each blade is a lens section 0.34 × 0.045 m, tapered to a fine tip, curved and twisted along its length.
+  Five blades form a plate; each plate has two hinged halves (164° at rest, 104° at the iris).
+- **Empty centre:** "the space between" is now literally the middle of the sculpture.
 
 ## Colour: espresso, gold and amber (December 2026 redesign)
 The first version was obsidian with lavender and persimmon. It read as cool and technical. The redesign asks for
@@ -58,14 +59,13 @@ finale sky 5.1.
 | Liquid glass | Captions, panels, header, menu | Text stays readable over a moving 3D scene. |
 | Pond ripple | Finale | A quiet last moment that answers the visitor's hand beside the contact links. |
 
-Left out: paper burn, glass shatter (destructive mood next to "hire me"), silk page (fights the hard folded
-plates), particle text (named anti-pattern, hard to read), flashlight mode (the arrival already has a
+Left out: paper burn, glass shatter (destructive mood next to "hire me"), silk page (fights the hard metal
+blades), particle text (named anti-pattern, hard to read), flashlight mode (the arrival already has a
 pointer-following lamp, and hiding content from recruiters is a bad trade).
 
 ## Materials
-Champagne gold (brushed roughness map), dark bronze, ivory porcelain (clearcoat), amber glass (transmission on
-high and medium tiers; translucent fallback elsewhere), a few polished gold plates, polished edges, espresso
-stone. The premium look comes from roughness contrast and environment reflections from a designed warm studio
+Sculpture: one gold (roughness 0.3) with vertex colour from bronze to pale gold. Exhibits: champagne gold, dark bronze,
+ivory porcelain, translucent amber glass. Architecture: espresso stone. The premium look comes from roughness contrast and environment reflections from a designed warm studio
 environment (softboxes) — not from emissive glow.
 
 ## Light and atmosphere

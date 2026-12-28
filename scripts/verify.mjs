@@ -207,7 +207,7 @@ try {
     const page = await open({ width: 1280, height: 800, hash: '#/glance', query: '?quality=low' })
     await page.waitForSelector('#site-menu #glance', { timeout: 60000 }).catch(() => {})
     await wait(1200)
-    const g = await page.evaluate(() => { const el = document.querySelector('#site-menu #glance'); if (!el) return null; const r = el.getBoundingClientRect(); return { visible: r.top < innerHeight && r.bottom > 0, resume: el.querySelector('a')?.getAttribute('href') } })
+    const g = await page.evaluate(() => { const el = document.querySelector('#site-menu #glance'); if (!el) return null; const r = el.getBoundingClientRect(); return { visible: r.top < innerHeight && r.bottom > 0, resume: el.querySelector('a.btn-gold')?.getAttribute('href') } })
     check('#/glance opens the recruiter summary with a resume download', g && g.visible && g.resume?.endsWith('.pdf'), JSON.stringify(g))
     await page.screenshot({ path: `${OUT}/frames/recruiter-summary.png` })
     await page.close()
@@ -222,7 +222,7 @@ try {
       check('prerendered /work/raahee/ has its own title, canonical and OG image', html.includes('<title>Raahee — case study · Ali Haider') && html.includes('rel="canonical"') && html.includes('og:image') && html.includes('application/ld+json'))
       const sm = await page.goto(BASE + 'sitemap.xml')
       const xml = sm.status() === 200 ? await sm.text() : ''
-      check('sitemap.xml lists all case studies', ['raahee', 'intevo-pulse', 'enteract-engage', 'thexperto', 'intevo', 'voltro'].every(id => xml.includes(`/work/${id}/`)))
+      check('sitemap.xml lists all case studies', ['raahee', 'intevo-pulse', 'agent-workspace', 'thexperto', 'intevo', 'attendance-portal'].every(id => xml.includes(`/work/${id}/`)))
     } else console.log('SKIP  prerendered pages (dev server; run against vite preview)')
     await page.close()
   }
@@ -238,7 +238,7 @@ try {
     check('static portfolio images keep their 3:2 proportions', ratios.length === 6 && ratios.every(r => Math.abs(r - 1.5) < 0.05), ratios.join(', '))
     await page.click('.s-work li:nth-child(1) a')
     await page.waitForSelector('.case h1')
-    check('case studies work without WebGL', (await page.$eval('.case h1', e => e.textContent)) === 'Enteract Engage')
+    check('case studies work without WebGL', (await page.$eval('.case h1', e => e.textContent)) === 'Agent Workspace')
     const three = await page.evaluate(() => performance.getEntriesByType('resource').some(r => /three-.*\.js|three\.module/.test(r.name)))
     check('static mode does not download three.js', !three)
     await page.close()

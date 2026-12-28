@@ -43,8 +43,8 @@ export class EngineerAtrium {
       ['NgRx', 'state', 3.2, 1.5, 0.6, -1.6, 4.8],
       ['Signals', 'reactivity', 4.4, 1.5, 0.42, 2.6, 4.8],
       ['SignalR', 'real-time', 4.0, 1.4, 1.2, 7.0, 0.8],
-      ['Jasmine · Karma', 'testing', 5.0, 1.3, 0.25, -6.6, -5.6],
-      ['SonarQube · CI', 'quality', 5.0, 1.3, 0.7, 1.8, -6.4]
+      ['Next.js · Node.js', 'full stack', 5.0, 1.3, 0.25, -6.6, -5.6],
+      ['Supabase', 'data', 5.0, 1.3, 0.7, 1.8, -6.4]
     ]
     this.slabs = slabs.map(([text, sub, w, d, h, x, z, emphasis], i) => {
       const g = new Group()

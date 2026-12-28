@@ -13,6 +13,21 @@
     <ul class="g-highlights">
       <li v-for="(h, i) in atAGlance.highlights" :key="i">{{ h }}</li>
     </ul>
+    <h3 class="mono g-sub">How I work</h3>
+    <ol class="g-steps">
+      <li v-for="s in approach" :key="s.title">
+        <strong>{{ s.title }}</strong>
+        <span>{{ s.text }}</span>
+      </li>
+    </ol>
+    <h3 class="mono g-sub">Certifications</h3>
+    <ul class="g-certs">
+      <li v-for="c in certifications" :key="c.name">
+        <a v-if="c.href" class="ink-link" :href="c.href" target="_blank" rel="noopener noreferrer">{{ c.name }} ↗<span class="sr-only"> (verify certificate, opens in a new tab)</span></a>
+        <template v-else>{{ c.name }}</template>
+        <span class="g-issuer">{{ c.issuer }}</span>
+      </li>
+    </ul>
     <div class="g-actions">
       <a class="btn-gold" :href="profile.links.resume" target="_blank" rel="noopener noreferrer" @click="trackContact('resume')">
         Download resume <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span>
@@ -24,7 +39,7 @@
 </template>
 
 <script setup>
-import { atAGlance, profile } from '../../data/profile.js'
+import { approach, atAGlance, certifications, profile } from '../../data/profile.js'
 import { trackContact } from '../../utils/tracking.js'
 
 defineProps({ uid: { type: String, default: 'glance' } })
@@ -40,6 +55,13 @@ defineProps({ uid: { type: String, default: 'glance' } })
 .g-highlights { padding: 0; list-style: none; display: grid; gap: 8px; }
 .g-highlights li { position: relative; padding-left: 20px; font-size: var(--step--1); line-height: 1.5; }
 .g-highlights li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 10px; height: 1px; background: var(--gold); }
+.g-sub { color: var(--gold); font-weight: 400; margin: 6px 0 -8px; }
+.g-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
+.g-steps li { display: grid; gap: 4px; align-content: start; font-size: var(--step--1); line-height: 1.5; }
+.g-steps strong { font-size: var(--step-0); font-stretch: 112%; font-weight: 450; }
+.g-steps span { color: var(--ink-soft); }
+.g-certs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; font-size: var(--step--1); line-height: 1.45; }
+.g-issuer { display: block; color: var(--ink-faint); }
 .g-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-@media (max-width: 560px) { .g-facts { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .g-facts, .g-steps, .g-certs { grid-template-columns: 1fr; } }
 </style>

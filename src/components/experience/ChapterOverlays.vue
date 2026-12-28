@@ -103,12 +103,15 @@
     <section class="certs glass-light" :style="fade(0.865, 0.882, 0.915, 0.93)" :inert="vis(0.865, 0.882, 0.915, 0.93) ? null : true" aria-labelledby="certs-title">
       <h2 id="certs-title" class="mono certs-title">Certifications</h2>
       <ul>
-        <li v-for="c in certifications" :key="c.name">
-          <a v-if="c.href" class="ink-link" :href="c.href" target="_blank" rel="noopener noreferrer">{{ c.name }} ↗<span class="sr-only"> (verify certificate, opens in a new tab)</span></a>
-          <template v-else>{{ c.name }}</template>
-          <span>{{ c.issuer }}</span>
+        <li v-for="c in shownCerts" :key="c.name">
+          <a :href="c.href" target="_blank" rel="noopener noreferrer">
+            <img :src="c.image" alt="" width="720" height="480" loading="lazy" decoding="async" />
+            <span class="cert-name">{{ c.name }} ↗<span class="sr-only"> (verify certificate, opens in a new tab)</span></span>
+            <span class="cert-issuer">{{ c.issuer }}</span>
+          </a>
         </li>
       </ul>
+      <p class="cert-more">Also: {{ moreCerts }}</p>
     </section>
 
     <!-- 06 Final scene -->
@@ -212,6 +215,8 @@ function captionStyle(i) {
 const firstSentence = s => s.split(/(?<=\.)\s/)[0]
 
 const personStory = [story[1], story[2]]
+const shownCerts = certifications.filter(c => c.image)
+const moreCerts = certifications.filter(c => !c.image).map(c => `${c.name} (${c.issuer})`).join(', ')
 
 const finalWords = ["LET'S", 'MAKE', 'SOMETHING', 'REMARKABLE.']
 function finalWordStyle(i) {
@@ -299,12 +304,15 @@ function finalWordStyle(i) {
 .person-title .serif-italic { color: var(--copper); font-stretch: normal; }
 .person-text p:not(.kicker) { color: rgba(21, 14, 10, 0.78); margin-top: 10px; }
 
-.certs { position: absolute; right: var(--gutter); bottom: clamp(72px, 12vh, 130px); width: min(360px, 27vw); padding: clamp(18px, 1.7vw, 26px); color: var(--espresso); }
-.certs-title { color: var(--copper); font-weight: 400; margin-bottom: 8px; }
-.certs ul { list-style: none; margin: 0; padding: 0; }
-.certs li { padding: 8px 0; border-top: 1px solid rgba(21, 14, 10, 0.16); font-size: var(--step--1); line-height: 1.35; }
-.certs li:first-child { border-top: 0; }
-.certs li span:not(.sr-only) { display: block; color: rgba(21, 14, 10, 0.72); }
+.certs { position: absolute; right: var(--gutter); bottom: clamp(72px, 12vh, 130px); width: min(390px, 28vw); padding: clamp(16px, 1.5vw, 24px); color: var(--espresso); }
+.certs-title { color: var(--copper); font-weight: 400; margin-bottom: 12px; }
+.certs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; }
+.certs a { display: grid; gap: 1px; text-decoration: none; color: inherit; font-size: 0.8rem; line-height: 1.3; }
+.certs img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid rgba(21, 14, 10, 0.18); margin-bottom: 5px; transition: transform 0.5s var(--ease-out); }
+.certs a:hover img, .certs a:focus-visible img { transform: translateY(-3px); }
+.certs a:hover .cert-name { color: var(--copper); }
+.cert-issuer, .cert-more { color: rgba(21, 14, 10, 0.72); }
+.cert-more { margin-top: 12px; font-size: 0.76rem; line-height: 1.4; }
 .certs-link { display: none; margin-top: 12px; color: var(--copper); }
 
 /* Final */
@@ -390,12 +398,18 @@ function finalWordStyle(i) {
   .eng-marbles { margin-top: 16px; }
   .engineer { bottom: 62px; }
   .timeline li { padding: 7px 0; }
-  .certs { bottom: 78px; }
-  .certs li { padding: 5px 0; }
+  .certs { bottom: 78px; width: min(330px, 25vw); }
+  .certs ul { gap: 9px 12px; }
+  .certs img { aspect-ratio: 2 / 1; }
+  .cert-more { display: none; }
   .final { bottom: 24px; }
   .final .kicker, .colophon { display: none; }
   .final-title { font-size: min(clamp(2.3rem, 0.6rem + 5vw, 6rem), 10.5vh); }
   .final-note { margin: 12px 0 14px; max-width: none; }
+}
+@media (max-height: 760px) and (min-width: 900px) {
+  .cert-issuer { display: none; }
+  .cert-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 /* Short landscape screens (phones held sideways) */
 @media (max-height: 520px) and (orientation: landscape) {

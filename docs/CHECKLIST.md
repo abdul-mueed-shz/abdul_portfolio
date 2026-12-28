@@ -89,3 +89,5 @@ by `scripts/verify.mjs` or by reviewing rendered frames — not inferred from co
 - [x] Certificates shown in Chapter 05 (panel on wide screens, link to the list on small ones).
 - [x] ibex product and client names removed everywhere; exhibit 06 is now the Attendance Portal.
 - [x] Resume rebuilt from `resume/resume.html`: one page, 13 of 13 parsing checks (the old file passed 7).
+- [x] Certificate pictures in Chapter 05 and At a glance; Intevo Pulse images, accent and copy match its purple site (Dec 2026).
+- [x] Positioning: frontend-focused full-stack engineer on the site and the resume.

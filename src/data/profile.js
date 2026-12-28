@@ -180,7 +180,7 @@ export const projects = [
     org: 'Intevo',
     period: 'Product of Intevo',
     role: 'Frontend — client app, Ops dashboard and product site',
-    accent: '#ecd2a0',
+    accent: '#a682ff',
     image: '/images/products/pulse.webp',
     gallery: ['/images/products/pulse-detail-1.webp', '/images/products/pulse-detail-2.webp'],
     links: [
@@ -188,14 +188,15 @@ export const projects = [
       { label: 'Client app', href: 'https://app.intevopulse.ai' },
       { label: 'Ops dashboard', href: 'https://ops.intevopulse.ai' }
     ],
-    overview: 'Intevo Pulse is an AI voice product built within Intevo. It runs realtime AI voice agents for call centres, handling inbound support conversations, with live monitoring and full call transcripts.',
-    problem: 'Call centres lose callers to long hold times and repetitive tier-one traffic. Teams running AI voice agents also need to see what every live call is doing and step in when a human is needed.',
+    overview: 'Intevo Pulse gives companies AI voice agents that answer and place business calls. The agents answer customer questions, qualify sales leads, book appointments and transfer a call to a person when one is needed.',
+    problem: 'Sales and support teams lose calls to long queues, closed hours and slow follow-up. When an AI agent takes those calls, the team also has to see what was said, what happened next and when a person should step in.',
     responsibility: 'I delivered production interfaces for Intevo Pulse: the client application, the operations dashboard and the product website. The AI, telephony and backend infrastructure are the work of the wider Intevo team and are not claimed here.',
     features: [
-      'Product site with an in-browser live demo, where visitors speak to a real AI voice agent.',
-      'Operations console showing live transcripts, sentiment, containment and latency for concurrent calls.',
-      'Warm handoff to human agents with the transcript and detected intent attached.',
-      'Client application for teams using the platform.'
+      'Inbound agents for support, bookings and after-hours calls; outbound agents for lead follow-up and campaigns.',
+      'One console for agents, campaigns, live monitoring, recordings and transcripts.',
+      'Handoff to a person with a summary and the transcript so far.',
+      'CRM and webhook connections, so results reach the customer\'s own tools.',
+      'A product site where visitors can talk to a real AI agent in the browser.'
     ],
     challenges: [
       'Making dense, fast-changing call data legible at a glance.',
@@ -347,12 +348,12 @@ export const approach = [
 
 /** From the resume and Ali's LinkedIn profile. Every link was opened and showed his certificate (Dec 2026). */
 export const certifications = [
-  { name: 'Angular, top 25%', issuer: 'TestDome, 2023', href: 'https://www.testdome.com/certificates/0e5848e79e8e4a9495ade58dbe2948a3' },
-  { name: 'Claude 101', issuer: 'Claude Academy, 2026', href: 'https://academy.claude.com/verify/078efbd7ea7cf339f6f8e2efa9cf4648' },
-  { name: 'AI Fluency: Framework and foundations', issuer: 'Claude Academy, 2026', href: 'https://academy.claude.com/verify/dbf5b4bc74eece2b1c2cb758112bfbd4' },
-  { name: 'Google Project Management', issuer: 'Google on Coursera, 2025', href: 'https://coursera.org/verify/professional-cert/BQWMDOEVSA2R' },
-  { name: 'Introduction to Software Product Management', issuer: 'University of Alberta on Coursera, 2024', href: 'https://www.coursera.org/account/accomplishments/verify/DW6F5NTWAEGF' },
-  { name: 'JavaScript Algorithms and Data Structures', issuer: 'freeCodeCamp, 2023', href: 'https://freecodecamp.org/certification/iamabedi_26/javascript-algorithms-and-data-structures' },
+  { name: 'Angular, top 25%', issuer: 'TestDome, 2023', href: 'https://www.testdome.com/certificates/0e5848e79e8e4a9495ade58dbe2948a3', image: '/images/certificates/testdome-angular.webp' },
+  { name: 'Claude 101', issuer: 'Claude Academy, 2026', href: 'https://academy.claude.com/verify/078efbd7ea7cf339f6f8e2efa9cf4648', image: '/images/certificates/claude-101.webp' },
+  { name: 'AI Fluency: Framework and foundations', issuer: 'Claude Academy, 2026', href: 'https://academy.claude.com/verify/dbf5b4bc74eece2b1c2cb758112bfbd4', image: '/images/certificates/ai-fluency.webp' },
+  { name: 'Google Project Management', issuer: 'Google on Coursera, 2025', href: 'https://coursera.org/verify/professional-cert/BQWMDOEVSA2R', image: '/images/certificates/google-project-management.webp' },
+  { name: 'Introduction to Software Product Management', issuer: 'University of Alberta on Coursera, 2024', href: 'https://www.coursera.org/account/accomplishments/verify/DW6F5NTWAEGF', image: '/images/certificates/software-product-management.webp' },
+  { name: 'JavaScript Algorithms and Data Structures', issuer: 'freeCodeCamp, 2023', href: 'https://freecodecamp.org/certification/iamabedi_26/javascript-algorithms-and-data-structures', image: '/images/certificates/freecodecamp-javascript.webp' },
   { name: 'Angular Essential Training', issuer: 'LinkedIn Learning, 2023' },
   { name: 'Product Management', issuer: 'Great Learning, 2023' }
 ]

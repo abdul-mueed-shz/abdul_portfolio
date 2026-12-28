@@ -26,7 +26,7 @@ Durable guidance for future sessions. Read this before changing anything. Deeper
 - The resume is a general, one-page CV (label: "PDF · 1 page"). Edit `resume/resume.html`, then run
   `node scripts/build-resume.mjs`. Keep one column, standard headings, "title, then date" lines and no icons: ATS parsers
   read the text layer in order. Certifications come from it
-  and from Ali's LinkedIn (six links opened and checked in Dec 2026; the other two have no public link).
+  and from Ali's LinkedIn, with pictures in `public/images/certificates/` (six links opened and checked in Dec 2026; the other two have no public link).
 - AI-assisted development is described by naming **Claude Code**.
 - **Intevo** = the company (product & technology engineering, theintevo.com). Ali is a **Co-Founder**.
   **Intevo Pulse** = an AI voice product of Intevo (intevopulse.ai, app., ops.). Separate case studies.

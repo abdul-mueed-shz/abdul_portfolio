@@ -23,7 +23,10 @@
     <h3 class="mono g-sub">Certifications</h3>
     <ul class="g-certs">
       <li v-for="c in certifications" :key="c.name">
-        <a v-if="c.href" class="ink-link" :href="c.href" target="_blank" rel="noopener noreferrer">{{ c.name }} ↗<span class="sr-only"> (verify certificate, opens in a new tab)</span></a>
+        <a v-if="c.href" :href="c.href" target="_blank" rel="noopener noreferrer">
+          <img :src="c.image" alt="" width="720" height="480" loading="lazy" decoding="async" />
+          {{ c.name }} ↗<span class="sr-only"> (verify certificate, opens in a new tab)</span>
+        </a>
         <template v-else>{{ c.name }}</template>
         <span class="g-issuer">{{ c.issuer }}</span>
       </li>
@@ -60,8 +63,11 @@ defineProps({ uid: { type: String, default: 'glance' } })
 .g-steps li { display: grid; gap: 4px; align-content: start; font-size: var(--step--1); line-height: 1.5; }
 .g-steps strong { font-size: var(--step-0); font-stretch: 112%; font-weight: 450; }
 .g-steps span { color: var(--ink-soft); }
-.g-certs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; font-size: var(--step--1); line-height: 1.45; }
+.g-certs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 20px; font-size: var(--step--1); line-height: 1.45; }
+.g-certs a { color: inherit; text-decoration: none; }
+.g-certs a:hover, .g-certs a:focus-visible { color: var(--gold); }
+.g-certs img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 8px; }
 .g-issuer { display: block; color: var(--ink-faint); }
 .g-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
-@media (max-width: 560px) { .g-facts, .g-steps, .g-certs { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .g-facts, .g-steps { grid-template-columns: 1fr; } .g-certs { gap: 18px 14px; } }
 </style>

@@ -12,7 +12,7 @@ export const profile = {
   role: 'Full-Stack Engineer / Product Builder',
   roleLong: 'Frontend-focused Full-Stack Engineer · Product Builder · Co-Founder of Intevo',
   location: 'Lahore, Pakistan',
-  proof: 'Built Angular software used by 5,000+ support agents.',
+  proof: 'Co-founder of Intevo Pulse, AI voice agents for business calls. Built Angular software used by 5,000+ support agents.',
   availability: 'Open to international remote engineering roles and selected collaborations.',
   email: 'haiderabedi26@gmail.com',
   links: {
@@ -96,8 +96,47 @@ export const experience = [
  */
 export const projects = [
   {
-    id: 'agent-workspace',
+    id: 'intevo-pulse',
     index: '01',
+    title: 'Intevo Pulse',
+    kicker: 'AI voice product',
+    org: 'Intevo',
+    period: 'Product of Intevo',
+    role: 'Co-founder — built the client app, Ops dashboard and product site',
+    accent: '#a682ff',
+    image: '/images/products/pulse.webp',
+    gallery: ['/images/products/pulse-detail-1.webp', '/images/products/pulse-detail-2.webp'],
+    links: [
+      { label: 'intevopulse.ai', href: 'https://intevopulse.ai' },
+      { label: 'Client app', href: 'https://app.intevopulse.ai' },
+      { label: 'Ops dashboard', href: 'https://ops.intevopulse.ai' }
+    ],
+    overview: 'Intevo Pulse gives companies AI voice agents that answer and place business calls. The agents answer customer questions, qualify sales leads, book appointments and transfer a call to a person when one is needed.',
+    problem: 'Sales and support teams lose calls to long queues, closed hours and slow follow-up. When an AI agent takes those calls, the team also has to see what was said, what happened next and when a person should step in.',
+    responsibility: 'I co-founded the company behind Pulse and we built it as a team. My part is the interfaces customers use: the client application, the operations dashboard and the product website. The AI, telephony and backend infrastructure are the work of the wider Intevo team and are not claimed here.',
+    features: [
+      'Inbound agents for support, bookings and after-hours calls; outbound agents for lead follow-up and campaigns.',
+      'One console for agents, campaigns, live monitoring, recordings and transcripts.',
+      'Handoff to a person with a summary and the transcript so far.',
+      'CRM and webhook connections, so results reach the customer\'s own tools.',
+      'A product site where visitors can talk to a real AI agent in the browser.'
+    ],
+    challenges: [
+      'Making dense, fast-changing call data legible at a glance.',
+      'Separating the client experience from the operational console while keeping one product language.',
+      'Explaining a realtime voice product on a marketing site without overselling it.'
+    ],
+    implementation: [
+      'Production interfaces built with Next.js, TypeScript and Vue.js across the Pulse surfaces and the Intevo site.'
+    ],
+    outcomes: [
+      'The product site, client app and Ops dashboard are live at the links below.'
+    ],
+    stack: ['Next.js', 'TypeScript', 'Vue.js']
+  },
+  {
+    id: 'agent-workspace',
+    index: '02',
     title: 'Agent Workspace',
     kicker: 'Omnichannel support · ibex',
     org: 'ibex',
@@ -137,7 +176,7 @@ export const projects = [
   },
   {
     id: 'raahee',
-    index: '02',
+    index: '03',
     title: 'Raahee',
     kicker: 'Travel booking platform',
     org: 'Freelance client project',
@@ -171,45 +210,6 @@ export const projects = [
       'Onboarded 30 verified tour operators.'
     ],
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Resend']
-  },
-  {
-    id: 'intevo-pulse',
-    index: '03',
-    title: 'Intevo Pulse',
-    kicker: 'AI voice product',
-    org: 'Intevo',
-    period: 'Product of Intevo',
-    role: 'Frontend — client app, Ops dashboard and product site',
-    accent: '#a682ff',
-    image: '/images/products/pulse.webp',
-    gallery: ['/images/products/pulse-detail-1.webp', '/images/products/pulse-detail-2.webp'],
-    links: [
-      { label: 'intevopulse.ai', href: 'https://intevopulse.ai' },
-      { label: 'Client app', href: 'https://app.intevopulse.ai' },
-      { label: 'Ops dashboard', href: 'https://ops.intevopulse.ai' }
-    ],
-    overview: 'Intevo Pulse gives companies AI voice agents that answer and place business calls. The agents answer customer questions, qualify sales leads, book appointments and transfer a call to a person when one is needed.',
-    problem: 'Sales and support teams lose calls to long queues, closed hours and slow follow-up. When an AI agent takes those calls, the team also has to see what was said, what happened next and when a person should step in.',
-    responsibility: 'I delivered production interfaces for Intevo Pulse: the client application, the operations dashboard and the product website. The AI, telephony and backend infrastructure are the work of the wider Intevo team and are not claimed here.',
-    features: [
-      'Inbound agents for support, bookings and after-hours calls; outbound agents for lead follow-up and campaigns.',
-      'One console for agents, campaigns, live monitoring, recordings and transcripts.',
-      'Handoff to a person with a summary and the transcript so far.',
-      'CRM and webhook connections, so results reach the customer\'s own tools.',
-      'A product site where visitors can talk to a real AI agent in the browser.'
-    ],
-    challenges: [
-      'Making dense, fast-changing call data legible at a glance.',
-      'Separating the client experience from the operational console while keeping one product language.',
-      'Explaining a realtime voice product on a marketing site without overselling it.'
-    ],
-    implementation: [
-      'Production interfaces built with Next.js, TypeScript and Vue.js across the Pulse surfaces and the Intevo site.'
-    ],
-    outcomes: [
-      'The product site, client app and Ops dashboard are live at the links below.'
-    ],
-    stack: ['Next.js', 'TypeScript', 'Vue.js']
   },
   {
     id: 'thexperto',
@@ -317,7 +317,7 @@ export const atAGlance = {
   headline: 'Frontend-focused full-stack engineer — Angular, Next.js & TypeScript',
   facts: [
     { label: 'Experience', value: '~4 years of professional software engineering' },
-    { label: 'Currently', value: 'Co-Founder of Intevo' },
+    { label: 'Currently', value: 'Co-Founder of Intevo, the company behind Intevo Pulse' },
     { label: 'Frontend', value: 'Angular, TypeScript, RxJS, NgRx, Signals, SignalR, Next.js, Vue.js' },
     { label: 'Backend', value: 'Supabase (PostgreSQL, authentication), Node.js, Express, Resend, Vercel' },
     { label: 'AI tooling', value: 'Claude Code, used at ibex and on freelance work' },
@@ -328,10 +328,10 @@ export const atAGlance = {
     { label: 'Languages', value: 'Urdu (native), English (professional working proficiency)' }
   ],
   highlights: [
+    'Co-founded Intevo Pulse with the team: live AI voice agents that answer and place business calls. Built its client app, Ops dashboard and product site.',
     'Built and maintained the Angular frontend of an omnichannel agent workspace at ibex, used by 5,000+ support agents.',
     'Worked on the frontend of an attendance portal used across Pakistan, with RFID, face recognition and turnstiles.',
     'Full-stack: designed, built and launched Raahee as the only engineer (30 verified tour operators) and delivered TheXperto (20+ orders).',
-    'Co-founder of Intevo; delivered the Intevo Pulse client app, Ops dashboard and product site.'
   ]
 }
 

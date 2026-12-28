@@ -192,8 +192,8 @@ try {
     // Same page, new hash: wait until the outgoing case study has gone and Raahee is the only one
     await page.waitForFunction(() => { const c = document.querySelectorAll('.case'); return c.length === 1 && c[0].querySelector('h1')?.textContent === 'Raahee' }, { timeout: 15000 })
     await page.click('.case-next .next')
-    await page.waitForFunction(() => location.hash === '#/work/intevo-pulse', { timeout: 8000 }).catch(() => {})
-    check('"Next" opens the following case study', await page.evaluate(() => location.hash === '#/work/intevo-pulse'))
+    await page.waitForFunction(() => location.hash === '#/work/thexperto', { timeout: 8000 }).catch(() => {})
+    check('"Next" opens the following case study', await page.evaluate(() => location.hash === '#/work/thexperto'))
     await page.goBack()
     await page.waitForFunction(() => location.hash === '#/work/raahee', { timeout: 8000 }).catch(() => {})
     check('browser back navigates between case studies', await page.evaluate(() => location.hash === '#/work/raahee'))

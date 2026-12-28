@@ -29,7 +29,8 @@ Durable guidance for future sessions. Read this before changing anything. Deeper
   and from Ali's LinkedIn, with pictures in `public/images/certificates/` (six links opened and checked in Dec 2026; the other two have no public link).
 - AI-assisted development is described by naming **Claude Code**.
 - **Intevo** = the company (product & technology engineering, theintevo.com). Ali is a **Co-Founder**.
-  **Intevo Pulse** = an AI voice product of Intevo (intevopulse.ai, app., ops.). Separate case studies.
+  **Intevo Pulse** = an AI voice product of Intevo (intevopulse.ai, app., ops.). Separate case studies. Pulse is exhibit 01 and is
+  named on the arrival screen and in the resume summary: it is what sets Ali apart (his decision, Dec 2026).
   Ali delivered Pulse's client app, Ops dashboard and product site; do NOT claim the AI/telephony/backend.
 - Verified numbers only: 5,000+ agents on the workspace; utility analytics across millions of customers;
   Raahee 30 verified operators; TheXperto 20+ orders; supported 3–4 interns at Voltro.

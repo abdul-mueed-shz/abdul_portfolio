@@ -238,7 +238,7 @@ try {
     check('static portfolio images keep their 3:2 proportions', ratios.length === 6 && ratios.every(r => Math.abs(r - 1.5) < 0.05), ratios.join(', '))
     await page.click('.s-work li:nth-child(1) a')
     await page.waitForSelector('.case h1')
-    check('case studies work without WebGL', (await page.$eval('.case h1', e => e.textContent)) === 'Agent Workspace')
+    check('case studies work without WebGL', (await page.$eval('.case h1', e => e.textContent)) === 'Intevo Pulse')
     const three = await page.evaluate(() => performance.getEntriesByType('resource').some(r => /three-.*\.js|three\.module/.test(r.name)))
     check('static mode does not download three.js', !three)
     await page.close()

@@ -16,7 +16,10 @@ Durable guidance for future sessions. Read this before changing anything. Deeper
   testimonials or responsibilities. Older docs (`PORTFOLIO_CONTENT.md`, etc.) contain unverified claims —
   do not copy from them.
 - **ibex: May 2023 — Oct 2026** (Analyst Software Engineer; confirmed by Ali in Dec 2026).
-  Ali is Co-Founder of Intevo. Use past tense for ibex work.
+  Use past tense for ibex work. Ali is Co-Founder of Intevo (Sep 2025 — Present, per the resume).
+- **Raahee** is a freelance project delivered **with the client** (resume wording), not Ali's own product.
+- The resume is a general, two-page CV (label: "PDF · 2 pages"). Certifications on the site match it.
+- AI-assisted development is described by naming **Claude Code**.
 - **Intevo** = the company (product & technology engineering, theintevo.com). Ali is a **Co-Founder**.
   **Intevo Pulse** = an AI voice product of Intevo (intevopulse.ai, app., ops.). Separate case studies.
   Ali delivered Pulse's client app, Ops dashboard and product site; do NOT claim the AI/telephony/backend.
@@ -37,19 +40,37 @@ no UI framework, no Lenis (native scroll + engine damping), no React. Puppeteer-
 
 ## Creative concept
 **THE SPACE BETWEEN — a portfolio by Ali Haider.** The signature object is **THE IMPOSSIBLE FOLD**: a creased
-Möbius band of 28 thick folded plates (satin titanium, graphite, porcelain, smoked glass, restrained
-iridescent film; polished edges; persimmon crease seams; slots and windows cut on grid lines) around an
+Möbius band of 28 thick folded plates (champagne gold, dark bronze, ivory porcelain, amber glass,
+a few polished gold plates; polished edges; amber crease seams; slots and windows cut on grid lines) around an
 internal louvre core. Narrative: the idea is pulled apart, the visitor passes through an opening iris of its
-plates, the plates become the gallery architecture, then fly ahead and re-assemble in porcelain daylight.
+plates, the plates become the gallery architecture, the sun sets over the hall, then they fly ahead and re-assemble
+above still water in golden daylight.
 
 Chapters (progress): 01 Arrival 0–.18 · 02 Transformation + passage .18–.47 · 03 Selected Work .47–.755 ·
 04 The Engineer .755–.85 · 05 The Person .85–.925 · 06 Final scene .925–1.
 
 ## Colour tokens (`src/styles/tokens.css`, mirrored in `src/experience/palette.js`)
-Obsidian #0D0D11 · Porcelain #F3F0E9 · Titanium #C1C4CB · Aubergine #24202D · Lavender #B9A7E8 ·
-Persimmon #F1785D. ~70% neutrals / 20% material colour / 10% accent. Lavender and persimmon live in
-light, reflections and selected type. Typography: Archivo (variable, stretched 125% for display),
-Instrument Serif italic for expressive accents, Geist Mono for labels.
+Espresso #150E0A · Cocoa #2F1E14 · Ivory #F7EEDF · Champagne #D8C7AC · Gold #DDB15C · Amber #F0923A ·
+Copper #8A4713 (accent text on light backgrounds only; gold and amber fail AA there).
+~70% espresso/ivory, ~20% metal, ~10% accent. Gold fills **one** main button per view; elsewhere it is light,
+metal edges and selected type. All text pairings meet WCAG AA. The engine keeps two old internal names:
+`mats.porcelain`/`mats.obsidian` and the Director track `porcelain` (0 night → 1 day; read by verify.mjs).
+Typography: Archivo (variable, stretched 125% for display), Instrument Serif italic for expressive accents,
+Geist Mono for labels.
+
+## Signature effects (five, chosen on purpose — do not add more for the sake of it)
+1. **Portal zoom** — a skin of light in the iris (`portalMaterial`), FOV kick and radial streaks at .385–.468.
+2. **Sunset scroll** — scroll position is the time of day: tracks `sunset`, `dusk`, `sun`.
+3. **Ink reveal** — exhibit images bleed in (`exhibitImageMaterial`), case studies open and close through a
+   flood of ink (`src/utils/ink.js`, `CaseStudy.vue`), images inside use `ui/InkImage.vue`.
+4. **Liquid glass** — `.glass`, `.glass-light`, `.glass-pill` in `base.css`, SVG filter `#liquid` in `App.vue`.
+5. **Pond ripple** — the finale floor turns to water; pointer and touch leave ripples (`pond`, `addRipple`).
+
+Cost follows the tier through `<html data-glass>`: `full` (high tier, Chromium: refraction) · `blur` (medium) ·
+`lite` (low, minimal, phones: solid tint, no backdrop filter). Zoom streaks need the grade pass (not on phones).
+**Rules:** never put opacity, filter or will-change on an ancestor of a glass element (the blur dies); fade the
+glass element itself. Keep the NaN guard in the bloom high-pass (one bad pixel blacked out whole frames) and
+`transmissionResolutionScale = 0.5` (the glass plates redraw the scene; full size costs about 30% of the frame rate).
 
 ## Architecture
 ```
@@ -57,7 +78,8 @@ src/App.vue                     mode (experience | static), hash routing, menu, 
 src/data/profile.js             all public copy (see truthfulness rules)
 src/components/experience/      ExperienceStage (canvas, scroll track, loader, diagnostics), ChapterOverlays
 src/components/                 CaseStudy, StaticPortfolio (accessible fallback), ui/ (header, menu, contact,
-                                AtAGlance recruiter card, ClientOffer, RxMarbles operator diagram)
+                                AtAGlance recruiter card, ClientOffer, RxMarbles operator diagram, InkImage)
+src/utils/ink.js                canvas ink used by the case-study transition and InkImage
 scripts/prerender-plugin.mjs    build-time crawlable pages /work/<id>/ + sitemap.xml + robots.txt from profile.js
 src/experience/Experience.js    engine: renderer, composer, loop, resize, tiers, context loss, diagnostics
 src/experience/director/        Director (ONE GSAP timeline, duration 1 == progress), keyframes, CameraRig,
@@ -75,8 +97,8 @@ src/experience/navigation.js    chapter timing; no three.js import (keeps the st
 - Client: "What we can build together" + "Start a project" prefilled mailto in the finale and static page.
 - Proof of skill: interactive RxJS marble diagram (map/filter/debounceTime/switchMap with real semantics).
 - Discoverability: prerendered case-study pages with canonical, OG image and JSON-LD; Person JSON-LD on /.
-- Motion: pointer-following warm light (desktop, arrival), idle orbit after 6 s at the arrival, persimmon
-  seam wipe on chapter change, clickable HUD chapter ticks, a distinct clip-path reveal per case study,
+- Motion: pointer-following warm light (desktop, arrival), idle orbit after 6 s at the arrival, amber
+  seam wipe on chapter change, clickable HUD chapter ticks, an ink flood into each case study,
   exhibit beams tinted with each project's accent.
 
 ## Animation rules
@@ -107,6 +129,7 @@ looping background video; product branding in the opening; dead empty frames bet
 npm install
 npm run dev                      # http://localhost:5173  (add ?debug for the diagnostics panel)
 npm run build && npm run preview
+node scripts/verify.mjs <url> --part=desktop   # one independent part: desktop, mobile, routes, viewports
 npm run verify                   # full browser suite (or node scripts/verify.mjs <url>) → artifacts/final/ (needs dev or preview server)
 node scripts/shots.mjs out 1440 900 0,0.5,1 high     # quick frames for visual review
 node scripts/record.mjs desktop 30                    # WebM of the real scroll sequence

@@ -41,19 +41,39 @@ centre, and its plates become the architecture that holds the real work.
   fourth plate, a window on others; walls rendered as polished edges.
 - **Core:** an 11-louvre twisted stack that fans open and splits to form a doorway during the passage.
 
+## Colour: espresso, gold and amber (December 2026 redesign)
+The first version was obsidian with lavender and persimmon. It read as cool and technical. The redesign asks for
+something rich and warm that a recruiter remembers: dark coffee brown instead of black, warm ivory instead of
+white, and gold used the way it is used on a good object — on edges, light and one button, never on everything.
+Amber is the light source (seams, sun, selected state). Copper exists only because gold text on ivory is
+unreadable. Measured contrast: ivory on espresso 16.6, gold 9.6, amber 8.1, copper on ivory 6.1, copper on the
+finale sky 5.1.
+
+## The five effects, and the five left out
+| Used | Where | Why it belongs |
+|---|---|---|
+| Portal zoom | Iris passage | The story already has a doorway; now it feels like going through one. |
+| Sunset scroll | Whole journey | Gives the scroll a clock: night, dusk in the hall, golden day at the end. |
+| Ink reveal | Exhibits, case studies | Work appears like ink on paper; one transition instead of six different ones. |
+| Liquid glass | Captions, panels, header, menu | Text stays readable over a moving 3D scene. |
+| Pond ripple | Finale | A quiet last moment that answers the visitor's hand beside the contact links. |
+
+Left out: paper burn, glass shatter (destructive mood next to "hire me"), silk page (fights the hard folded
+plates), particle text (named anti-pattern, hard to read), flashlight mode (the arrival already has a
+pointer-following lamp, and hiding content from recruiters is a bad trade).
+
 ## Materials
-Satin titanium (brushed roughness map), graphite titanium, porcelain (clearcoat, faint lavender sheen),
-smoked glass (transmission on high tier; translucent fallback elsewhere), iridescent film (kept to a narrow
-thickness range so it shifts lavender/bronze, never green), polished edges, obsidian stone. The premium look
-comes from roughness contrast and environment reflections from a designed studio environment (softboxes:
-warm key strip, lavender strip, titanium strip, low persimmon kicker) — not from emissive glow.
+Champagne gold (brushed roughness map), dark bronze, ivory porcelain (clearcoat), amber glass (transmission on
+high and medium tiers; translucent fallback elsewhere), a few polished gold plates, polished edges, espresso
+stone. The premium look comes from roughness contrast and environment reflections from a designed warm studio
+environment (softboxes) — not from emissive glow.
 
 ## Light and atmosphere
-- Toe-free Khronos Neutral tone mapping (stock Neutral crushed obsidian into purple — measured, then fixed).
-- Arrival: warm key spot, orbiting persimmon sweep light, lavender rim, soft stage beam, dense fog that
+- Toe-free Khronos Neutral tone mapping (stock Neutral crushed the darks — measured, then fixed).
+- Arrival: warm key spot, orbiting amber sweep light, champagne rim, soft stage beam, dense fog that
   hides the hall. Passage: seams flare, key drops. Hall: lights ignite in sequence (cones, follow spot, floor
-  guide lines). Finale: environment, fog, sky, floor and obsidian materials shift to porcelain; a second,
-  bright studio environment takes over.
+  guide lines). A low sun stands at the end of the hall and warms it exhibit by exhibit. Finale: environment, fog, sky,
+  floor and dark materials shift to golden daylight over water; a second, bright studio environment takes over.
 - Bloom is high-threshold and weak; grain, vignette and slight lateral aberration in a display-referred grade.
 
 ## Typography
@@ -65,7 +85,7 @@ and accessibility.
 ## Gallery
 Each exhibit: real screenshot (or labelled conceptual illustration) in a graphite frame, porcelain plinth
 with a printed label, a folded triptych partition made of the Fold's plates, an overhead beam, and one
-signature object (channel panes, topographic peak, waveform, folded linen, iridescent keystone, flight arc).
+signature object (channel panes, topographic peak, waveform, folded linen, polished keystone, flight arc).
 Captions sit on the opposite third of the frame on desktop and at the bottom on mobile.
 
 ## Decisions log
@@ -75,3 +95,8 @@ Captions sit on the opposite third of the frame on desktop and at the bottom on 
 - FXAA instead of MSAA in the composer (MSAA + bloom rendered black on ANGLE/D3D11).
 - Reduced motion and no-WebGL get a designed static editorial page, not a stripped canvas.
 - Static mode never downloads three.js (navigation constants split from the engine).
+- Fades live on the glass elements themselves: an ancestor with opacity becomes the backdrop root and kills the blur.
+- Bloom high-pass clamps and drops NaN pixels: a single one spread through the blur chain and blacked out the frame.
+- Transmission renders at half resolution: the finale went from 22 to 31 fps in the same headless test, with no
+  visible change in the amber plates.
+- Raahee copy changed from "independent product" to a freelance project built with the client, to match the resume.

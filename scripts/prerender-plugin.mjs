@@ -31,7 +31,7 @@ function page(p, i) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${url}" />
-<meta name="theme-color" content="#0d0d11" />
+<meta name="theme-color" content="#150e0a" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="${url}" />
@@ -47,22 +47,22 @@ function page(p, i) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <style>
-:root{--o:#0d0d11;--p:#f3f0e9;--t:#c1c4cb;--l:#b9a7e8;--s:#f1785d;--line:rgba(193,196,203,.22)}
+:root{--o:#150e0a;--p:#f7eedf;--t:#d8c7ac;--l:#ddb15c;--s:#f0923a;--line:rgba(216, 199, 172, .22)}
 *{box-sizing:border-box}body{margin:0;background:var(--o);color:var(--p);font:400 1rem/1.6 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,56px)}
 .bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 .78rem/1 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
 .bar a{text-decoration:none;padding:10px 0}.bar a:hover{color:var(--s)}
-.k{font:400 .78rem/1.4 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(193,196,203,.7)}
+.k{font:400 .78rem/1.4 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(216, 199, 172, .7)}
 h1{font-stretch:125%;font-weight:250;font-size:clamp(2.6rem,1.2rem + 6vw,7rem);line-height:.95;letter-spacing:-.03em;margin:18px 0 28px}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:0 0 40px}dt{margin-bottom:6px}dd{margin:0}
 figure{margin:0 0 56px}img{width:100%;height:auto;border:1px solid var(--line)}figcaption{margin-top:10px}
 .lead{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(1.5rem,1rem + 2vw,2.6rem);line-height:1.18;max-width:32ch;margin:0 0 56px}
 section{display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
-section p,section ul{margin:0;color:rgba(243,240,233,.8)}ul{padding-left:18px}li{margin:6px 0}
+section p,section ul{margin:0;color:rgba(247, 238, 223, .8)}ul{padding-left:18px}li{margin:6px 0}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0}.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--p);text-decoration:none}
 .btn.solid{background:var(--p);color:var(--o)}.btn:hover{background:var(--s);border-color:var(--s);color:var(--o)}
 nav.pn{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}nav.pn a{padding:28px 0;text-decoration:none;font-stretch:115%;font-size:1.4rem}nav.pn a:last-child{text-align:right}
-footer{margin-top:40px;color:rgba(193,196,203,.6);font:400 .78rem/1.6 "Geist Mono",monospace}
+footer{margin-top:40px;color:rgba(216, 199, 172, .6);font:400 .78rem/1.6 "Geist Mono",monospace}
 @media(max-width:700px){section{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>

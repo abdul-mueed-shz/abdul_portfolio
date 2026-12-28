@@ -20,7 +20,7 @@ export class Gallery {
     this.interactive = []
     this.anisotropy = anisotropy
     this.loaded = false
-    const blank = new DataTexture(new Uint8Array([13, 13, 17, 255]), 1, 1)
+    const blank = new DataTexture(new Uint8Array([21, 14, 10, 255]), 1, 1)
     blank.needsUpdate = true
 
     projects.forEach((project, i) => {
@@ -33,6 +33,8 @@ export class Gallery {
       g.add(body.group)
 
       const mat = exhibitImageMaterial(blank)
+      mat.uniforms.uSeed.value = i * 3.7
+      mat.uniforms.uDrop.value.set(0.5 - layout.side * 0.22, 0.36 + (i % 3) * 0.14)
       const image = new Mesh(new PlaneGeometry(EXHIBIT_SIZE.w, EXHIBIT_SIZE.h), mat)
       image.position.z = 0.085
       image.userData = { projectId: project.id, exhibitIndex: i }
@@ -49,7 +51,7 @@ export class Gallery {
       g.add(sig)
 
       // Overhead light cone (fake volumetric) that ignites during the reveal
-      const cone = new Mesh(new CylinderGeometry(0.25, 3.1, 9, 40, 1, true), coneMaterial(project.accent || palette.porcelain))
+      const cone = new Mesh(new CylinderGeometry(0.25, 3.1, 9, 40, 1, true), coneMaterial(project.accent || palette.ivory))
       cone.position.set(0, 9 / 2 - 2.6 + 0.35, 0.6)
       cone.renderOrder = 2
       g.add(cone)
@@ -118,7 +120,7 @@ export class Gallery {
   dispose() {
     this.group.traverse(o => {
       if (o.geometry) o.geometry.dispose()
-      if (o.material && !Array.isArray(o.material) && o.material.name !== 'satin-titanium') {
+      if (o.material && !Array.isArray(o.material) && o.material.name !== 'champagne-gold') {
         const m = o.material
         if (m.uniforms?.map?.value) m.uniforms.map.value.dispose()
         if (m.map) m.map.dispose()

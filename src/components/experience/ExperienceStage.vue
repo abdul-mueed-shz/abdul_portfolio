@@ -56,6 +56,8 @@ const showPanel = params.has('debug')
 const diag = shallowRef(null)
 const trackHeight = computed(() => (mobile.value ? '1300vh' : '1500vh'))
 let raf = 0
+/** Liquid glass follows the render tier; refraction needs url() backdrop filters, which only Chromium draws. */
+const GLASS = { high: window.chrome ? 'full' : 'blur', medium: 'blur', low: 'lite', minimal: 'lite', mobile: 'lite', mobileLow: 'lite' }
 watch(trackHeight, () => nextTick(() => engine.value?.scroll?.refresh()))
 
 function onFrame(f) {
@@ -76,6 +78,7 @@ onMounted(async () => {
     track: track.value,
     debug,
     onFrame,
+    onTier: t => { document.documentElement.dataset.glass = GLASS[t.name] || 'blur' },
     onSelectProject: id => emit('open-project', id),
     onFail: reason => emit('fail', reason)
   })
@@ -100,6 +103,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('resize', onResize)
   clearTimeout(raf)
   engine.value?.dispose()
+  delete document.documentElement.dataset.glass
 })
 
 defineExpose({ engine })
@@ -125,13 +129,13 @@ defineExpose({ engine })
 
 .loader {
   position: fixed; inset: 0; z-index: 80;
-  background: var(--obsidian);
+  background: var(--espresso);
   display: grid; place-content: center; justify-items: center; gap: 18px;
 }
 .loader-name { font-size: clamp(1.4rem, 1rem + 2vw, 2.6rem); letter-spacing: 0.4em; padding-left: 0.4em; }
 .loader-note { color: var(--ink-faint); }
 .loader-line { width: 140px; height: 1px; background: var(--line); position: relative; overflow: hidden; }
-.loader-line::after { content: ''; position: absolute; inset: 0; background: var(--persimmon); transform-origin: left; animation: load 1.6s var(--ease-in-out) infinite; }
+.loader-line::after { content: ''; position: absolute; inset: 0; background: var(--gold-metal); transform-origin: left; animation: load 1.6s var(--ease-in-out) infinite; }
 @keyframes load { 0% { transform: scaleX(0); } 60% { transform: scaleX(1); } 100% { transform: scaleX(1) translateX(100%); } }
 .curtain-leave-active { transition: clip-path 1.3s var(--ease-in-out); }
 .curtain-leave-to { clip-path: inset(0 0 100% 0); }

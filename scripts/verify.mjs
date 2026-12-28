@@ -1,10 +1,17 @@
 // End-to-end browser verification of THE SPACE BETWEEN.
-// Usage: node scripts/verify.mjs [baseUrl]   (dev server or `vite preview`)
+// Usage: node scripts/verify.mjs [baseUrl] [--part=desktop,mobile,routes,viewports]   (dev server or `vite preview`)
+// Without --part everything runs. Parts are independent, so two processes can share the work.
 // Writes screenshots and artifacts/final/verification.json. Exits non-zero if any check fails.
 import puppeteer from 'puppeteer-core'
 import fs from 'node:fs'
 
-const BASE = process.argv[2] || 'http://127.0.0.1:5173/'
+const args = process.argv.slice(2)
+const BASE = args.find(a => !a.startsWith('--')) || 'http://127.0.0.1:5173/'
+const PARTS = ['desktop', 'mobile', 'routes', 'viewports']
+const only = args.find(a => a.startsWith('--part='))?.slice(7).split(',') ?? PARTS
+const unknown = only.filter(p => !PARTS.includes(p))
+if (unknown.length) throw new Error(`Unknown part: ${unknown.join(', ')} (use ${PARTS.join(', ')})`)
+const has = part => only.includes(part)
 const OUT = 'artifacts/final'
 fs.mkdirSync(`${OUT}/frames`, { recursive: true })
 fs.mkdirSync(`${OUT}/viewports`, { recursive: true })
@@ -23,6 +30,7 @@ async function open({ width, height, mobile = false, reduced = false, hash = '',
   const page = await browser.newPage()
   page.on('pageerror', e => report.errors.push(`[${width}] ${e.message}`))
   page.on('console', m => { if (m.type() === 'error') report.errors.push(`[${width}] console: ${m.text()}`) })
+  page.on('requestfailed', r => { const why = r.failure()?.errorText; if (why !== 'net::ERR_ABORTED') report.errors.push(`[${width}] request failed: ${r.url()} ${why}`) })
   page.on('response', r => { if (r.url().startsWith(BASE) && r.status() >= 400) report.failedRequests.push(`${r.status()} ${r.url()}`) })
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: reduced ? 'reduce' : 'no-preference' }])
   await page.setViewport({ width, height, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: 1 })
@@ -44,10 +52,13 @@ try {
   // ---------------------------------------------------------------- Frames: desktop + mobile
   const PROGRESS = [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1]
   for (const [name, width, height, mobile] of [['desktop', 1440, 900, false], ['mobile', 390, 844, true]]) {
+    if (!has(name)) continue
     const page = await open({ width, height, mobile, query: '?quality=' + (mobile ? 'mobile' : 'high') })
     await ready(page)
     await wait(1500)
     report.frames[name] = []
+    // Slow loads can pass the 6 s idle limit; restart it so the baseline is the authored pose, not the idle orbit
+    await page.evaluate(() => { window.__activeExperience.pointerMoved = true })
     for (const p of PROGRESS) {
       await scrollToProgress(page, p)
       await settle(page, p, 1400)
@@ -160,6 +171,7 @@ try {
     await page.close()
   }
 
+  if (has('routes')) {
   // ---------------------------------------------------------------- Resume and imagery reachable
   const page0 = await browser.newPage()
   for (const url of ['Syed_Ali_Haider_Abedi_Resume.pdf', 'images/products/raahee.webp', 'images/products/pulse.webp', 'images/products/thexperto.webp', 'images/products/intevo.webp', 'images/profile.jpeg']) {
@@ -177,9 +189,11 @@ try {
     await page.waitForSelector('.case h1', { timeout: 60000 })
     check('refresh keeps the case study', (await page.$eval('.case h1', e => e.textContent)) === 'Intevo Pulse')
     await page.goto(`${BASE}?quality=low&diag#/work/raahee`, { waitUntil: 'networkidle2' })
-    await page.waitForSelector('.case h1')
+    // Same page, new hash: wait until the outgoing case study has gone and Raahee is the only one
+    await page.waitForFunction(() => { const c = document.querySelectorAll('.case'); return c.length === 1 && c[0].querySelector('h1')?.textContent === 'Raahee' }, { timeout: 15000 })
     await page.click('.case-next .next')
     await page.waitForFunction(() => location.hash === '#/work/intevo-pulse', { timeout: 8000 }).catch(() => {})
+    check('"Next" opens the following case study', await page.evaluate(() => location.hash === '#/work/intevo-pulse'))
     await page.goBack()
     await page.waitForFunction(() => location.hash === '#/work/raahee', { timeout: 8000 }).catch(() => {})
     check('browser back navigates between case studies', await page.evaluate(() => location.hash === '#/work/raahee'))
@@ -240,9 +254,11 @@ try {
     await page.close()
   }
 
+  }
+
   // ---------------------------------------------------------------- Viewport matrix
   const VIEWPORTS = [[320, 568, true], [375, 667, true], [390, 844, true], [430, 932, true], [844, 390, true], [768, 1024, true], [1024, 768, false], [1440, 900, false], [1920, 1080, false]]
-  for (const [width, height, mobile] of VIEWPORTS) {
+  for (const [width, height, mobile] of has('viewports') ? VIEWPORTS : []) {
     const page = await open({ width, height, mobile, query: '?quality=' + (mobile ? 'mobile' : 'medium') })
     await ready(page)
     await wait(1200)
@@ -266,7 +282,7 @@ try {
   await browser.close()
   check('no JavaScript errors', report.errors.length === 0, report.errors.slice(0, 5).join(' | '))
   check('no failed local requests', report.failedRequests.length === 0, report.failedRequests.slice(0, 5).join(' | '))
-  fs.writeFileSync(`${OUT}/verification.json`, JSON.stringify(report, null, 2))
+  fs.writeFileSync(`${OUT}/verification${only.length < PARTS.length ? '-' + only.join('-') : ''}.json`, JSON.stringify(report, null, 2))
   const failed = report.checks.filter(c => !c.ok).length
   console.log(`\n${report.checks.length - failed}/${report.checks.length} checks passed`)
   process.exitCode = failed ? 1 : 0

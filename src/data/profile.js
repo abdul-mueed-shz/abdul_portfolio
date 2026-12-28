@@ -27,14 +27,14 @@ export const contactLinks = [
   { id: 'email', label: 'Email', value: 'haiderabedi26@gmail.com', href: profile.links.email },
   { id: 'linkedin', label: 'LinkedIn', value: 'syed-ali-haider-abedi', href: profile.links.linkedin, external: true },
   { id: 'github', label: 'GitHub', value: 'iamshah26', href: profile.links.github, external: true },
-  { id: 'resume', label: 'Resume', value: 'PDF · 1 page', href: profile.links.resume, external: true }
+  { id: 'resume', label: 'Resume', value: 'PDF · 2 pages', href: profile.links.resume, external: true }
 ]
 
 /** Concise, first-person story used by Chapter 05 and the static portfolio. */
 export const story = [
   'I started in enterprise frontend engineering: large Angular applications where real-time data, security and test discipline are not optional.',
   'At ibex I built and maintained the Angular frontend of Enteract Engage, the workspace 5,000+ support agents use to answer chat, social and voice conversations from one screen.',
-  'Alongside that work I began shipping my own products — Raahee and TheXperto — and co-founded Intevo, where I build the interfaces of products such as Intevo Pulse.',
+  'Alongside that work I took freelance products from idea to launch — Raahee, with its client, and TheXperto — and co-founded Intevo, where I build the interfaces of products such as Intevo Pulse.',
   'I care about the space between an idea and a working product: the structure, the motion and the details that make software feel considered.'
 ]
 
@@ -42,13 +42,13 @@ export const expertise = {
   primary: ['Angular', 'TypeScript'],
   reactive: ['RxJS', 'NgRx', 'Signals', 'SignalR'],
   craft: ['Responsive application engineering', 'Real-time interfaces', 'Enterprise state management', 'Testing with Jasmine & Karma', 'SonarQube quality gates', 'GitLab CI/CD'],
-  additional: ['JavaScript (ES6+)', 'Next.js', 'Vue.js', 'Nuxt.js', 'Tailwind CSS', 'Supabase', 'Node.js / Express', 'REST APIs'],
+  additional: ['JavaScript (ES6+)', 'Next.js', 'Vue.js', 'Nuxt.js', 'Tailwind CSS', 'Supabase', 'Node.js / Express', 'REST APIs', 'Claude Code'],
   statement: 'Angular and TypeScript first. Reactive state with RxJS, NgRx and Signals. Real-time interfaces over SignalR. Tested, reviewed and shipped.'
 }
 
 /**
- * Timeline. ibex ran May 2023 — Oct 2026 (confirmed by Ali, Dec 2026). The PDF resume
- * "Present" and should be refreshed. Intevo carries no start year in public copy until confirmed.
+ * Timeline. ibex ran May 2023 — Oct 2026 (confirmed by Ali, Dec 2026). Intevo's start (Sep 2025) and every
+ * other date match the PDF resume; change both together.
  */
 export const experience = [
   {
@@ -60,7 +60,7 @@ export const experience = [
   },
   {
     id: 'intevo',
-    period: 'Present',
+    period: 'Sep 2025 — Present',
     role: 'Co-Founder',
     org: 'Intevo',
     note: 'Product and technology engineering company. Frontend engineering, product building and interface development, including the Intevo Pulse interfaces and the Intevo company site.'
@@ -70,7 +70,7 @@ export const experience = [
     period: 'Aug 2025 — Jan 2026',
     role: 'Freelance Software Engineer',
     org: 'Independent',
-    note: 'Designed and launched Raahee and TheXperto; delivered production interfaces for Intevo Pulse.'
+    note: 'Worked directly with clients: designed, built and launched Raahee; delivered TheXperto end to end.'
   },
   {
     id: 'voltro',
@@ -84,7 +84,7 @@ export const experience = [
     period: 'Aug 2022',
     role: 'BS Software Engineering',
     org: 'COMSATS University Islamabad, Lahore Campus',
-    note: 'Certifications: Angular (TestDome), JavaScript Algorithms & Data Structures (freeCodeCamp), Product Management (Great Learning).'
+    note: 'Certifications: Claude 101 and AI Fluency (Claude Academy, 2026), Angular (TestDome), JavaScript Algorithms & Data Structures (freeCodeCamp).'
   }
 ]
 
@@ -102,7 +102,7 @@ export const projects = [
     org: 'ibex',
     period: 'May 2023 — Oct 2026',
     role: 'Analyst Software Engineer — Angular frontend',
-    accent: '#B9A7E8',
+    accent: '#ddb15c',
     concept: true,
     conceptNote: 'Conceptual illustration. Enteract Engage is a confidential enterprise system, so no production screens are shown.',
     image: null,
@@ -140,16 +140,16 @@ export const projects = [
     id: 'raahee',
     index: '02',
     title: 'Raahee',
-    kicker: 'Independent travel platform',
-    org: 'Independent product',
+    kicker: 'Travel booking platform',
+    org: 'Freelance client project',
     period: 'Aug 2025 — Jan 2026',
-    role: 'Designer and engineer — independently designed and launched',
-    accent: '#F1785D',
+    role: 'Designer and engineer — scoped, built and launched with the client',
+    accent: '#f0923a',
     image: '/images/products/raahee.webp',
     links: [{ label: 'raahee.pk', href: 'https://raahee.pk' }],
     overview: 'Raahee describes itself as Pakistan\'s tourism operating system: a group-tour marketplace connecting travellers with verified tour operators, with transparent pricing and bookable departures.',
     problem: 'Group trips in Pakistan are still commonly arranged through social-media messages, with advance payments sent to operators travellers cannot verify and little visibility once a trip departs.',
-    responsibility: 'I independently designed, built and launched the platform: product design, user experience, application implementation, booking workflows and integrations.',
+    responsibility: 'I worked directly with the client to design, build and launch the platform: product design, user experience, application implementation, booking workflows and integrations. When a native app did not fit, I proposed and built web-based live location sharing instead, then kept monitoring live bookings and fixing production issues after launch.',
     features: [
       'Trip discovery by destination and date.',
       'Verified tour-operator profiles and an operator partner path.',
@@ -168,7 +168,7 @@ export const projects = [
       'Resend for automated transactional email.'
     ],
     outcomes: [
-      'Launched publicly at raahee.pk.',
+      'Launched publicly at raahee.pk in December 2025.',
       'Onboarded 30 verified tour operators.'
     ],
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Resend']
@@ -181,7 +181,7 @@ export const projects = [
     org: 'Intevo',
     period: 'Product of Intevo',
     role: 'Frontend — client app, Ops dashboard and product site',
-    accent: '#C1C4CB',
+    accent: '#ecd2a0',
     image: '/images/products/pulse.webp',
     gallery: ['/images/products/pulse-detail-1.webp', '/images/products/pulse-detail-2.webp'],
     links: [
@@ -216,10 +216,10 @@ export const projects = [
     index: '04',
     title: 'TheXperto',
     kicker: 'Services platform',
-    org: 'Independent product',
+    org: 'Freelance project',
     period: 'Aug 2025 — Jan 2026',
     role: 'Builder — user experience, booking flow, automated email, deployment',
-    accent: '#F3F0E9',
+    accent: '#f7eedf',
     image: '/images/products/thexperto.webp',
     links: [{ label: 'thexperto.com', href: 'https://thexperto.com' }],
     overview: 'TheXperto is an on-demand home-services product. Customers book laundry, dishwashing and ironing online, and a vetted university student is assigned to the job.',
@@ -250,9 +250,9 @@ export const projects = [
     title: 'Intevo',
     kicker: 'Company and co-founder story',
     org: 'Intevo',
-    period: 'Present',
+    period: 'Sep 2025 — Present',
     role: 'Co-Founder',
-    accent: '#B9A7E8',
+    accent: '#d98e48',
     image: '/images/products/intevo.webp',
     links: [{ label: 'theintevo.com', href: 'https://theintevo.com' }],
     overview: 'Intevo is a product and technology engineering company. It builds its own products, including Intevo Pulse, and engineers AI, software and digital platforms for businesses.',
@@ -282,7 +282,7 @@ export const projects = [
     org: 'Voltro by Falkenherz',
     period: 'Oct 2022 — Apr 2023',
     role: 'Software Engineer Intern',
-    accent: '#C1C4CB',
+    accent: '#d8c7ac',
     concept: true,
     conceptNote: 'Conceptual illustration. No approved product imagery is available for this work.',
     image: null,
@@ -323,6 +323,7 @@ export const atAGlance = {
     { label: 'Currently', value: 'Co-Founder of Intevo' },
     { label: 'Core stack', value: 'Angular, TypeScript, RxJS, NgRx, Signals, SignalR' },
     { label: 'Also', value: 'Next.js, Vue.js, Nuxt.js, Tailwind CSS, Supabase, Node.js' },
+    { label: 'AI tooling', value: 'Claude Code, used at ibex and on freelance work' },
     { label: 'Quality', value: 'Jasmine, Karma, Jest, SonarQube, GitLab CI/CD' },
     { label: 'Based in', value: 'Lahore, Pakistan · PKT (UTC+5)' },
     { label: 'Looking for', value: 'International remote engineering roles and selected collaborations' },
@@ -331,7 +332,7 @@ export const atAGlance = {
   ],
   highlights: [
     'Built and maintained the Angular frontend of Enteract Engage at ibex, used by 5,000+ support agents.',
-    'Designed and launched Raahee (30 verified tour operators) and TheXperto (20+ orders).',
+    'Designed, built and launched Raahee with its client (30 verified tour operators) and delivered TheXperto (20+ orders).',
     'Co-founder of Intevo; delivered the Intevo Pulse client app, Ops dashboard and product site.'
   ]
 }

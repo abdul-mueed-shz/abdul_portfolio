@@ -33,7 +33,7 @@ function toTexture(c) {
 /** Plinth label: index, title and kicker, printed in obsidian ink. */
 export function labelTexture(project) {
   const [c, g] = canvas(1024, 384)
-  g.fillStyle = palette.obsidian
+  g.fillStyle = palette.espresso
   g.font = `500 40px ${FONT_MONO}`
   g.fillText(project.index, 56, 92)
   g.font = `300 34px ${FONT_MONO}`

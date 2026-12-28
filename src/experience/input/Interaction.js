@@ -34,6 +34,7 @@ export class Interaction {
       if (hit) onSelect(hit)
     }
     window.addEventListener('pointermove', this.move, { passive: true })
+    window.addEventListener('pointerdown', this.move, { passive: true })
     document.addEventListener('pointerleave', this.leave)
     canvas.addEventListener('click', this.click)
   }
@@ -61,6 +62,7 @@ export class Interaction {
 
   dispose() {
     window.removeEventListener('pointermove', this.move)
+    window.removeEventListener('pointerdown', this.move)
     document.removeEventListener('pointerleave', this.leave)
     this.canvas.removeEventListener('click', this.click)
   }

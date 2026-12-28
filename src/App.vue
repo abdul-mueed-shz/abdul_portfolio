@@ -1,4 +1,11 @@
 <template>
+  <!-- Refraction map for liquid glass pills -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <filter id="liquid" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="1" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
   <a class="skip-link" href="#/work" @click.prevent="navigate('work')">Skip to Selected Work</a>
 
   <SiteHeader
@@ -80,6 +87,16 @@ let openedFromApp = false
 const activeProject = computed(() => (route.value.project ? projectById(route.value.project) || null : null))
 const overlayOpen = computed(() => menuOpen.value || !!activeProject.value)
 const headerLight = computed(() => mode.value === 'experience' && porcelain.value > 0.6 && !menuOpen.value)
+
+// The menu is a sheet of glass over the scene. Once it has settled the scene holds still behind it, which
+// makes the blur free and gives the GPU a rest.
+let menuTimer = 0
+watch([menuOpen, engine], ([open, exp]) => {
+  clearTimeout(menuTimer)
+  if (!exp) return
+  if (open) menuTimer = setTimeout(() => exp.setPaused(true), 1000)
+  else if (!activeProject.value) exp.setPaused(false)
+})
 
 function closeMenu() {
   menuOpen.value = false

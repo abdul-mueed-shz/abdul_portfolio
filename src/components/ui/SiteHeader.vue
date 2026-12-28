@@ -4,10 +4,11 @@
       ALI HAIDER
     </a>
     <div class="header-right">
-    <a class="resume-link" href="/Syed_Ali_Haider_Abedi_Resume.pdf" target="_blank" rel="noopener noreferrer">RESUME <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a class="resume-link glass-pill" :class="light ? 'glass-light' : 'glass'" href="/Syed_Ali_Haider_Abedi_Resume.pdf" target="_blank" rel="noopener noreferrer">RESUME <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>
     <button
       ref="menuButton"
-      class="menu-button"
+      class="menu-button glass-pill"
+      :class="light ? 'glass-light' : 'glass'"
       type="button"
       :aria-expanded="menuOpen"
       aria-controls="site-menu"
@@ -38,10 +39,10 @@ defineExpose({ focusMenuButton: () => menuButton.value?.focus() })
   align-items: center;
   padding: clamp(14px, 2.4vw, 30px) var(--gutter);
   pointer-events: none;
-  color: var(--porcelain);
+  color: var(--ivory);
   transition: color 0.8s var(--ease-out), opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
-.site-header.is-light { color: var(--obsidian); }
+.site-header.is-light { color: var(--espresso); }
 .site-header.is-hidden { opacity: 0; transform: translateY(-12px); }
 .site-header > * { pointer-events: auto; }
 .brand {
@@ -55,17 +56,18 @@ defineExpose({ focusMenuButton: () => menuButton.value?.focus() })
   display: inline-flex;
   align-items: center;
   gap: 14px;
-  background: none;
   border: 0;
-  padding: 12px 0 12px 12px;
+  min-height: 46px;
+  padding: 0 20px 0 22px;
   cursor: pointer;
   font: 500 var(--step--1) / 1 var(--font-display);
   font-stretch: 125%;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
 }
-.header-right { display: flex; align-items: center; gap: clamp(18px, 3vw, 40px); }
-.resume-link { font: 500 var(--step--1) / 1 var(--font-display); font-stretch: 125%; letter-spacing: 0.22em; text-decoration: none; padding: 12px 0; opacity: 0.72; transition: opacity 0.3s; }
-.resume-link:hover, .resume-link:focus-visible { opacity: 1; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.resume-link { font: 500 var(--step--1) / 1 var(--font-display); font-stretch: 125%; letter-spacing: 0.16em; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 22px; }
+.resume-link:hover, .menu-button:hover { color: var(--gold); }
+.is-light .resume-link:hover, .is-light .menu-button:hover { color: var(--copper); }
 @media (max-width: 760px) { .resume-link { display: none; } }
 .menu-plus { position: relative; width: 14px; height: 14px; transition: transform 0.6s var(--ease-out); }
 .menu-plus::before, .menu-plus::after {

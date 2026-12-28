@@ -12,7 +12,7 @@ function typeTexture(text, sub, w, d, emphasis) {
   const c = document.createElement('canvas')
   c.width = Math.round(w * ppm); c.height = Math.round(d * ppm)
   const g = c.getContext('2d')
-  g.fillStyle = palette.obsidian
+  g.fillStyle = palette.espresso
   if ('fontStretch' in g) g.fontStretch = emphasis ? 'expanded' : 'normal'
   const size = Math.min(c.height * (sub ? 0.5 : 0.62), (c.width * 0.9) / (text.length * (emphasis ? 0.78 : 0.62)))
   g.font = `${emphasis ? 300 : 400} ${size}px "Archivo", Arial, sans-serif`

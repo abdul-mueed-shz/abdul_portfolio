@@ -1,23 +1,32 @@
 /* Design tokens — mirrored for WebGL in src/experience/palette.js */
 :root {
-  --obsidian: #0d0d11;
-  --porcelain: #f3f0e9;
-  --titanium: #c1c4cb;
-  --aubergine: #24202d;
-  --lavender: #b9a7e8;
-  --persimmon: #f1785d;
+  --espresso: #150e0a;
+  --cocoa: #2f1e14;
+  --ivory: #f7eedf;
+  --champagne: #d8c7ac;
+  --gold: #ddb15c;
+  --amber: #f0923a;
+  /* Accent for light backgrounds only: gold and amber fail contrast on ivory, copper passes AA */
+  --copper: #8a4713;
 
-  --ink: var(--porcelain);
-  --ink-soft: rgba(243, 240, 233, 0.72);
-  --ink-faint: rgba(193, 196, 203, 0.5);
-  --line: rgba(193, 196, 203, 0.22);
-  --surface: #121117;
+  --ink: var(--ivory);
+  --ink-soft: rgba(247, 238, 223, 0.8);
+  --ink-faint: rgba(216, 199, 172, 0.68);
+  --line: rgba(221, 177, 92, 0.24);
+  --surface: #1c120c;
+
+  /* Liquid glass */
+  --glass-tint: rgba(26, 16, 10, 0.68);
+  --glass-solid: rgba(28, 17, 11, 0.9);
+  --glass-light-tint: rgba(252, 243, 226, 0.62);
+  --glass-light-solid: rgba(252, 243, 226, 0.9);
+  --gold-metal: linear-gradient(176deg, #f6dca2 0%, #e3b964 38%, #cf9c41 78%, #e2b663 100%);
 
   --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  --step--1: clamp(0.72rem, 0.69rem + 0.12vw, 0.8rem);
+  --step--1: clamp(0.78rem, 0.74rem + 0.16vw, 0.88rem);
   --step-0: clamp(0.94rem, 0.9rem + 0.2vw, 1.06rem);
   --step-1: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
   --step-2: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);

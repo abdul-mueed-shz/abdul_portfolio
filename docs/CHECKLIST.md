@@ -1,6 +1,6 @@
 # Implementation checklist
 
-Status as of 2026-10-17 (branch `feature/the-space-between`). "Verified" means checked in a real browser
+Redesign status as of 2026-12-28 (branch `redesign/espresso-gold`, see the last section). "Verified" means checked in a real browser
 by `scripts/verify.mjs` or by reviewing rendered frames — not inferred from code.
 
 ## Stages
@@ -11,7 +11,7 @@ by `scripts/verify.mjs` or by reviewing rendered frames — not inferred from co
 - [x] 3D foundation — procedural sculpture, camera rig, director timeline, materials, shaders, interaction.
 - [x] Cinematic introduction — arrival, reveal, identity, orbit, transformation, iris passage, hall reveal.
 - [x] Gallery — six exhibits, real imagery / labelled concepts, hover + tap, dolly into case studies.
-- [x] About, experience, contact — Engineer atrium, Person chapter, porcelain finale with working links.
+- [x] About, experience, contact — Engineer atrium, Person chapter, daylight finale with working links.
 - [x] Mobile art direction — separate camera path/FOV, stacked name wall, bottom captions, verified at 5 phone sizes.
 - [x] Visual polish — four review passes on rendered frames (haze/tone mapping, silhouette, separation,
       highlights, passage, compositions, dead frames, responsive overlaps).
@@ -33,7 +33,7 @@ by `scripts/verify.mjs` or by reviewing rendered frames — not inferred from co
 - [x] No conventional repeated cards in the experience (the static fallback uses an editorial list by design).
 - [x] Intevo and Intevo Pulse are separate case studies with correct relationship and scope.
 - [x] Professional history follows the resume; no invented metrics. See open questions below.
-- [x] Colour system: obsidian/porcelain/titanium neutrals, aubergine, lavender and persimmon accents.
+- [x] Colour system: espresso/ivory neutrals, champagne and bronze metal, gold and amber accents.
 - [x] Typography: Archivo stretched display, Instrument Serif italic, Geist Mono labels.
 - [x] Mobile has composed scenes and its own camera behaviour.
 - [x] Touch interaction works (CDP touch swipe scrolls; tap opens an exhibit) — Chrome emulation.
@@ -54,17 +54,28 @@ by `scripts/verify.mjs` or by reviewing rendered frames — not inferred from co
 - [x] Pointer light, idle drift, seam wipe, chapter ticks, per-project reveals, accent beams, warmer hall — idle drift, wipe and ticks verified; light and reveals reviewed visually.
 - [x] Removed 39 MB of unused legacy assets from `public/` and broken prototype scripts.
 - [x] Real portrait photograph — supplied by Ali (`public/images/profile.jpeg`).
-- [x] ibex confirmed as current employer (May 2023 — Present); copy switched to present tense.
+- [x] ibex dates May 2023 — Oct 2026; copy in past tense.
 - [ ] Physical-device testing (iPhone Safari, mid-range Android) — needs hardware.
 - [ ] More verified outcome numbers and real recommendations — needs Ali.
 
+## Espresso and gold redesign (December 2026)
+- [x] New palette in tokens, WebGL palette, materials, shaders, concept art, favicon, icons, still and OG image.
+- [x] Five effects: portal zoom, sunset scroll, ink reveal, liquid glass, pond ripple (reasons in ART_DIRECTION).
+- [x] Tier-aware glass; low tiers and phones use solid panels.
+- [x] WCAG AA contrast calculated for every text pairing.
+- [x] Resume replaced: ibex May 2023 - Oct 2026, city only, general CV, 2 pages; site facts aligned with it.
+- [x] Frame rate compared with the previous version, one browser, same machine: equal or better in every desktop
+      chapter; phone layout equal at the start and end, up to ~15% lower in between (still above 95 fps uncapped).
+- [x] Full `scripts/verify.mjs` on the production build: desktop 24/24, mobile 21/21, routes 21/21, viewports 11/11.
+      Two timing flaws in the suite itself fixed (idle orbit in the baseline, click during a case-study change).
+- [ ] Owner review, then push/deploy (only after a clear yes).
+
 ## Open questions for Ali
-1. Intevo co-founding year is not stated anywhere verifiable, so public copy omits it.
-2. TheXperto's tech stack is not on the resume, so the case study lists responsibilities, not technologies.
+1. TheXperto's tech stack is not on the resume, so the case study lists responsibilities, not technologies.
 
 ## Next tasks
 - Test on physical iOS/Android devices (Safari WebGL2, thermal throttling, URL-bar resizing).
 - Optional Blender pass: bake ambient occlusion for the Fold and export GLB (Draco) if procedural shading
   ever looks too clean; the procedural pipeline is the current source of truth.
 - Consider an opt-in ambient score (off by default) only if it is composed for this piece.
-- Deployment has not been done and needs Ali's permission.
+- Every push to `main` updates the live site; ask Ali first.

@@ -24,7 +24,7 @@ import { keyframes, focusPose } from './director/keyframes.js'
 import { PerformanceManager, initialTier } from './core/PerformanceManager.js'
 import { Interaction } from './input/Interaction.js'
 import { installToneMapping } from './core/toneMapping.js'
-import { EXHIBITS, chapterAt, exhibitProgress } from './layout.js'
+import { EXHIBITS, FINAL_ORIGIN, chapterAt, exhibitProgress } from './layout.js'
 
 
 async function fontsReady() {
@@ -39,11 +39,11 @@ async function fontsReady() {
  * Vue owns the DOM; this class owns everything inside the canvas.
  */
 export class Experience {
-  constructor({ canvas, track, onFrame, onSelectProject, onFail, debug = false }) {
+  constructor({ canvas, track, onFrame, onSelectProject, onFail, onTier, debug = false }) {
     // Hot-reload guard: never allow two engines (and two render loops) to coexist.
     window.__activeExperience?.dispose()
     window.__activeExperience = this
-    Object.assign(this, { canvas, track, onFrame, onSelectProject, onFail, debug })
+    Object.assign(this, { canvas, track, onFrame, onSelectProject, onFail, onTier, debug })
     this.time = 0
     this.drift = 0
     this.lastInput = 0
@@ -60,11 +60,14 @@ export class Experience {
   async init() {
     const tier = initialTier()
     this.tier = tier
+    this.onTier?.(tier)
     const renderer = new WebGLRenderer({ canvas: this.canvas, antialias: !!tier.mobile, powerPreference: 'high-performance', stencil: false })
     this.renderer = renderer
     renderer.setPixelRatio(Math.min(devicePixelRatio, tier.dpr))
     renderer.outputColorSpace = SRGBColorSpace
     installToneMapping()
+    // Glass plates redraw the scene behind them; their blur hides the lower resolution
+    renderer.transmissionResolutionScale = 0.5
     renderer.toneMapping = CustomToneMapping
     renderer.toneMappingExposure = 1
     renderer.shadowMap.enabled = tier.shadows
@@ -93,7 +96,7 @@ export class Experience {
     this.interaction = new Interaction(this.canvas, this.camera, {
       onHover: hit => this.handleHover(hit),
       onSelect: hit => this.handleSelect(hit),
-      onPointer: ndc => { this.rig.pointer.copy(ndc); this.pointerMoved = true; this.cursorEnergy = 1 }
+      onPointer: ndc => { this.rig.pointer.copy(ndc); this.pointerMoved = this.pointerRipple = true; this.cursorEnergy = 1 }
     })
 
     this.resize(true)
@@ -134,6 +137,12 @@ export class Experience {
     composer.addPass(new RenderPass(this.scene, this.camera))
     if (t.bloom) {
       this.bloom = new UnrealBloomPass(new Vector2(w, h), 0.2, 0.42, 0.94)
+      // One NaN pixel (grazing metal highlights on some GPUs) would be blurred across the whole frame and turn
+      // it black, so the high-pass drops invalid values and clamps fireflies before anything is blurred.
+      const hp = this.bloom.materialHighPassFilter
+      hp.fragmentShader = hp.fragmentShader.replace(/vec4 texel = texture2D\( tDiffuse, vUv \);/, `vec4 texel = texture2D( tDiffuse, vUv );
+        if (!(texel.r >= 0. && texel.g >= 0. && texel.b >= 0.) || any(isnan(texel)) || any(isinf(texel))) texel = vec4(0., 0., 0., 1.);
+        texel = min(texel, vec4(40.));`)
       composer.addPass(this.bloom)
     }
     composer.addPass(new OutputPass())
@@ -148,6 +157,7 @@ export class Experience {
 
   applyTier(tier) {
     this.tier = tier
+    this.onTier?.(tier)
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, tier.dpr))
     // Shadows are a high-tier luxury; dropping them costs one shader recompile, once.
     if (tier.name !== 'high' && this.env.key.castShadow) this.env.key.castShadow = false
@@ -242,10 +252,11 @@ export class Experience {
     this.lastTarget = this.scroll.target
     const wantDrift = p < 0.03 && t - this.lastInput > 6 && !this.reduced ? 1 : 0
     this.drift += (wantDrift - this.drift) * (1 - Math.exp(-dt * (wantDrift ? 0.35 : 2.5)))
-    this.rig.update(st, dt, t, { parallax: this.interaction.finePointer, drift: this.drift })
+    this.rig.update(st, dt, t, { parallax: this.interaction.finePointer, drift: this.drift * (this.profile === 'mobile' ? 0.35 : 1) })
     this.updateCursorLight(p, dt)
     const active = this.activeExhibit(p)
     this.env.update(st, t, this.camera, active >= 0 ? EXHIBITS[active].position : null)
+    this.updatePond(st.pond, t, dt)
     this.fold.update(st, t)
     this.gallery.update(st, t, p, this.hovered, this.focusedId, this.camera)
     this.atrium.update(st, t)
@@ -261,10 +272,11 @@ export class Experience {
       const u = this.grade.uniforms
       u.uTime.value = t
       u.uFlash.value = st.flash
+      u.uZoom.value = this.reduced ? 0 : st.zoom
       u.uVignette.value = 0.34 * (1 - st.porcelain * 0.6)
       u.uLiftAmount.value = 0.06 * (1 - st.porcelain)
     }
-    if (this.bloom) this.bloom.strength = 0.16 + st.seam * 0.05
+    if (this.bloom) this.bloom.strength = (0.16 + st.seam * 0.05) * (1 - st.porcelain * 0.72)
 
     this.onFrame?.({ progress: p, chapter: chapterAt(p), activeExhibit: active, porcelain: st.porcelain })
     if (this.debug) this.writeDiagnostics(st, active)
@@ -281,6 +293,28 @@ export class Experience {
     const d = this.camera.position.distanceTo(this.fold.core.position) * 0.7
     light.position.copy(this.camera.position).addScaledVector(this._ray, d)
     light.intensity = 28 * weight * Math.min(1, this.cursorEnergy * 1.5)
+  }
+
+  /** Pond ripple: the pointer or a touch drags rings over the water; a slow drip keeps it alive when idle. */
+  updatePond(amount, t, dt) {
+    this.env.updatePond(amount, dt)
+    if (amount < 0.2 || this.reduced) return
+    if (t > (this.nextDrip || 0)) {
+      this.nextDrip = t + 4.5
+      this.env.addRipple(FINAL_ORIGIN.x - 0.6, FINAL_ORIGIN.z + 1.5, 0.7)
+    }
+    if (!this.pointerRipple) return
+    this.pointerRipple = false
+    this._ray ||= new Vector3()
+    this._ray.set(this.rig.pointer.x, this.rig.pointer.y, 0.5).unproject(this.camera).sub(this.camera.position).normalize()
+    if (this._ray.y > -0.02) return
+    const d = -this.camera.position.y / this._ray.y
+    if (d > 32) return
+    this._drop ||= new Vector3(1e3, 0, 1e3)
+    this._ray.multiplyScalar(d).add(this.camera.position)
+    if (this._ray.distanceTo(this._drop) < 0.55) return
+    this._drop.copy(this._ray)
+    this.env.addRipple(this._ray.x, this._ray.z, 0.55)
   }
 
   activeExhibit(p) {

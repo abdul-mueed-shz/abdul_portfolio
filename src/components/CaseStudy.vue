@@ -1,5 +1,5 @@
 <template>
-  <Transition name="case" appear @after-enter="onEntered" @before-leave="$emit('leaving')">
+  <Transition name="case" appear :duration="{ enter: 1150, leave: 800 }" @enter="floodIn" @after-enter="onEntered" @before-leave="$emit('leaving')" @leave="drainOut">
     <article
       v-if="project"
       :key="project.id"
@@ -9,13 +9,13 @@
       aria-modal="true"
       :aria-labelledby="`case-title-${project.id}`"
       :style="{ '--accent': project.accent }"
-      :class="`reveal-${REVEALS[project.id] || 'frame'}`"
       tabindex="-1"
       @keydown="onKeydown"
     >
+      <canvas class="case-ink" aria-hidden="true"></canvas>
       <div ref="scroller" class="case-scroll">
         <div class="case-bar">
-          <button ref="backButton" class="back mono" type="button" @click="$emit('close')">
+          <button ref="backButton" class="back mono glass glass-pill" type="button" @click="$emit('close')">
             <span aria-hidden="true">←</span> Back to the exhibition
           </button>
           <span class="mono position">{{ project.index }} / {{ String(projects.length).padStart(2, '0') }}</span>
@@ -33,7 +33,7 @@
 
         <figure class="case-media">
           <div class="frame">
-            <img :src="heroSrc" :alt="heroAlt" width="1440" height="960" decoding="async" />
+            <InkImage :key="project.id" :src="heroSrc" :alt="heroAlt" :seed="idx * 2.3" :delay="650" width="1440" height="960" decoding="async" />
           </div>
           <figcaption class="mono">{{ project.concept ? project.conceptNote : `Public screen of ${project.title}, captured from the live site.` }}</figcaption>
         </figure>
@@ -63,7 +63,7 @@
           </section>
 
           <figure v-if="project.gallery" class="case-gallery">
-            <img v-for="(src, i) in project.gallery" :key="src" :src="src" :alt="`${project.title} — public product page, detail ${i + 1}`" width="1440" height="960" loading="lazy" decoding="async" />
+            <InkImage v-for="(src, i) in project.gallery" :key="src" :src="src" :seed="i + 4" :origin="[0.6 - i * 0.3, 0.5]" :alt="`${project.title} — public product page, detail ${i + 1}`" width="1440" height="960" loading="lazy" decoding="async" />
             <figcaption class="mono">Public product pages of {{ project.title }}.</figcaption>
           </figure>
 
@@ -112,12 +112,31 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import { projects } from '../data/profile.js'
+import { Ink } from '../utils/ink.js'
+import InkImage from './ui/InkImage.vue'
 import { conceptDataURL } from '../experience/world/conceptArt.js'
 
 const props = defineProps({ project: Object })
 
-/** Each project opens with its own reveal, echoing its exhibit's signature object. */
-const REVEALS = { 'enteract-engage': 'channels', raahee: 'horizon', 'intevo-pulse': 'pulse', thexperto: 'fold', intevo: 'keystone', voltro: 'flight' }
+/**
+ * Ink reveal. A drop of ink lands where the exhibit stood (they alternate sides) and floods the screen;
+ * the page is written on top of it. Closing drains the ink back into the same drop.
+ */
+const inks = new WeakMap()
+const originOf = i => [i % 2 ? 0.36 : 0.64, 0.42 + (i % 3) * 0.08]
+function floodIn(el) {
+  const ink = new Ink(el.querySelector('.case-ink'), { origin: originOf(idx.value), seed: idx.value * 5.1 })
+  inks.set(el, ink)
+  ink.play(1, 950)
+}
+function drainOut(el) {
+  // Moving straight to another case study: this page stays solid while the next one floods over it.
+  if (props.project) { el.classList.add('is-under'); return }
+  const ink = inks.get(el)
+  if (!ink) return
+  ink.draw(1)
+  ink.play(0, 760)
+}
 const emit = defineEmits(['close', 'entered', 'leaving'])
 const root = ref(null)
 const scroller = ref(null)
@@ -159,8 +178,8 @@ function onKeydown(e) {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: var(--obsidian);
-  color: var(--porcelain);
+  background: var(--espresso);
+  color: var(--ivory);
   outline: none;
 }
 .case::before {
@@ -168,9 +187,16 @@ function onKeydown(e) {
   position: fixed; inset: 0;
   background:
     radial-gradient(70% 45% at 80% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-    radial-gradient(50% 40% at 0% 30%, rgba(36, 32, 45, 0.9), transparent 70%);
+    radial-gradient(50% 40% at 0% 30%, rgba(47, 30, 20, 0.9), transparent 70%);
   pointer-events: none;
 }
+.case-ink { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.case-enter-active, .case-leave-active { background: transparent; }
+.case-enter-active .case-ink, .case-leave-active .case-ink { visibility: visible; }
+.case-leave-active { pointer-events: none; } /* the outgoing page never takes a click meant for the next one */
+.case-leave-active .case-bar > * { pointer-events: none; }
+.case-leave-active.is-under { background: var(--espresso); z-index: 69; }
+.case-leave-active.is-under .case-ink { visibility: hidden; }
 .case-scroll {
   position: relative;
   height: 100%;
@@ -182,35 +208,36 @@ function onKeydown(e) {
   position: sticky; top: 0; z-index: 2;
   display: flex; justify-content: space-between; align-items: center;
   padding: clamp(14px, 2.4vw, 30px) var(--gutter);
-  background: linear-gradient(var(--obsidian) 40%, transparent);
+  pointer-events: none;
 }
+.case-bar > * { pointer-events: auto; }
 .back {
-  background: none; border: 0; cursor: pointer; padding: 12px 0; color: var(--porcelain);
+  border: 0; cursor: pointer; min-height: 46px; padding: 0 22px; color: var(--ivory);
   display: inline-flex; gap: 10px; align-items: center;
 }
 .back:hover span { transform: translateX(-4px); }
 .back span { transition: transform 0.4s var(--ease-out); }
-.position { opacity: 0.6; }
+.position { opacity: 0.75; }
 
 .case-hero { padding: clamp(32px, 8vh, 96px) var(--gutter) clamp(28px, 5vh, 56px); max-width: 1500px; }
 .kicker { display: flex; align-items: center; gap: 12px; color: var(--ink-soft); margin-bottom: 22px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
 .title { font-size: clamp(2.6rem, 1.4rem + 6vw, 8.4rem); font-weight: 250; letter-spacing: -0.03em; overflow-wrap: anywhere; }
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: clamp(28px, 5vh, 56px); max-width: 1100px; }
-.facts dt { opacity: 0.5; margin-bottom: 8px; }
+.facts dt { opacity: 0.68; margin-bottom: 8px; }
 .facts dd { margin: 0; font-size: var(--step-0); }
 
 .case-media { padding: 0 var(--gutter); }
 .frame {
   position: relative;
   border: 1px solid var(--line);
+  border-radius: 18px;
   padding: clamp(8px, 1.2vw, 16px);
-  background: linear-gradient(145deg, #1b1a20, #0f0f13);
+  background: linear-gradient(145deg, #2c1c12, #170f0a);
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
-  animation: unveil 1.3s 0.25s var(--ease-out) both;
 }
-.frame img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-@keyframes unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.frame :deep(.ink-image) { border-radius: 8px; }
+.frame :deep(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 figcaption { margin-top: 14px; color: var(--ink-faint); text-transform: none; letter-spacing: 0.02em; }
 
 .case-body { padding: clamp(48px, 10vh, 120px) var(--gutter); display: grid; gap: clamp(48px, 9vh, 110px); max-width: 1500px; }
@@ -223,9 +250,10 @@ h2.mono { color: var(--ink-faint); margin-bottom: 18px; font-weight: 400; }
 .numbered .n { color: var(--accent); padding-top: 3px; }
 .ticks { list-style: none; padding: 0; display: grid; gap: 12px; }
 .ticks li { padding-left: 22px; position: relative; }
-.ticks li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--persimmon); }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--gold); }
 .case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.case-gallery img { border: 1px solid var(--line); aspect-ratio: 3 / 2; object-fit: cover; }
+.case-gallery :deep(.ink-image) { border-radius: 12px; }
+.case-gallery :deep(img) { width: 100%; border: 1px solid var(--line); aspect-ratio: 3 / 2; object-fit: cover; }
 .case-gallery figcaption { grid-column: 1 / -1; }
 .outcomes ul { list-style: none; padding: 0; display: grid; gap: 4px; }
 .outcomes li { font-size: var(--step-2); font-stretch: 110%; font-weight: 300; line-height: 1.2; padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -233,38 +261,25 @@ h2.mono { color: var(--ink-faint); margin-bottom: 18px; font-weight: 400; }
 .links ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .links a {
   display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 22px;
-  border: 1px solid var(--porcelain); border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--gold); border-radius: 999px; text-decoration: none;
   transition: background 0.4s var(--ease-out), color 0.4s;
 }
-.links a:hover, .links a:focus-visible { background: var(--porcelain); color: var(--obsidian); }
+.links a:hover, .links a:focus-visible { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
 .private-note, .permalink { color: var(--ink-faint); text-transform: none; letter-spacing: 0.02em; }
 
 .case-next { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .case-next a { display: grid; gap: 8px; padding: clamp(28px, 6vh, 64px) var(--gutter); text-decoration: none; transition: background 0.5s var(--ease-out); }
-.case-next a:hover { background: rgba(243, 240, 233, 0.04); }
+.case-next a:hover { background: rgba(247, 238, 223, 0.04); }
 .case-next .next { text-align: right; border-left: 1px solid var(--line); }
 .case-next .t { font-size: var(--step-3); font-stretch: 120%; font-weight: 250; line-height: 1; }
-.case-next .mono { opacity: 0.55; }
+.case-next .mono { opacity: 0.7; }
 
-.case-enter-active { transition: clip-path 1s var(--ease-in-out), opacity 0.6s; }
-.case-leave-active { transition: clip-path 0.8s var(--ease-in-out), opacity 0.8s; }
-.case-enter-from { clip-path: inset(18% 12% 18% 12% round 6px); opacity: 0; }
-.case-leave-to { clip-path: inset(18% 12% 18% 12% round 6px); opacity: 0; }
-.case-enter-to, .case-leave-from { clip-path: inset(0 0 0 0); opacity: 1; }
-
-/* Per-project reveals (both ends of each pair use the same clip-path function so they interpolate) */
-.reveal-channels.case-enter-from { clip-path: inset(0 50% 0 50%); }
-.reveal-channels.case-enter-to { clip-path: inset(0 0 0 0); }
-.reveal-horizon.case-enter-from { clip-path: inset(100% 0 0 0); }
-.reveal-horizon.case-enter-to { clip-path: inset(0 0 0 0); }
-.reveal-pulse.case-enter-from { clip-path: circle(0% at 50% 55%); }
-.reveal-pulse.case-enter-to { clip-path: circle(150% at 50% 55%); }
-.reveal-fold.case-enter-from { clip-path: inset(0 0 100% 0); }
-.reveal-fold.case-enter-to { clip-path: inset(0 0 0 0); }
-.reveal-keystone.case-enter-from { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
-.reveal-keystone.case-enter-to { clip-path: polygon(50% -60%, 160% 50%, 50% 160%, -60% 50%); }
-.reveal-flight.case-enter-from { clip-path: circle(0% at 100% 0%); }
-.reveal-flight.case-enter-to { clip-path: circle(160% at 100% 0%); }
+.case::before { transition: opacity 0.6s var(--ease-out); }
+.case-enter-active .case-scroll { transition: opacity 0.55s 0.5s var(--ease-out), transform 0.7s 0.45s var(--ease-out); }
+.case-leave-active .case-scroll { transition: opacity 0.25s; }
+.case-enter-from .case-scroll { opacity: 0; transform: translateY(26px); }
+.case-leave-to .case-scroll, .case-enter-from::before, .case-leave-to::before { opacity: 0; }
+.is-under .case-scroll { opacity: 1 !important; }
 
 @media (max-width: 760px) {
   .facts, .split, .numbered, .case-gallery { grid-template-columns: 1fr; }

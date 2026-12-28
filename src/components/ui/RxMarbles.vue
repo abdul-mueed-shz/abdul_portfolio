@@ -91,7 +91,7 @@ const current = computed(() => OPS.find(o => o.id === active.value))
 const output = computed(() => current.value.run(INPUT).filter(e => e.t < LOOP))
 const W = 360
 const xAt = t => 18 + (t / LOOP) * (W - 44)
-const PALETTE = ['#B9A7E8', '#F1785D', '#C1C4CB', '#F3F0E9']
+const PALETTE = ['#ddb15c', '#f0923a', '#d8c7ac', '#f7eedf']
 const color = v => PALETTE[(Number.parseInt(v, 10) - 1) % PALETTE.length]
 const ariaText = computed(() => `Marble diagram for ${current.value.code}: input values ${INPUT.map(e => e.v).join(', ')}; output values ${output.value.map(e => e.v).join(', ')}.`)
 
@@ -111,7 +111,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
 .marbles { margin: 0; display: grid; gap: 12px; max-width: 460px; }
 .m-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; color: var(--ink-faint); text-transform: none; letter-spacing: 0.02em; }
 .m-head code { font: inherit; color: var(--ink-soft); }
-.m-head b { color: var(--persimmon); font-weight: 500; }
+.m-head b { color: var(--amber); font-weight: 500; }
 .ops { display: flex; flex-wrap: wrap; gap: 6px; }
 .ops button {
   font: 500 var(--step--1) / 1 var(--font-mono); letter-spacing: 0.02em;
@@ -119,22 +119,27 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
   background: transparent; color: var(--ink-soft); border: 1px solid var(--line);
   transition: background 0.3s var(--ease-out), color 0.3s, border-color 0.3s;
 }
-.ops button:hover { border-color: var(--ink-soft); color: var(--porcelain); }
-.ops button.on { background: var(--porcelain); color: var(--obsidian); border-color: var(--porcelain); }
+.ops button:hover { border-color: var(--ink-soft); color: var(--ivory); }
+.ops button.on { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
 .lanes { width: 100%; height: auto; overflow: visible; }
-.lane { stroke: rgba(193, 196, 203, 0.45); stroke-width: 1; }
-.op-box { fill: rgba(243, 240, 233, 0.04); stroke: rgba(193, 196, 203, 0.3); }
+.lane { stroke: rgba(216, 199, 172, 0.45); stroke-width: 1; }
+.op-box { fill: rgba(247, 238, 223, 0.04); stroke: rgba(216, 199, 172, 0.3); }
 .op-text { font: 500 11px var(--font-mono); fill: var(--ink-soft); }
-.playhead { stroke: var(--persimmon); stroke-width: 1; opacity: 0.55; }
-.m circle { opacity: 0.28; transition: opacity 0.25s; stroke: rgba(13, 13, 17, 0.6); }
-.m text { font: 600 9px var(--font-mono); fill: var(--obsidian); opacity: 0.4; transition: opacity 0.25s; }
+.playhead { stroke: var(--amber); stroke-width: 1; opacity: 0.55; }
+.m circle { opacity: 0.28; transition: opacity 0.25s; stroke: rgba(21, 14, 10, 0.6); }
+.m text { font: 600 9px var(--font-mono); fill: var(--espresso); opacity: 0.4; transition: opacity 0.25s; }
 .m.lit circle, .m.lit text { opacity: 1; }
 .m.out circle, .m.out text { animation: drop 0.5s var(--ease-out) both; }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
 .m-note { color: var(--ink-soft); font-size: var(--step--1); line-height: 1.5; min-height: 3em; }
 .compact .m-note { display: none; }
+.compact .ops { gap: 5px; flex-wrap: nowrap; }
+.compact .ops button { padding: 0 9px; font-size: 0.72rem; min-height: 40px; }
 .compact .m-head span { display: none; }
-.is-light .lane { stroke: rgba(13, 13, 17, 0.35); }
-.is-light .op-box { fill: rgba(13, 13, 17, 0.03); stroke: rgba(13, 13, 17, 0.2); }
-.is-light .op-text, .is-light .m-head code, .is-light .m-note { fill: rgba(13, 13, 17, 0.7); color: rgba(13, 13, 17, 0.7); }
+.is-light .lane { stroke: rgba(21, 14, 10, 0.35); }
+.is-light .op-box { fill: rgba(21, 14, 10, 0.03); stroke: rgba(21, 14, 10, 0.2); }
+.is-light .op-text, .is-light .m-head code, .is-light .m-note { fill: rgba(21, 14, 10, 0.7); color: rgba(21, 14, 10, 0.7); }
+@media (max-width: 350px) {
+  .compact .ops { flex-wrap: wrap; }
+}
 </style>

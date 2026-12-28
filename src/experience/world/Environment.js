@@ -6,16 +6,16 @@ import {
 } from 'three'
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import { coneMaterial, dustMaterial, FloorReflectorShader, guideMaterial, skyMaterial } from '../materials/shaders.js'
+import { coneMaterial, dustMaterial, FloorReflectorShader, guideMaterial, portalMaterial, RIPPLES, skyMaterial } from '../materials/shaders.js'
 import { palette } from '../palette.js'
 import { ATRIUM, EXHIBITS, FINAL_ORIGIN, NAME_WALL, NAME_WALL_MOBILE, NAME_WALL_YAW, SCULPTURE_ORIGIN } from '../layout.js'
 
 const C = hex => new Color(hex)
 
-/** Studio environment for PBR reflections: dark room with designed softboxes (dark) or a bright gallery (porcelain). */
+/** Studio environment for PBR reflections: dark room with designed softboxes (dark) or a bright golden-hour gallery. */
 function studioEnvironment(renderer, bright) {
   const scene = new Scene()
-  const room = new Mesh(new BoxGeometry(40, 20, 40), new MeshBasicMaterial({ color: bright ? C('#d9d3c8') : C('#060609'), side: BackSide }))
+  const room = new Mesh(new BoxGeometry(40, 20, 40), new MeshBasicMaterial({ color: bright ? C('#a8804e') : C('#0b0705'), side: BackSide }))
   scene.add(room)
   const box = (w, h, color, intensity, pos, rot) => {
     const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: C(color).multiplyScalar(intensity), side: 2 }))
@@ -24,16 +24,16 @@ function studioEnvironment(renderer, bright) {
     scene.add(m)
   }
   if (bright) {
-    box(18, 8, '#fff6ea', 2.4, [0, 9.5, 0], [Math.PI / 2, 0, 0])
-    box(2, 12, palette.persimmon, 1.1, [-19, 3, 0], [0, Math.PI / 2, 0])
+    box(18, 8, '#fff0d6', 2.4, [0, 9.5, 0], [Math.PI / 2, 0, 0])
+    box(2, 12, palette.amber, 1.1, [-19, 3, 0], [0, Math.PI / 2, 0])
     box(12, 3, '#ffffff', 1.4, [0, 4, -19], [0, 0, 0])
   } else {
-    box(14, 5, '#fff3e4', 3.8, [-2, 9.5, 2], [Math.PI / 2, 0, 0])
-    box(3, 9, '#fff1e4', 1.6, [-12, 4, 14], [0, Math.PI * 0.8, 0])
-    box(1.4, 12, palette.lavender, 1.1, [-19, 3, -4], [0, Math.PI / 2, 0])
-    box(1.0, 12, palette.titanium, 2.8, [19, 3, 3], [0, -Math.PI / 2, 0])
-    box(9, 0.7, palette.persimmon, 2.4, [4, 1.1, -19], [0, 0, 0])
-    box(10, 3, '#ffffff', 0.35, [0, 3, 19], [0, Math.PI, 0])
+    box(14, 5, '#ffe9c8', 4.6, [-2, 9.5, 2], [Math.PI / 2, 0, 0])
+    box(4, 9, '#ffe3bd', 2.4, [-12, 4, 14], [0, Math.PI * 0.8, 0])
+    box(1.8, 12, palette.gold, 2.2, [-19, 3, -4], [0, Math.PI / 2, 0])
+    box(1.0, 12, palette.champagne, 2.8, [19, 3, 3], [0, -Math.PI / 2, 0])
+    box(11, 1.0, palette.amber, 3.2, [4, 1.1, -19], [0, 0, 0])
+    box(18, 6, '#ffd596', 2.3, [0, 3, 19], [0, Math.PI, 0])
   }
   const pmrem = new PMREMGenerator(renderer)
   const rt = pmrem.fromScene(scene, 0.035)
@@ -109,9 +109,9 @@ export class Environment {
     this.sky.renderOrder = -10
     this.sky.frustumCulled = false
     this.group.add(this.sky)
-    this.fog = new FogExp2(palette.obsidian, 0.045)
+    this.fog = new FogExp2(palette.espresso, 0.045)
     scene.fog = this.fog
-    scene.background = C(palette.obsidian)
+    scene.background = C(palette.espresso)
 
     this.buildFloor(tier)
     this.buildLights(tier)
@@ -119,28 +119,59 @@ export class Environment {
     this.buildDust(tier)
     this.buildGuides()
     this.buildNameWall()
+    this.buildPortal()
 
     // Stage cones over the sculpture at arrival and finale
-    this.stageCone = new Mesh(new CylinderGeometry(0.2, 4.4, 24, 48, 1, true), coneMaterial(palette.porcelain))
+    this.stageCone = new Mesh(new CylinderGeometry(0.2, 4.4, 24, 48, 1, true), coneMaterial('#ffcf8a'))
     this.stageCone.position.set(SCULPTURE_ORIGIN.x, 12, SCULPTURE_ORIGIN.z)
-    this.finalCone = new Mesh(new CylinderGeometry(0.2, 5.2, 24, 48, 1, true), coneMaterial('#fff4e6'))
+    this.finalCone = new Mesh(new CylinderGeometry(0.2, 5.2, 24, 48, 1, true), coneMaterial('#ffe9c4'))
     this.finalCone.position.set(FINAL_ORIGIN.x, 12, FINAL_ORIGIN.z)
     this.coneScale = tier.mobile ? 0.55 : 1
     this.group.add(this.stageCone, this.finalCone)
 
     this.colors = {
-      fogDark: C('#0b0b0e'), fogHall: C('#131011'), fogPorcelain: C('#ece7de'),
-      skyTopDark: C('#060608'), skyHorDark: C('#0e0d12'), skyBotDark: C('#050506'),
-      skyTopP: C('#f4f1ea'), skyHorP: C('#e9e3d9'), skyBotP: C('#ddd6ca'),
-      floorDark: C(palette.obsidian), floorP: C("#d9d2c5"),
+      fogDark: C('#1a100a'), fogHall: C('#1c0f08'), fogDusk: C('#3b1b0c'), fogDay: C('#dfa157'),
+      skyTopDark: C('#0e0805'), skyHorDark: C('#21140b'), skyBotDark: C('#070403'),
+      skyTopDusk: C('#1d0e08'), skyHorDusk: C('#3b1b0c'),
+      skyTopP: C('#f4e1bd'), skyHorP: C('#e2a355'), skyBotP: C('#cf9550'),
+      floorDark: C(palette.espresso), floorP: C('#5f3a1c'),
+      keyNight: C('#ffeed8'), keyDusk: C('#ffb468'), keyDay: C('#ffdcae'),
+      rimNight: C(palette.gold), rimDusk: C(palette.amber),
+      bandDusk: C('#e8701f'), bandDay: C('#f59a3c'),
       tmp: new Color()
     }
     this.stage = new Vector3()
+    this.sunDir = new Vector3()
+    this.rippleIndex = 0
+  }
+
+  /** The portal skin sits just behind the iris blades (see ImpossibleFold IRIS_Z). */
+  buildPortal() {
+    this.portal = new Mesh(new PlaneGeometry(12, 12), portalMaterial())
+    this.portal.position.set(SCULPTURE_ORIGIN.x, SCULPTURE_ORIGIN.y, SCULPTURE_ORIGIN.z - 1.9)
+    this.portal.renderOrder = 3
+    this.portal.visible = false
+    this.group.add(this.portal)
+  }
+
+  /** Drop a ring into the pond. Reuses the oldest of a fixed set, so the shader cost never grows. */
+  addRipple(x, z, strength = 1) {
+    if (!this.reflector?.visible) return
+    this.reflector.material.uniforms.uRipples.value[this.rippleIndex].set(x, z, 0, strength)
+    this.rippleIndex = (this.rippleIndex + 1) % RIPPLES
+  }
+
+  /** Ages the rings; frozen (and free) outside the final chapter. */
+  updatePond(amount, dt) {
+    if (!this.reflector) return
+    const u = this.reflector.material.uniforms
+    u.uPond.value = amount
+    if (amount > 0) for (const r of u.uRipples.value) r.z = Math.min(99, r.z + dt)
   }
 
   buildFloor(tier) {
     const geo = new PlaneGeometry(420, 420)
-    this.floorFallback = new Mesh(geo, new MeshPhysicalMaterial({ color: C('#0c0c10'), metalness: 0.6, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15, envMapIntensity: 0.8 }))
+    this.floorFallback = new Mesh(geo, new MeshPhysicalMaterial({ color: C('#120b07'), metalness: 0.6, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15, envMapIntensity: 0.8 }))
     this.floorFallback.rotation.x = -Math.PI / 2
     this.floorFallback.receiveShadow = true
     this.floorFallback.position.z = -70
@@ -173,8 +204,8 @@ export class Environment {
   }
 
   buildLights(tier) {
-    this.hemi = new HemisphereLight(C('#2b2634'), C('#0d0d11'), 0.5)
-    this.key = new SpotLight(C('#fff1e2'), 260, 0, 0.5, 0.85, 2)
+    this.hemi = new HemisphereLight(C('#3d2a1a'), C('#150e0a'), 0.5)
+    this.key = new SpotLight(C('#ffeed8'), 260, 0, 0.5, 0.85, 2)
     this.key.position.set(-6, 14, 8)
     this.key.castShadow = tier.shadows
     this.key.shadow.mapSize.set(1024, 1024)
@@ -182,13 +213,13 @@ export class Environment {
     this.key.shadow.normalBias = 0.02
     this.key.shadow.camera.near = 4
     this.key.shadow.camera.far = 40
-    this.rim = new DirectionalLight(C(palette.lavender), 1.4)
+    this.rim = new DirectionalLight(C(palette.gold), 1.4)
     this.rim.position.set(5, 6, -10)
-    this.sweep = new SpotLight(C(palette.persimmon), 140, 0, 0.32, 1, 2)
-    this.follow = new SpotLight(C('#fff6ec'), 0, 0, 0.42, 0.9, 2)
+    this.sweep = new SpotLight(C(palette.amber), 140, 0, 0.32, 1, 2)
+    this.follow = new SpotLight(C('#ffe9c6'), 0, 0, 0.42, 0.9, 2)
     this.follow.position.set(0, 9, -20)
     // Pointer light (fine pointers only): a warm lamp the visitor can move across the sculpture
-    this.cursor = tier.mobile ? null : new PointLight(C('#ffd8c2'), 0, 10, 2)
+    this.cursor = tier.mobile ? null : new PointLight(C('#ffd9a0'), 0, 11, 2)
     if (this.cursor) this.group.add(this.cursor)
     this.group.add(this.hemi, this.key, this.key.target, this.rim, this.rim.target, this.sweep, this.sweep.target, this.follow, this.follow.target)
   }
@@ -210,8 +241,7 @@ export class Environment {
     mono(0.9, 6.5, 0.9, 15, 4, 0.2, -0.04)
     // Finale: the same grammar, mirrored
     mono(1.6, 10, 1.3, 8.6, -131, -0.4)
-    mono(2.2, 12.5, 1.8, -12.5, -150, 0.25)
-    mono(4, 1.0, 1.3, -6.8, -133.5, 0.5)
+    mono(2.2, 12.5, 1.8, -19, -156, 0.25)
     // Hall: an instanced colonnade of obsidian piers
     const geo = new RoundedBoxGeometry(1, 1, 1, 2, 0.04)
     const piers = []
@@ -247,7 +277,7 @@ export class Environment {
   buildGuides() {
     const curve = new CatmullRomCurve3([[0, -12], [0.5, -24], [-0.5, -34], [0.5, -44], [-0.5, -54], [0.5, -64], [-0.5, -74], [-2.2, -86], [-3, -94]].map(([x, z]) => new Vector3(x, 0, z)))
     const base = curve.getSpacedPoints(360)
-    this.guideMat = guideMaterial(palette.porcelain)
+    this.guideMat = guideMaterial(palette.ivory)
     for (const off of [-2.5, 2.5]) {
       const pts = base.map((p, i) => {
         const t = curve.getTangentAt(i / 360)
@@ -260,7 +290,7 @@ export class Environment {
   }
 
   buildNameWall() {
-    this.nameMat = new MeshBasicMaterial({ map: nameTexture(false), color: C('#d6d0c5'), transparent: true, depthWrite: false, fog: false })
+    this.nameMat = new MeshBasicMaterial({ map: nameTexture(false), color: C('#ead9ba'), transparent: true, depthWrite: false, fog: false })
     this.nameWall = new Mesh(new PlaneGeometry(18, 2.81), this.nameMat)
     this.nameWall.position.copy(NAME_WALL)
     this.nameWall.rotation.y = NAME_WALL_YAW
@@ -288,30 +318,40 @@ export class Environment {
     const s = this.stage
 
     // Fog and sky
-    c.tmp.copy(c.fogDark).lerp(c.fogHall, st.hallTint).lerp(c.fogPorcelain, P)
+    const D = st.sunset
+    c.tmp.copy(c.fogDark).lerp(c.fogHall, st.hallTint).lerp(c.fogDusk, D * D).lerp(c.fogDay, P)
     this.fog.color.copy(c.tmp)
     this.fog.density = st.fog
     this.scene.background.copy(c.tmp)
     const su = this.sky.material.uniforms
-    su.uTop.value.copy(c.skyTopDark).lerp(c.skyTopP, P)
-    su.uHorizon.value.copy(c.skyHorDark).lerp(c.skyHorP, P)
+    su.uTop.value.copy(c.skyTopDark).lerp(c.skyTopDusk, D).lerp(c.skyTopP, P)
+    su.uHorizon.value.copy(c.skyHorDark).lerp(c.skyHorDusk, D * D).lerp(c.skyHorP, P)
     su.uBottom.value.copy(c.skyBotDark).lerp(c.skyBotP, P)
     this.sky.position.copy(camera.position)
+    // Sunset scroll: the sun sinks at the end of the hall, then hangs low behind the finished sculpture
+    const az = MathUtils.lerp(0.02, 0.62, st.stage)
+    const el = MathUtils.lerp(0.13, 0.055, D) + P * 0.03
+    this.sunDir.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el))
+    su.uSunDir.value.copy(this.sunDir)
+    su.uBand.value.copy(c.bandDusk).lerp(c.bandDay, P)
+    su.uDusk.value = st.dusk
+    su.uSun.value = st.sun
 
     // Environment lighting
     this.scene.environment = P > 0.55 ? this.envBright.texture : this.envDark.texture
-    this.scene.environmentIntensity = st.env * (P > 0.55 ? 0.85 : 1)
+    this.scene.environmentIntensity = st.env * (P > 0.55 ? 0.85 : this.tier.mobile ? 1.35 : 1)
     this.hemi.intensity = 0.45 + P * 1.6
-    this.hemi.color.set('#2b2634').lerp(C('#fffaf2'), P)
-    this.hemi.groundColor.set('#0d0d11').lerp(C('#d6cfc3'), P)
+    this.hemi.color.set('#3d2a1a').lerp(c.keyDusk, D * 0.35).lerp(c.skyTopP, P)
+    this.hemi.groundColor.set('#150e0a').lerp(c.skyBotP, P)
 
     this.key.position.set(s.x - 6, 14, s.z + 8)
     this.key.target.position.copy(s)
     this.key.intensity = 185 * st.key
-    this.key.color.set('#fff1e2').lerp(C('#ffe6d2'), P)
+    this.key.color.copy(c.keyNight).lerp(c.keyDusk, D).lerp(c.keyDay, P)
     this.rim.position.set(s.x + 5, 6, s.z - 10)
     this.rim.target.position.copy(s)
-    this.rim.intensity = 1.4 * st.rim
+    this.rim.color.copy(c.rimNight).lerp(c.rimDusk, D)
+    this.rim.intensity = 1.6 * st.rim
     const a = time * 0.22
     this.sweep.position.set(s.x + Math.cos(a) * 9, 5.5 + Math.sin(a * 0.7) * 2, s.z + Math.sin(a) * 9)
     this.sweep.target.position.copy(s)
@@ -322,18 +362,30 @@ export class Environment {
       this.follow.target.position.lerp(activeExhibit, 0.08)
       this.follow.position.lerp(new Vector3(activeExhibit.x * 0.6, 13.5, activeExhibit.z + 5), 0.08)
     }
-    this.follow.intensity = 260 * st.hall * (1 - P)
+    this.follow.color.copy(c.keyNight).lerp(c.keyDusk, D * 0.6)
+    this.follow.intensity = 300 * st.hall * (1 - P)
 
     // Floor
     if (this.reflector) {
       const u = this.reflector.material.uniforms
       u.uBase.value.copy(c.floorDark).lerp(c.floorP, P)
-      u.uStrength.value = 1 - P * 0.55
+      u.uStrength.value = 1 - P * 0.12
       u.uGlowPos.value.copy(s)
       u.uGlow.value = st.sweep * 0.22
       u.uTime.value = time
+      u.uFogLinear.value.copy(this.fog.color)
+      u.uSunDir.value.copy(this.sunDir)
+      u.uBand.value.copy(su.uBand.value)
+      u.uDusk.value = st.dusk
     }
-    this.floorFallback.material.color.set('#0c0c10').lerp(C('#d9d2c5'), P)
+    this.portal.visible = st.portal > 0.002
+    if (this.portal.visible) {
+      const pu = this.portal.material.uniforms
+      pu.uTime.value = time
+      pu.uPortal.value = st.portal
+      pu.uOpen.value = st.portalOpen
+    }
+    this.floorFallback.material.color.set('#120b07').lerp(C('#d3b07c'), P)
     this.floorFallback.material.metalness = 0.6 * (1 - P)
 
     this.mats.applyPorcelain(P)
@@ -341,7 +393,7 @@ export class Environment {
     // Atmosphere
     this.dust.material.uniforms.uTime.value = time
     this.dust.material.uniforms.uOpacity.value = 0.32 * (1 - P * 0.7)
-    this.dust.material.uniforms.uColor.value.set('#e9e1d6').lerp(C('#b39a86'), P)
+    this.dust.material.uniforms.uColor.value.set('#e9e1d6').lerp(C('#c08a4a'), P)
     this.stageCone.material.uniforms.uIntensity.value = 0.5 * this.coneScale * st.sweep * (1 - st.stage)
     this.stageCone.visible = st.stage < 0.99
     this.finalCone.material.uniforms.uIntensity.value = 0.2 * this.coneScale * st.stage

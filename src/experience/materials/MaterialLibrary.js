@@ -28,7 +28,7 @@ function brushedTexture(size = 512) {
   return t
 }
 
-/** Large-scale mottled roughness for obsidian stone. */
+/** Large-scale mottled roughness for the dark espresso stone. */
 function stoneTexture(size = 256) {
   const c = document.createElement('canvas')
   c.width = c.height = size
@@ -59,60 +59,59 @@ export class MaterialLibrary {
     this.textures.stone.repeat.set(3, 3)
 
     this.titanium = new MeshPhysicalMaterial({
-      name: 'satin-titanium',
-      color: new Color(palette.titanium),
+      name: 'champagne-gold',
+      color: new Color('#cfa873'),
       metalness: 1,
-      roughness: 0.34,
+      roughness: 0.32,
       roughnessMap: this.textures.brushed,
       clearcoat: 0.25,
       clearcoatRoughness: 0.3,
       envMapIntensity: 1.1
     })
     this.graphite = new MeshPhysicalMaterial({
-      name: 'graphite-titanium',
-      color: new Color('#5a5a63'),
+      name: 'dark-bronze',
+      color: new Color('#6b4a30'),
       metalness: 1,
       roughness: 0.4,
       roughnessMap: this.textures.brushed,
       envMapIntensity: 1.0
     })
     this.porcelain = new MeshPhysicalMaterial({
-      name: 'porcelain',
-      color: new Color(palette.porcelain),
+      name: 'ivory',
+      color: new Color(palette.ivory),
       metalness: 0,
       roughness: 0.36,
       clearcoat: 0.7,
       clearcoatRoughness: 0.12,
       sheen: 0.35,
       sheenRoughness: 0.5,
-      sheenColor: new Color(palette.lavender),
+      sheenColor: new Color(palette.gold),
       envMapIntensity: 0.9
     })
     this.iridescent = new MeshPhysicalMaterial({
-      name: 'iridescent-film',
-      color: new Color('#3a3448'),
+      name: 'polished-gold',
+      color: new Color('#e6ad45'),
       metalness: 1,
-      roughness: 0.22,
-      iridescence: 0.75,
-      iridescenceIOR: 1.38,
-      iridescenceThicknessRange: [260, 420],
-      envMapIntensity: 1.25
+      roughness: 0.16,
+      clearcoat: 0.6,
+      clearcoatRoughness: 0.1,
+      envMapIntensity: 1.45
     })
     this.glassPhysical = new MeshPhysicalMaterial({
-      name: 'smoked-glass',
-      color: new Color('#cfc8dc'),
+      name: 'amber-glass',
+      color: new Color('#fff0c8'),
       metalness: 0,
       roughness: 0.14,
       transmission: 1,
       thickness: 0.5,
       ior: 1.46,
-      attenuationColor: new Color(palette.aubergine),
-      attenuationDistance: 0.9,
+      attenuationColor: new Color('#d9b45c'),
+      attenuationDistance: 1.1,
       envMapIntensity: 1.2
     })
     this.glassLite = new MeshPhysicalMaterial({
-      name: 'smoked-glass-lite',
-      color: new Color('#3b3547'),
+      name: 'amber-glass-lite',
+      color: new Color('#7a4a1f'),
       metalness: 0.1,
       roughness: 0.1,
       transparent: true,
@@ -124,14 +123,14 @@ export class MaterialLibrary {
     this.glass = transmission ? this.glassPhysical : this.glassLite
     this.edge = new MeshStandardMaterial({
       name: 'polished-edge',
-      color: new Color('#d9d6d0'),
+      color: new Color('#f0cf96'),
       metalness: 1,
       roughness: 0.2,
       envMapIntensity: 1.1
     })
     this.obsidian = new MeshPhysicalMaterial({
-      name: 'obsidian',
-      color: new Color(palette.obsidian),
+      name: 'espresso-stone',
+      color: new Color(palette.espresso),
       metalness: 0.3,
       roughness: 0.52,
       roughnessMap: this.textures.stone,
@@ -140,7 +139,7 @@ export class MaterialLibrary {
       envMapIntensity: 0.32
     })
     this.obsidianBase = this.obsidian.color.clone()
-    this.obsidianPorcelain = new Color('#dcd6cb')
+    this.obsidianDaylight = new Color('#dcbf92')
     this.obsidianEnv = 0.32
   }
 
@@ -155,9 +154,9 @@ export class MaterialLibrary {
     this.glass = next
   }
 
-  /** Environment shift toward porcelain at the end of the journey. */
+  /** Environment shift toward golden daylight at the end of the journey. */
   applyPorcelain(t) {
-    this.obsidian.color.copy(this.obsidianBase).lerp(this.obsidianPorcelain, t)
+    this.obsidian.color.copy(this.obsidianBase).lerp(this.obsidianDaylight, t)
     this.obsidian.metalness = 0.3 * (1 - t)
     this.obsidian.roughness = 0.52 - 0.2 * t
     this.obsidian.envMapIntensity = this.obsidianEnv + 0.6 * t

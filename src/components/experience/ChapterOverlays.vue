@@ -347,7 +347,7 @@ function finalWordStyle(i) {
 
 /* Mobile art direction */
 .mobile .arrival { bottom: 40px; }
-.mobile .arrival::before { content: ''; position: absolute; inset: -70px -24px -40px; background: linear-gradient(to top, rgba(21, 14, 10, 0.9) 45%, transparent); z-index: -1; }
+.mobile .arrival::before { content: ''; position: absolute; top: -70px; bottom: -40px; left: calc(-1 * var(--gutter)); width: 100vw; background: linear-gradient(to top, rgba(21, 14, 10, 0.9) 45%, transparent); z-index: -1; }
 .mobile .work-title { font-size: clamp(1.25rem, 6.4vw, 1.8rem); }
 .mobile .k-line { white-space: normal; font-size: clamp(2rem, 9vw, 3.4rem); line-height: 1; }
 .mobile .k1 { text-align: left; top: auto; bottom: 34vh; }

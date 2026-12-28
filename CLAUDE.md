@@ -15,8 +15,8 @@ Durable guidance for future sessions. Read this before changing anything. Deeper
   resume (`public/Syed_Ali_Haider_Abedi_Resume.pdf`) or the live product sites. No invented metrics,
   testimonials or responsibilities. Older docs (`PORTFOLIO_CONTENT.md`, etc.) contain unverified claims —
   do not copy from them.
-- **ibex is the current employer** (Analyst Software Engineer, May 2023 — Present; confirmed by Ali in
-  Oct 2026, superseding the earlier brief). Ali is also Co-Founder of Intevo. Use present tense for ibex work.
+- **ibex: May 2023 — Oct 2026** (Analyst Software Engineer; confirmed by Ali in Dec 2026).
+  Ali is Co-Founder of Intevo. Use past tense for ibex work.
 - **Intevo** = the company (product & technology engineering, theintevo.com). Ali is a **Co-Founder**.
   **Intevo Pulse** = an AI voice product of Intevo (intevopulse.ai, app., ops.). Separate case studies.
   Ali delivered Pulse's client app, Ops dashboard and product site; do NOT claim the AI/telephony/backend.

@@ -8,7 +8,7 @@
       </li>
     </ol>
     <a class="o-start btn-gold" :href="offer.startProject" @click="trackContact('start-project')">
-      Start a project <span aria-hidden="true">→</span>
+      Discuss an opportunity <span aria-hidden="true">→</span>
     </a>
   </div>
 </template>

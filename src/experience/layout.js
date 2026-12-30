@@ -12,8 +12,8 @@ export const ATRIUM = new Vector3(-3, 0, -100)
 export const EXHIBIT_Y = 2.6
 export const EXHIBIT_SIZE = { w: 4.5, h: 3.0 }
 
-/** Six exhibits alternate sides of the hall. side = +1 means right of the visitor (x > 0). */
-export const EXHIBITS = Array.from({ length: 6 }, (_, i) => {
+/** Portfolio exhibits alternate sides of the hall. side = +1 means right of the visitor (x > 0). */
+export const EXHIBITS = Array.from({ length: 9 }, (_, i) => {
   const side = exhibitSide(i)
   return { side, position: new Vector3(side * 5.6, EXHIBIT_Y, -24 - i * 10) }
 })

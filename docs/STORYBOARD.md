@@ -32,7 +32,7 @@ architecture that holds the real work; then they fly ahead and re-assemble the i
 - Low three-quarter shot. Sculpture at ~62% of frame width; name wall spans 23–85% across the upper third
   and is crossed by the band's crown. Espresso monolith frames the left; hall piers hidden by fog.
 - Light: warm key from above-left, orbiting amber sweep, champagne rim, soft stage beam, floor mirror.
-- Type: HTML "SOFTWARE ENGINEER / PRODUCT BUILDER", letter-by-letter after the loader curtain lifts.
+- Type: HTML "SOFTWARE ENGINEER / AI/ML ENGINEER", letter-by-letter after the loader curtain lifts.
 
 ### 02 — Sculpture reveal · `p = 0.07`
 - Desktop `(3.2, 1.6, 15.5) → (-2.6, 4.8, -2)`, 32°. Mobile `(2.6, 2.2, 19) → (0.1, 4.1, -1)`.

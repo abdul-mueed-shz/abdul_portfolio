@@ -1,11 +1,11 @@
-# The Space Between — a portfolio by Ali Haider
+# The Space Between — a portfolio by Abdul Mueed
 
-An immersive, scroll-driven WebGL portfolio for **Syed Ali Haider Abedi (Ali Haider)** — software engineer,
-product builder and co-founder of Intevo. Built with Vue 3, Vite, Three.js and GSAP.
+An immersive, scroll-driven WebGL portfolio for **Abdul Mueed**, Senior Software Engineer specializing
+in event-driven microservices and full-stack systems. Built with Vue 3, Vite, Three.js and GSAP.
 
 Scroll moves a camera through one authored installation: **The Impossible Fold**, a ring of
 140 slender gold blades, comes apart, opens into an iris the visitor flies through, becomes the architecture of a
-gallery of real work, and re-assembles in golden daylight for the closing scene. Every project has a readable
+gallery of selected work, and re-assembles in golden daylight for the closing scene. Every project has a readable
 case study (`#/work/<id>`), and visitors who prefer reduced motion — or whose browser cannot run WebGL — get a
 designed static version of the same content.
 
@@ -37,7 +37,7 @@ The scripts drive the locally installed Google Chrome through `puppeteer-core`.
 
 ## Project map
 
-- `src/data/profile.js` — every public claim, traceable to the resume or live product sites.
+- `src/data/profile.js` — portfolio copy and project information supplied for Abdul Mueed.
 - `src/experience/` — the engine (renderer, director timeline, camera rig, world, materials, shaders).
 - `src/components/` — overlays, case studies, menu, static portfolio.
 - `docs/STORYBOARD.md`, `docs/ART_DIRECTION.md`, `docs/CHECKLIST.md` — creative brief, decisions and status.

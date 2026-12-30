@@ -1,10 +1,10 @@
 <template>
   <header class="site-header" :class="{ 'is-light': light, 'is-hidden': hidden, 'over-menu': menuOpen }">
-    <a class="brand" href="#/journey" @click.prevent="$emit('navigate', 'journey')" aria-label="Ali Haider — back to the beginning">
-      ALI HAIDER
+    <a class="brand" href="#/journey" @click.prevent="$emit('navigate', 'journey')" :aria-label="`${profile.name} — back to the beginning`">
+      {{ profile.name }}
     </a>
     <div class="header-right">
-    <a class="resume-link glass-pill" :class="light ? 'glass-light' : 'glass'" href="/Syed_Ali_Haider_Abedi_Resume.pdf" target="_blank" rel="noopener noreferrer">RESUME <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    <a class="resume-link glass-pill" :class="light ? 'glass-light' : 'glass'" :href="profile.links.resume" target="_blank" rel="noopener noreferrer">RESUME <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
     <button
       ref="menuButton"
       class="menu-button glass-pill"
@@ -23,6 +23,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { profile } from '../../data/profile.js'
 defineProps({ light: Boolean, hidden: Boolean, menuOpen: Boolean })
 defineEmits(['navigate', 'toggle-menu'])
 const menuButton = ref(null)
@@ -80,3 +81,4 @@ defineExpose({ focusMenuButton: () => menuButton.value?.focus() })
 .menu-button:hover .menu-plus { transform: rotate(90deg); }
 .menu-button:hover .menu-plus.open { transform: rotate(135deg); }
 </style>
+import { profile } from '../../data/profile.js'

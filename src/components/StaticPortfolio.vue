@@ -8,7 +8,7 @@
     <header class="s-hero">
       <div class="s-hero-text">
         <p class="mono kicker">The Space Between — a portfolio</p>
-        <h1 class="display s-name">ALI HAIDER</h1>
+        <h1 class="display s-name">{{ profile.name }}</h1>
         <p class="display s-role">{{ profile.role }}</p>
         <p class="s-line serif-italic">The space between an idea and a working product.</p>
         <p class="s-where">{{ profile.proof }}</p>
@@ -41,7 +41,7 @@
     <section id="experience" class="s-section s-two" aria-labelledby="s-eng">
       <div>
         <h2 id="s-eng" class="mono s-h">04 — The Engineer</h2>
-        <p class="display s-big">Angular &amp; TypeScript, <span class="serif-italic">first.</span></p>
+        <p class="display s-big">Distributed systems, <span class="serif-italic">built to scale.</span></p>
         <p class="s-soft">{{ expertise.statement }}</p>
         <p class="s-soft s-also"><span class="mono">Also</span> {{ expertise.additional.join(' · ') }}</p>
         <RxMarbles class="s-marbles" />
@@ -56,7 +56,7 @@
     </section>
 
     <section id="about" class="s-section s-two" aria-labelledby="s-about">
-      <figure class="s-portrait"><img :src="profile.portrait" alt="Portrait of Ali Haider" width="810" height="1080" loading="lazy" /></figure>
+      <figure class="s-portrait"><img :src="profile.portrait" :alt="`Portrait of ${profile.name}`" width="810" height="1080" loading="lazy" /></figure>
       <div>
         <h2 id="s-about" class="mono s-h">05 — The Person</h2>
         <p class="display s-big">Product founder, <span class="serif-italic">enterprise engineer.</span></p>
@@ -70,7 +70,7 @@
       <p class="s-avail">{{ profile.availability }}</p>
       <ClientOffer class="s-offer" />
       <ContactLinks variant="light" />
-      <p class="mono colophon">© 2026 {{ profile.fullName }}</p>
+      <p class="mono colophon">© 2026 {{ profile.fullName }} · {{ profile.location }}</p>
     </section>
   </main>
 </template>

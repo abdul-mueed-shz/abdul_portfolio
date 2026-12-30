@@ -12,7 +12,7 @@ function page(p, i) {
   const image = `${SITE_ORIGIN}${p.image || '/images/fold-still.webp'}`
   const prev = projects[(i - 1 + projects.length) % projects.length]
   const next = projects[(i + 1) % projects.length]
-  const title = `${p.title} — case study · Ali Haider`
+  const title = `${p.title} — case study · ${profile.fullName}`
   const description = clip(p.overview)
   const ld = {
     '@context': 'https://schema.org',
@@ -68,7 +68,7 @@ footer{margin-top:40px;color:rgba(216, 199, 172, .6);font:400 .78rem/1.6 "Geist 
 </head>
 <body>
 <main>
-  <div class="bar"><a href="/">Ali Haider</a><a href="/#/work/${p.id}">Open in the interactive portfolio →</a></div>
+  <div class="bar"><a href="/">${esc(profile.name)}</a><a href="/#/work/${p.id}">Open in the interactive portfolio →</a></div>
   <p class="k" style="margin-top:56px">${esc(p.index)} — ${esc(p.kicker)}</p>
   <h1>${esc(p.title)}</h1>
   <dl>
@@ -76,7 +76,7 @@ footer{margin-top:40px;color:rgba(216, 199, 172, .6);font:400 .78rem/1.6 "Geist 
     <div><dt class="k">Context</dt><dd>${esc(p.org)}</dd></div>
     <div><dt class="k">Period</dt><dd>${esc(p.period)}</dd></div>
   </dl>
-  ${p.image ? `<figure><img src="${p.image}" alt="${esc(p.title)} — public home page" width="1440" height="960" /><figcaption class="k">Public screen of ${esc(p.title)}, captured from the live site.</figcaption></figure>` : `<p class="k" style="margin:0 0 48px">${esc(p.conceptNote)}</p>`}
+  ${p.image ? `<figure><img src="${p.image}" alt="${esc(p.title)} — illustrative portfolio artwork" width="1440" height="960" /><figcaption class="k">Illustrative portfolio artwork for ${esc(p.title)}; project imagery can be added later.</figcaption></figure>` : `<p class="k" style="margin:0 0 48px">${esc(p.conceptNote)}</p>`}
   <p class="lead">${esc(p.overview)}</p>
   <section><h2 class="k">The problem</h2><p>${esc(p.problem)}</p></section>
   <section><h2 class="k">My role</h2><p>${esc(p.responsibility)}</p></section>

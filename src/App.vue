@@ -140,7 +140,7 @@ watch(() => route.value.section, s => { if (s === 'glance') menuOpen.value = tru
 
 // Document title follows the open case study (history entries and tabs stay meaningful)
 const BASE_TITLE = document.title
-watch(activeProject, p => { document.title = p ? `${p.title} — case study · Ali Haider` : BASE_TITLE }, { immediate: true })
+watch(activeProject, p => { document.title = p ? `${p.title} — case study · Abdul Mueed` : BASE_TITLE }, { immediate: true })
 
 // Deep links and menu links to case studies: position the scene behind the overlay.
 watch(() => route.value.project, id => {

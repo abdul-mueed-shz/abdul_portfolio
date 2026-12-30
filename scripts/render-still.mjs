@@ -1,8 +1,12 @@
 // Renders the arrival composition (no overlays) to public/images/fold-still.webp for the static portfolio.
 import puppeteer from 'puppeteer-core'
 const BASE = process.argv[2] || 'http://127.0.0.1:5173/'
+const chromePath = process.env.CHROME_PATH || (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : '/usr/bin/google-chrome')
+const chromeArgs = process.platform === 'win32'
+  ? ['--use-gl=angle', '--use-angle=d3d11', '--ignore-gpu-blocklist']
+  : ['--use-gl=angle', '--ignore-gpu-blocklist', '--no-sandbox']
 const wait = ms => new Promise(r => setTimeout(r, ms))
-const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-gl=angle', '--use-angle=d3d11', '--ignore-gpu-blocklist'] })
+const b = await puppeteer.launch({ executablePath: chromePath, headless: true, args: chromeArgs })
 const p = await b.newPage()
 await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }])
 await p.setViewport({ width: 1600, height: 1000 })

@@ -53,11 +53,11 @@ function nameTexture(stacked) {
   g.textBaseline = 'middle'
   if ('fontStretch' in g) g.fontStretch = 'expanded'
   if ('letterSpacing' in g) g.letterSpacing = stacked ? '28px' : '40px'
-  g.font = `200 ${stacked ? 540 : 470}px "Archivo", "Helvetica Neue", Arial, sans-serif`
+  g.font = `200 ${stacked ? 420 : 290}px "Archivo", "Helvetica Neue", Arial, sans-serif`
   if (stacked) {
-    g.fillText('ALI', 1024, 380, 1900)
-    g.fillText('HAIDER', 1024, 1020, 1900)
-  } else g.fillText('ALI HAIDER', 2048, 340, 3900)
+    g.fillText('ABDUL', 1024, 380, 1900)
+    g.fillText('MUEED', 1024, 1020, 1900)
+  } else g.fillText('ABDUL MUEED', 2048, 340, 3900)
   const t = new CanvasTexture(c)
   t.colorSpace = SRGBColorSpace
   t.anisotropy = 8

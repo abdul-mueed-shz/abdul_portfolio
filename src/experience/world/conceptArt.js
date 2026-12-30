@@ -10,7 +10,7 @@ function canvas(w, h) {
   return [c, c.getContext('2d')]
 }
 
-/** Original conceptual illustration of the agent workspace (internal ibex product, never named). */
+/** Conceptual illustration retained as an artwork example for a future project exhibit. */
 function workspaceConcept() {
   const [c, g] = canvas(1440, 960)
   const bg = g.createLinearGradient(0, 0, 1440, 960)

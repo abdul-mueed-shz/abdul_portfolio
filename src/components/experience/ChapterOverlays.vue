@@ -3,10 +3,10 @@
     <!-- 01 Arrival -->
     <section class="arrival" :style="gate(-1, 0, 0.075, 0.11)" :aria-hidden="vis(-1, 0, 0.075, 0.11) ? null : 'true'">
       <p class="mono kicker" :style="fade(-1, 0, 0.075, 0.11)">The Space Between — a portfolio</p>
-      <p class="role display" :style="fade(-1, 0, 0.075, 0.11)" aria-label="Full-stack engineer and product builder">
+      <p class="role display" :style="fade(-1, 0, 0.075, 0.11)" aria-label="Software Engineer and AI/ML Engineer">
         <template v-for="(word, w) in roleWords" :key="w"><span class="word" aria-hidden="true"><span v-for="(ch, i) in word.chars" :key="i" class="ch" :style="{ '--d': `${0.6 + (word.offset + i) * 0.022}s` }">{{ ch }}</span></span>{{ ' ' }}</template>
       </p>
-      <p class="where" :style="fade(-1, 0, 0.075, 0.11)">{{ profile.proof }}<br />Lahore, Pakistan. Open to remote roles worldwide.</p>
+      <p class="where" :style="fade(-1, 0, 0.075, 0.11)">{{ profile.proof }}<br />Based in {{ profile.location }}.</p>
       <div class="arrival-actions" :inert="vis(-1, 0, 0.075, 0.11) ? null : true">
         <button type="button" class="btn-gold" :style="fade(-1, 0, 0.075, 0.11)" @click="$emit('navigate', 'work')">See the work <span aria-hidden="true">→</span></button>
         <button type="button" class="btn-glass glass glass-pill" :style="fade(-1, 0, 0.075, 0.11)" @click="$emit('navigate', 'contact')">Get in touch</button>
@@ -44,7 +44,7 @@
         :aria-hidden="captionOpacity(i) > 0.5 ? null : 'true'"
         :inert="captionOpacity(i) > 0.5 ? null : true"
       >
-        <p class="mono c-kicker"><span class="c-idx">{{ proj.index }} / 06</span> {{ proj.kicker }}</p>
+        <p class="mono c-kicker"><span class="c-idx">{{ proj.index }} / {{ String(projects.length).padStart(2, '0') }}</span> {{ proj.kicker }}</p>
         <h3 class="display c-title">{{ proj.title }}</h3>
         <p class="c-role">{{ proj.role }}</p>
         <p class="c-text">{{ firstSentence(proj.overview) }}</p>
@@ -75,7 +75,7 @@
     <section class="engineer" :style="gate(0.765, 0.785, 0.84, 0.855)" :inert="vis(0.765, 0.785, 0.84, 0.855) ? null : true" aria-labelledby="engineer-title">
       <div class="eng-intro glass" :style="fade(0.765, 0.785, 0.84, 0.855)">
         <p class="mono kicker">04 — The Engineer</p>
-        <h2 id="engineer-title" class="display eng-title">Angular &amp; TypeScript,<br /><span class="serif-italic">first.</span></h2>
+        <h2 id="engineer-title" class="display eng-title">Distributed systems,<br /><span class="serif-italic">built to scale.</span></h2>
         <p class="eng-text">{{ expertise.statement }}</p>
         <RxMarbles class="eng-marbles" :compact="mobile" />
       </div>
@@ -91,11 +91,11 @@
     <!-- 05 The Person -->
     <section class="person glass-light" :style="fade(0.86, 0.875, 0.915, 0.93)" :inert="vis(0.86, 0.875, 0.915, 0.93) ? null : true" aria-labelledby="person-title">
       <figure class="portrait">
-        <img :src="profile.portrait" alt="Portrait of Ali Haider" width="810" height="1080" loading="lazy" decoding="async" />
+        <img :src="profile.portrait" :alt="`Portrait of ${profile.name}`" width="810" height="1080" loading="lazy" decoding="async" />
       </figure>
       <div class="person-text">
         <p class="mono kicker">05 — The Person</p>
-        <h2 id="person-title" class="display person-title">Product founder,<br /><span class="serif-italic">enterprise engineer.</span></h2>
+        <h2 id="person-title" class="display person-title">Software engineer,<br /><span class="serif-italic">AI/ML enthusiast.</span></h2>
         <p v-for="(line, i) in personStory" :key="i">{{ line }}</p>
         <a class="certs-link ink-link" href="#/glance">See {{ certifications.length }} certifications →</a>
       </div>
@@ -125,7 +125,7 @@
         <ClientOffer class="final-offer" compact />
         <ContactLinks variant="light" />
       </div>
-      <p class="mono colophon" :style="fade(0.965, 0.99, 2, 3)">© 2026 {{ profile.fullName }} · Lahore · Built with Vue, Three.js and GSAP</p>
+      <p class="mono colophon" :style="fade(0.965, 0.99, 2, 3)">© 2026 {{ profile.fullName }} · {{ profile.location }} · Built with Vue, Three.js and GSAP</p>
     </section>
 
     <!-- Seam wipe: an amber line sweeps across at every chapter change -->
@@ -184,7 +184,7 @@ const fade = (a, b, c, d) => {
 /** Visibility only, for sections whose children carry their own fade. */
 const gate = (a, b, c, d) => ({ visibility: win(a, b, c, d) < 0.01 ? 'hidden' : 'visible' })
 let offset = 0
-const roleWords = 'FULL-STACK ENGINEER / PRODUCT BUILDER'.split(' ').map(word => { const w = { chars: [...word], offset }; offset += word.length + 1; return w })
+const roleWords = 'SOFTWARE ENGINEER / AI/ML ENGINEER'.split(' ').map(word => { const w = { chars: [...word], offset }; offset += word.length + 1; return w })
 const kinetic = [
   { serif: 'Abstract', text: 'ideas,' },
   { serif: '', text: 'folded into structure,' },

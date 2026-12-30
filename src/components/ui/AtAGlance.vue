@@ -1,7 +1,7 @@
 <template>
   <section class="glance glass" :aria-labelledby="`${uid}-title`">
     <div class="g-top">
-      <span class="g-face"><img :src="profile.portrait" alt="Portrait of Ali Haider" width="810" height="1080" loading="lazy" decoding="async" /></span>
+      <span class="g-face"><img :src="profile.portrait" :alt="`Portrait of ${profile.name}`" width="810" height="1080" loading="lazy" decoding="async" /></span>
       <div>
       <p class="mono g-kicker">At a glance — for recruiters</p>
       <h2 :id="`${uid}-title`" class="g-title">{{ atAGlance.headline }}</h2>
@@ -36,7 +36,7 @@
     </ul>
     <div class="g-actions">
       <a class="btn-gold" :href="profile.links.resume" target="_blank" rel="noopener noreferrer" @click="trackContact('resume')">
-        Download resume <span aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span>
+        View resume <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a class="mono ink-link" :href="profile.links.linkedin" target="_blank" rel="noopener noreferrer" @click="trackContact('linkedin')">LinkedIn ↗<span class="sr-only"> (opens in a new tab)</span></a>
       <a class="mono ink-link" :href="profile.links.email" @click="trackContact('email')">{{ profile.email }}</a>

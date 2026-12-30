@@ -9,7 +9,7 @@ import { palette } from '../palette.js'
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
 /**
- * Chapter 03 — Selected Work. Six exhibits, each a lit artwork in a graphite frame on a porcelain plinth,
+ * Chapter 03 — Selected Work. Portfolio exhibits, each a lit artwork in a graphite frame on a porcelain plinth,
  * backed by partitions made from the Fold's plates (positioned by ImpossibleFold pose P2).
  */
 export class Gallery {

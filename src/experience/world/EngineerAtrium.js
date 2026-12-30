@@ -37,14 +37,14 @@ export class EngineerAtrium {
     this.group.position.copy(ATRIUM)
     const A = (x, z) => new Vector3(x, 0, z)
     const slabs = [
-      ['ANGULAR', null, 11, 2.6, 0.5, -0.5, 1.2, true],
-      ['TYPESCRIPT', null, 9, 1.9, 0.9, 1.0, -2.6, true],
-      ['RxJS', 'observables', 3.2, 1.5, 0.3, -5.2, 4.8],
-      ['NgRx', 'state', 3.2, 1.5, 0.6, -1.6, 4.8],
-      ['Signals', 'reactivity', 4.4, 1.5, 0.42, 2.6, 4.8],
-      ['SignalR', 'real-time', 4.0, 1.4, 1.2, 7.0, 0.8],
-      ['Next.js · Node.js', 'full stack', 5.0, 1.3, 0.25, -6.6, -5.6],
-      ['Supabase', 'data', 5.0, 1.3, 0.7, 1.8, -6.4]
+      ['SPRING BOOT', null, 11, 2.6, 0.5, -0.5, 1.2, true],
+      ['JAVA', null, 9, 1.9, 0.9, 1.0, -2.6, true],
+      ['Kafka', 'event streams', 3.2, 1.5, 0.3, -5.2, 4.8],
+      ['Microservices', 'distributed systems', 3.2, 1.5, 0.6, -1.6, 4.8],
+      ['AWS Lambda', 'serverless', 4.4, 1.5, 0.42, 2.6, 4.8],
+      ['Kubernetes', 'orchestration', 4.0, 1.4, 1.2, 7.0, 0.8],
+      ['Terraform', 'infrastructure', 5.0, 1.3, 0.25, -6.6, -5.6],
+      ['AI / ML', 'Python · Scikit-Learn', 5.0, 1.3, 0.7, 1.8, -6.4]
     ]
     this.slabs = slabs.map(([text, sub, w, d, h, x, z, emphasis], i) => {
       const g = new Group()

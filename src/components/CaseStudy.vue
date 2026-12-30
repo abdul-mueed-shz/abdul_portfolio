@@ -35,7 +35,7 @@
           <div class="frame">
             <InkImage :key="project.id" :src="heroSrc" :alt="heroAlt" :seed="idx * 2.3" :delay="650" width="1440" height="960" decoding="async" />
           </div>
-          <figcaption class="mono">{{ project.concept ? project.conceptNote : `Public screen of ${project.title}, captured from the live site.` }}</figcaption>
+          <figcaption class="mono">{{ project.imageCaption || `Illustrative portfolio artwork for ${project.title}; project imagery can be added later.` }}</figcaption>
         </figure>
 
         <div class="case-body">
@@ -148,7 +148,7 @@ const prev = computed(() => projects[(idx.value - 1 + projects.length) % project
 // Prerendered, crawlable copy of this case study (built by scripts/prerender-plugin.mjs)
 const permalink = computed(() => (import.meta.env.PROD && props.project ? `/work/${props.project.id}/` : null))
 const heroSrc = computed(() => (props.project?.concept ? conceptDataURL(props.project.id) : props.project?.image))
-const heroAlt = computed(() => (props.project?.concept ? `Conceptual illustration for ${props.project.title}` : `${props.project?.title} — public home page`))
+const heroAlt = computed(() => `${props.project?.title} — illustrative portfolio artwork`)
 
 function onEntered() {
   emit('entered')

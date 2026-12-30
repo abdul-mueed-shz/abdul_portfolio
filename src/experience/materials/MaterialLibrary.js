@@ -60,7 +60,7 @@ export class MaterialLibrary {
 
     this.titanium = new MeshPhysicalMaterial({
       name: 'champagne-gold',
-      color: new Color('#cfa873'),
+      color: new Color(palette.gold),
       metalness: 1,
       roughness: 0.32,
       roughnessMap: this.textures.brushed,
@@ -69,8 +69,8 @@ export class MaterialLibrary {
       envMapIntensity: 1.1
     })
     this.graphite = new MeshPhysicalMaterial({
-      name: 'dark-bronze',
-      color: new Color('#6b4a30'),
+      name: 'primary-black',
+      color: new Color(palette.espresso),
       metalness: 1,
       roughness: 0.4,
       roughnessMap: this.textures.brushed,
@@ -89,20 +89,20 @@ export class MaterialLibrary {
       envMapIntensity: 0.9
     })
     this.iridescent = new MeshPhysicalMaterial({
-      name: 'polished-gold',
-      color: new Color('#e6ad45'),
+      name: 'polished-red',
+      color: new Color(palette.amber),
       metalness: 1,
       roughness: 0.16,
       clearcoat: 0.6,
       clearcoatRoughness: 0.1,
       envMapIntensity: 1.45
     })
-    // The sculpture's blades: one metal, deep bronze at the spine and pale gold at the tips (vertex colours)
-    this.bladeColors = [new Color('#8a5426'), new Color('#e0a548'), new Color('#ffe0a6')]
-    this.blade = new MeshStandardMaterial({ name: 'blade-gold', vertexColors: true, metalness: 1, roughness: 0.3 })
+    // The sculpture's blades move from the primary black through green to a red edge.
+    this.bladeColors = [new Color(palette.espresso), new Color(palette.gold), new Color(palette.amber)]
+    this.blade = new MeshStandardMaterial({ name: 'blade-brand', vertexColors: true, metalness: 1, roughness: 0.3 })
     this.glass = new MeshPhysicalMaterial({
-      name: 'amber-glass',
-      color: new Color('#7a4a1f'),
+      name: 'red-glass',
+      color: new Color(palette.amber),
       metalness: 0.1,
       roughness: 0.1,
       transparent: true,
@@ -113,7 +113,7 @@ export class MaterialLibrary {
     })
     this.edge = new MeshStandardMaterial({
       name: 'polished-edge',
-      color: new Color('#f0cf96'),
+      color: new Color(palette.gold),
       metalness: 1,
       roughness: 0.2,
       envMapIntensity: 1.1
@@ -129,11 +129,11 @@ export class MaterialLibrary {
       envMapIntensity: 0.32
     })
     this.obsidianBase = this.obsidian.color.clone()
-    this.obsidianDaylight = new Color('#dcbf92')
+    this.obsidianDaylight = new Color('#194b2c')
     this.obsidianEnv = 0.32
   }
 
-  /** Environment shift toward golden daylight at the end of the journey. */
+  /** Environment shift toward green at the end of the journey. */
   applyPorcelain(t) {
     this.obsidian.color.copy(this.obsidianBase).lerp(this.obsidianDaylight, t)
     this.obsidian.metalness = 0.3 * (1 - t)

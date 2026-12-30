@@ -8,6 +8,10 @@ const list = items => `<ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
 const clip = (s, n = 155) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s)
 
 function page(p, i) {
+  const projectPrimary = '#121314'
+  const projectSecondary = '#2FB463'
+  const projectThird = '#E0181B'
+  const accentInk = p.accent === projectSecondary ? projectPrimary : '#FFFFFF'
   const url = `${SITE_ORIGIN}/work/${p.id}/`
   const image = `${SITE_ORIGIN}${p.image || '/images/fold-still.webp'}`
   const prev = projects[(i - 1 + projects.length) % projects.length]
@@ -31,7 +35,7 @@ function page(p, i) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}" />
 <link rel="canonical" href="${url}" />
-<meta name="theme-color" content="#150e0a" />
+<meta name="theme-color" content="#121314" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="${url}" />
@@ -47,22 +51,22 @@ function page(p, i) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist+Mono:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 <style>
-:root{--o:#150e0a;--p:#f7eedf;--t:#d8c7ac;--l:#ddb15c;--s:#f0923a;--line:rgba(216, 199, 172, .22)}
+:root{--o:${projectPrimary};--p:#f1f3f2;--t:#d5e8dc;--l:${p.accent};--s:${p.accent};--project-primary:${projectPrimary};--project-secondary:${projectSecondary};--project-third:${projectThird};--project-accent:${p.accent};--project-accent-ink:${accentInk};--line:color-mix(in srgb, ${p.accent} 24%, transparent)}
 *{box-sizing:border-box}body{margin:0;background:var(--o);color:var(--p);font:400 1rem/1.6 Archivo,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,56px)}
+a{color:inherit}a:hover{color:var(--project-accent)}main{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,56px)}
 .bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 .78rem/1 "Geist Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
 .bar a{text-decoration:none;padding:10px 0}.bar a:hover{color:var(--s)}
-.k{font:400 .78rem/1.4 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(216, 199, 172, .7)}
+.k{font:400 .78rem/1.4 "Geist Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(213, 232, 220, .7)}
 h1{font-stretch:125%;font-weight:250;font-size:clamp(2.6rem,1.2rem + 6vw,7rem);line-height:.95;letter-spacing:-.03em;margin:18px 0 28px}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:0 0 40px}dt{margin-bottom:6px}dd{margin:0}
 figure{margin:0 0 56px}img{width:100%;height:auto;border:1px solid var(--line)}figcaption{margin-top:10px}
 .lead{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(1.5rem,1rem + 2vw,2.6rem);line-height:1.18;max-width:32ch;margin:0 0 56px}
 section{display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
 section p,section ul{margin:0;color:rgba(247, 238, 223, .8)}ul{padding-left:18px}li{margin:6px 0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0}.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--p);text-decoration:none}
-.btn.solid{background:var(--p);color:var(--o)}.btn:hover{background:var(--s);border-color:var(--s);color:var(--o)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:48px 0}.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--project-accent);text-decoration:none}
+.btn.solid{background:var(--project-accent);color:var(--project-accent-ink)}.btn:hover{background:var(--project-accent);border-color:var(--project-accent);color:var(--project-accent-ink)}
 nav.pn{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}nav.pn a{padding:28px 0;text-decoration:none;font-stretch:115%;font-size:1.4rem}nav.pn a:last-child{text-align:right}
-footer{margin-top:40px;color:rgba(216, 199, 172, .6);font:400 .78rem/1.6 "Geist Mono",monospace}
+footer{margin-top:40px;color:rgba(213, 232, 220, .6);font:400 .78rem/1.6 "Geist Mono",monospace}
 @media(max-width:700px){section{grid-template-columns:1fr;gap:10px}}
 </style>
 </head>

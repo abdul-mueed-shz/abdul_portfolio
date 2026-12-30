@@ -1,26 +1,30 @@
-/* Design tokens — mirrored for WebGL in src/experience/palette.js */
+/* Brand palette: black, green and red. Mirrored for WebGL in src/experience/palette.js. */
 :root {
-  --espresso: #150e0a;
-  --cocoa: #2f1e14;
-  --ivory: #f7eedf;
-  --champagne: #d8c7ac;
-  --gold: #ddb15c;
-  --amber: #f0923a;
-  /* Accent for light backgrounds only: gold and amber fail contrast on ivory, copper passes AA */
-  --copper: #8a4713;
+  --espresso: #121314;
+  --cocoa: #121314;
+  --ivory: #f1f3f2;
+  --champagne: #d5e8dc;
+  --gold: #2fb463;
+  --amber: #e0181b;
+  --copper: #2fb463;
+
+  /* Project showcase palette */
+  --project-primary: #121314;
+  --project-secondary: #2fb463;
+  --project-third: #e0181b;
 
   --ink: var(--ivory);
   --ink-soft: rgba(247, 238, 223, 0.8);
-  --ink-faint: rgba(216, 199, 172, 0.68);
-  --line: rgba(221, 177, 92, 0.24);
-  --surface: #1c120c;
+  --ink-faint: rgba(213, 232, 220, 0.68);
+  --line: rgba(47, 180, 99, 0.24);
+  --surface: #121314;
 
   /* Liquid glass */
-  --glass-tint: rgba(26, 16, 10, 0.68);
-  --glass-solid: rgba(28, 17, 11, 0.9);
-  --glass-light-tint: rgba(252, 243, 226, 0.62);
-  --glass-light-solid: rgba(252, 243, 226, 0.9);
-  --gold-metal: linear-gradient(176deg, #f6dca2 0%, #e3b964 38%, #cf9c41 78%, #e2b663 100%);
+  --glass-tint: rgba(18, 19, 20, 0.74);
+  --glass-solid: rgba(18, 19, 20, 0.94);
+  --glass-light-tint: rgba(18, 19, 20, 0.72);
+  --glass-light-solid: rgba(18, 19, 20, 0.94);
+  --gold-metal: linear-gradient(176deg, #66d991 0%, #2fb463 48%, #168044 100%);
 
   --font-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;

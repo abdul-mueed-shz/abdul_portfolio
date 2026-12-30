@@ -142,6 +142,6 @@ defineExpose({ engine })
 
 .diag {
   position: fixed; left: 12px; top: 72px; z-index: 90; padding: 10px 12px; background: rgba(0, 0, 0, 0.7);
-  color: #9fe; font-size: 11px; line-height: 1.5; text-transform: none; letter-spacing: 0; pointer-events: none;
+  color: var(--gold); font-size: 11px; line-height: 1.5; text-transform: none; letter-spacing: 0; pointer-events: none;
 }
 </style>

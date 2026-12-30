@@ -49,7 +49,7 @@ li + li a { padding-left: 18px; }
 .arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.2em; transition: transform 0.5s var(--ease-out); }
 a:hover .arrow, a:focus-visible .arrow { transform: translate(3px, -3px); color: var(--amber); }
 a:hover .value, a:focus-visible .value { color: var(--amber); }
-.is-light a:hover .value, .is-light a:focus-visible .value, .is-light a:hover .arrow { color: var(--copper); }
+.is-light a:hover .value, .is-light a:focus-visible .value, .is-light a:hover .arrow { color: var(--gold); }
 
 /* Two by two wherever the list sits in a narrow plate */
 .is-light { grid-template-columns: repeat(2, minmax(0, 1fr)); }

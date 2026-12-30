@@ -101,7 +101,7 @@ function onKeydown(e) {
   inset: 0;
   z-index: 55;
   /* Liquid glass sheet: the scene stays visible, warm and out of focus (it is paused behind) */
-  background: rgba(21, 14, 10, 0.8);
+  background: rgba(18, 19, 20, 0.82);
   -webkit-backdrop-filter: blur(26px) saturate(1.7);
   backdrop-filter: blur(26px) saturate(1.7);
   color: var(--ivory);
@@ -111,8 +111,8 @@ function onKeydown(e) {
 .menu::before {
   content: '';
   position: fixed; inset: 0;
-  background: radial-gradient(60% 50% at 85% 10%, rgba(221, 177, 92, 0.16), transparent 70%),
-    radial-gradient(40% 40% at 10% 100%, rgba(240, 146, 58, 0.08), transparent 70%);
+  background: radial-gradient(60% 50% at 85% 10%, rgba(47, 180, 99, 0.16), transparent 70%),
+    radial-gradient(40% 40% at 10% 100%, rgba(224, 24, 27, 0.1), transparent 70%);
   pointer-events: none;
 }
 .menu-inner {
@@ -123,7 +123,7 @@ function onKeydown(e) {
   gap: clamp(32px, 6vw, 120px);
   padding: clamp(96px, 14vh, 160px) var(--gutter) var(--gutter);
 }
-:global(html[data-glass='lite'] .menu) { background: rgba(21, 14, 10, 0.95); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:global(html[data-glass='lite'] .menu) { background: rgba(18, 19, 20, 0.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .menu-kicker { opacity: 0.7; margin-bottom: 22px; }
 ol, ul { list-style: none; padding: 0; }
 .menu-primary li, .menu-work li {

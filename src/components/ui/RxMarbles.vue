@@ -91,7 +91,7 @@ const current = computed(() => OPS.find(o => o.id === active.value))
 const output = computed(() => current.value.run(INPUT).filter(e => e.t < LOOP))
 const W = 360
 const xAt = t => 18 + (t / LOOP) * (W - 44)
-const PALETTE = ['#ddb15c', '#f0923a', '#d8c7ac', '#f7eedf']
+const PALETTE = ['#2fb463', '#e0181b', '#d5e8dc', '#f1f3f2']
 const color = v => PALETTE[(Number.parseInt(v, 10) - 1) % PALETTE.length]
 const ariaText = computed(() => `Marble diagram for ${current.value.code}: input values ${INPUT.map(e => e.v).join(', ')}; output values ${output.value.map(e => e.v).join(', ')}.`)
 
@@ -122,8 +122,8 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
 .ops button:hover { border-color: var(--ink-soft); color: var(--ivory); }
 .ops button.on { background: var(--gold); color: var(--espresso); border-color: var(--gold); }
 .lanes { width: 100%; height: auto; overflow: visible; }
-.lane { stroke: rgba(216, 199, 172, 0.45); stroke-width: 1; }
-.op-box { fill: rgba(247, 238, 223, 0.04); stroke: rgba(216, 199, 172, 0.3); }
+.lane { stroke: rgba(47, 180, 99, 0.45); stroke-width: 1; }
+.op-box { fill: rgba(47, 180, 99, 0.04); stroke: rgba(47, 180, 99, 0.3); }
 .op-text { font: 500 11px var(--font-mono); fill: var(--ink-soft); }
 .playhead { stroke: var(--amber); stroke-width: 1; opacity: 0.55; }
 .m circle { opacity: 0.28; transition: opacity 0.25s; stroke: rgba(21, 14, 10, 0.6); }
@@ -136,9 +136,9 @@ onBeforeUnmount(() => cancelAnimationFrame(raf))
 .compact .ops { gap: 5px; flex-wrap: nowrap; }
 .compact .ops button { padding: 0 9px; font-size: 0.72rem; min-height: 40px; }
 .compact .m-head span { display: none; }
-.is-light .lane { stroke: rgba(21, 14, 10, 0.35); }
-.is-light .op-box { fill: rgba(21, 14, 10, 0.03); stroke: rgba(21, 14, 10, 0.2); }
-.is-light .op-text, .is-light .m-head code, .is-light .m-note { fill: rgba(21, 14, 10, 0.7); color: rgba(21, 14, 10, 0.7); }
+.is-light .lane { stroke: rgba(47, 180, 99, 0.35); }
+.is-light .op-box { fill: rgba(47, 180, 99, 0.03); stroke: rgba(47, 180, 99, 0.24); }
+.is-light .op-text, .is-light .m-head code, .is-light .m-note { fill: rgba(247, 238, 223, 0.78); color: rgba(247, 238, 223, 0.78); }
 @media (max-width: 350px) {
   .compact .ops { flex-wrap: wrap; }
 }

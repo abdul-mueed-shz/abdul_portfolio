@@ -103,14 +103,14 @@ h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
   position: relative;
   isolation: isolate;
   border-radius: 24px;
-  background: linear-gradient(140deg, rgba(255, 236, 200, 0.13), rgba(255, 236, 200, 0.02) 42%, rgba(240, 146, 58, 0.08)), var(--glass-tint);
+  background: linear-gradient(140deg, rgba(47, 180, 99, 0.12), rgba(47, 180, 99, 0.02) 42%, rgba(224, 24, 27, 0.06)), var(--glass-tint);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   backdrop-filter: blur(18px) saturate(1.5);
-  box-shadow: inset 0 1px 1px rgba(255, 236, 196, 0.22), inset 0 -14px 28px -20px rgba(255, 190, 110, 0.3), 0 24px 60px -28px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 1px rgba(47, 180, 99, 0.18), inset 0 -14px 28px -20px rgba(224, 24, 27, 0.12), 0 24px 60px -28px rgba(0, 0, 0, 0.6);
 }
 .glass-light {
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08) 46%, rgba(240, 170, 90, 0.12)), var(--glass-light-tint);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -14px 28px -18px rgba(214, 140, 50, 0.32), 0 24px 60px -30px rgba(110, 60, 10, 0.45);
+  background: linear-gradient(140deg, rgba(47, 180, 99, 0.16), rgba(18, 19, 20, 0.1) 46%, rgba(224, 24, 27, 0.12)), var(--glass-light-tint);
+  box-shadow: inset 0 1px 1px rgba(47, 180, 99, 0.32), inset 0 -14px 28px -18px rgba(224, 24, 27, 0.18), 0 24px 60px -30px rgba(0, 0, 0, 0.45);
 }
 /* Bright rim: a gradient border drawn with a mask, so it bends around any radius */
 .glass::after, .glass-light::after {
@@ -119,20 +119,20 @@ h1, h2, h3, h4, p, ul, ol, figure { margin: 0; }
   z-index: 1;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255, 240, 208, 0.75), rgba(255, 226, 170, 0.1) 32%, rgba(255, 210, 140, 0.06) 62%, rgba(255, 206, 128, 0.55));
+  background: linear-gradient(135deg, rgba(47, 180, 99, 0.72), rgba(47, 180, 99, 0.08) 32%, rgba(224, 24, 27, 0.1) 62%, rgba(224, 24, 27, 0.52));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
 }
-.glass-light::after { background: linear-gradient(135deg, #fff, rgba(255, 255, 255, 0.25) 35%, rgba(190, 120, 40, 0.16) 65%, rgba(255, 246, 224, 0.95)); }
+.glass-light::after { background: linear-gradient(135deg, var(--gold), rgba(47, 180, 99, 0.25) 35%, rgba(224, 24, 27, 0.2) 65%, var(--amber)); }
 .glass-pill { border-radius: 999px; }
 html[data-glass='full'] .glass-pill {
   -webkit-backdrop-filter: url(#liquid) blur(5px) saturate(1.6);
   backdrop-filter: url(#liquid) blur(5px) saturate(1.6);
 }
 html[data-glass='lite'] :is(.glass, .glass-light) { -webkit-backdrop-filter: none; backdrop-filter: none; }
-html[data-glass='lite'] .glass { background: linear-gradient(140deg, rgba(255, 236, 200, 0.09), transparent 45%, rgba(240, 146, 58, 0.06)), var(--glass-solid); }
+html[data-glass='lite'] .glass { background: linear-gradient(140deg, rgba(47, 180, 99, 0.09), transparent 45%, rgba(224, 24, 27, 0.06)), var(--glass-solid); }
 html[data-glass='lite'] .glass-light { background: var(--glass-light-solid); }
 @media (prefers-reduced-transparency: reduce) {
   .glass, .glass-light { -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -140,7 +140,7 @@ html[data-glass='lite'] .glass-light { background: var(--glass-light-solid); }
   .glass-light { background: var(--glass-light-solid); }
 }
 
-/* Primary action: one solid gold pill per view, with a highlight that slides across on hover */
+/* Primary action: one green pill per view, with a highlight that slides across on hover */
 .btn-gold {
   position: relative;
   overflow: hidden;
@@ -151,7 +151,7 @@ html[data-glass='lite'] .glass-light { background: var(--glass-light-solid); }
   color: var(--espresso);
   font-size: var(--step-0); font-weight: 560; letter-spacing: 0.01em; white-space: nowrap;
   text-decoration: none;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.8), inset 0 -2px 5px rgba(130, 76, 10, 0.35), 0 12px 30px -14px rgba(240, 160, 60, 0.75);
+  box-shadow: inset 0 1px 0 rgba(220, 255, 230, 0.5), inset 0 -2px 5px rgba(18, 19, 20, 0.35), 0 12px 30px -14px rgba(47, 180, 99, 0.5);
   transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out);
 }
 .btn-gold::before {
@@ -161,7 +161,7 @@ html[data-glass='lite'] .glass-light { background: var(--glass-light-solid); }
   transform: translateX(-110%);
   transition: transform 0.8s var(--ease-out);
 }
-.btn-gold:hover, .btn-gold:focus-visible { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 250, 230, 0.9), inset 0 -2px 5px rgba(130, 76, 10, 0.3), 0 18px 38px -14px rgba(240, 160, 60, 0.95); }
+.btn-gold:hover, .btn-gold:focus-visible { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(220, 255, 230, 0.65), inset 0 -2px 5px rgba(18, 19, 20, 0.3), 0 18px 38px -14px rgba(47, 180, 99, 0.65); }
 .btn-gold:hover::before { transform: translateX(110%); }
 .btn-gold > span[aria-hidden] { transition: transform 0.45s var(--ease-out); }
 .btn-gold:hover > span[aria-hidden] { transform: translateX(4px); }

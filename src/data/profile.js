@@ -14,7 +14,7 @@ export const profile = {
     github: 'https://github.com/abdul-mueed-shz',
     resume: '/resume/resume.html'
   },
-  portrait: '/images/profile.jpeg'
+  portrait: '/profile.png'
 }
 
 export const contactLinks = [
@@ -67,7 +67,8 @@ export const experience = [
 
 const project = (id, index, title, kicker, org, period, role, overview, problem, responsibility, features, challenges, implementation, outcomes, stack, links = []) => ({
   id, index: String(index).padStart(2, '0'), title, kicker, org, period, role,
-  accent: ['#a682ff', '#ddb15c', '#f0923a', '#d8c7ac', '#8dc5b4', '#d98e48'][index % 6],
+  accent: index % 2 === 0 ? '#2FB463' : '#E0181B',
+  accentInk: index % 2 === 0 ? '#121314' : '#FFFFFF',
   image: '/images/fold-still.webp', links, overview, problem, responsibility,
   features, challenges, implementation, outcomes, stack
 })

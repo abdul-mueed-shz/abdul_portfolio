@@ -8,7 +8,7 @@
       role="dialog"
       aria-modal="true"
       :aria-labelledby="`case-title-${project.id}`"
-      :style="{ '--accent': project.accent }"
+      :style="{ '--accent': project.accent, '--accent-ink': project.accentInk }"
       tabindex="-1"
       @keydown="onKeydown"
     >
@@ -178,7 +178,7 @@ function onKeydown(e) {
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: var(--espresso);
+  background: var(--project-primary);
   color: var(--ivory);
   outline: none;
 }
@@ -187,7 +187,7 @@ function onKeydown(e) {
   position: fixed; inset: 0;
   background:
     radial-gradient(70% 45% at 80% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-    radial-gradient(50% 40% at 0% 30%, rgba(47, 30, 20, 0.9), transparent 70%);
+    radial-gradient(50% 40% at 0% 30%, color-mix(in srgb, var(--project-primary) 88%, var(--accent)), transparent 70%);
   pointer-events: none;
 }
 .case-ink { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
@@ -195,7 +195,7 @@ function onKeydown(e) {
 .case-enter-active .case-ink, .case-leave-active .case-ink { visibility: visible; }
 .case-leave-active { pointer-events: none; } /* the outgoing page never takes a click meant for the next one */
 .case-leave-active .case-bar > * { pointer-events: none; }
-.case-leave-active.is-under { background: var(--espresso); z-index: 69; }
+.case-leave-active.is-under { background: var(--project-primary); z-index: 69; }
 .case-leave-active.is-under .case-ink { visibility: hidden; }
 .case-scroll {
   position: relative;
@@ -233,7 +233,7 @@ function onKeydown(e) {
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: clamp(8px, 1.2vw, 16px);
-  background: linear-gradient(145deg, #2c1c12, #170f0a);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--project-primary) 82%, var(--accent)), var(--project-primary));
   box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
 }
 .frame :deep(.ink-image) { border-radius: 8px; }
@@ -250,7 +250,7 @@ h2.mono { color: var(--ink-faint); margin-bottom: 18px; font-weight: 400; }
 .numbered .n { color: var(--accent); padding-top: 3px; }
 .ticks { list-style: none; padding: 0; display: grid; gap: 12px; }
 .ticks li { padding-left: 22px; position: relative; }
-.ticks li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--gold); }
+.ticks li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--accent); }
 .case-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .case-gallery :deep(.ink-image) { border-radius: 12px; }
 .case-gallery :deep(img) { width: 100%; border: 1px solid var(--line); aspect-ratio: 3 / 2; object-fit: cover; }
@@ -261,15 +261,15 @@ h2.mono { color: var(--ink-faint); margin-bottom: 18px; font-weight: 400; }
 .links ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .links a {
   display: inline-flex; gap: 10px; align-items: center; min-height: 48px; padding: 0 22px;
-  border: 1px solid var(--gold); border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--accent); border-radius: 999px; text-decoration: none;
   transition: background 0.4s var(--ease-out), color 0.4s;
 }
-.links a:hover, .links a:focus-visible { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
+.links a:hover, .links a:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .private-note, .permalink { color: var(--ink-faint); text-transform: none; letter-spacing: 0.02em; }
 
 .case-next { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
 .case-next a { display: grid; gap: 8px; padding: clamp(28px, 6vh, 64px) var(--gutter); text-decoration: none; transition: background 0.5s var(--ease-out); }
-.case-next a:hover { background: rgba(247, 238, 223, 0.04); }
+.case-next a:hover { background: color-mix(in srgb, var(--accent) 10%, var(--project-primary)); }
 .case-next .next { text-align: right; border-left: 1px solid var(--line); }
 .case-next .t { font-size: var(--step-3); font-stretch: 120%; font-weight: 250; line-height: 1; }
 .case-next .mono { opacity: 0.7; }

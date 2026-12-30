@@ -24,7 +24,7 @@
     <section id="work" class="s-section" aria-labelledby="s-work">
       <h2 id="s-work" class="mono s-h">03 — Selected Work</h2>
       <ol class="s-work">
-        <li v-for="(p, i) in projects" :key="p.id">
+        <li v-for="(p, i) in projects" :key="p.id" :style="{ '--project-accent': p.accent }">
           <a :href="`#/work/${p.id}`" class="s-item">
             <span class="s-media">
               <InkImage :src="p.concept ? conceptDataURL(p.id) : p.image" :alt="p.concept ? `Conceptual illustration for ${p.title}` : `${p.title} — public home page`" width="1440" height="960" :seed="i * 2.3" decoding="async" />
@@ -112,13 +112,13 @@ const stillSrc = "/images/fold-still.webp"
 .s-h { color: var(--ink-faint); margin-bottom: 32px; font-weight: 400; }
 .s-work { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
 .s-item { display: grid; gap: 10px; text-decoration: none; }
-.s-media { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; }
+.s-media { display: block; overflow: hidden; border: 1px solid color-mix(in srgb, var(--project-accent) 60%, transparent); border-radius: 16px; }
 .s-media :deep(img) { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; transition: transform 1s var(--ease-out); }
 .s-item:hover :deep(img) { transform: scale(1.03); }
-.s-idx { color: var(--ink-faint); margin-top: 8px; }
+.s-idx { color: var(--project-accent); margin-top: 8px; }
 .s-title { font-size: var(--step-3); font-weight: 250; }
 .s-role-line { color: var(--ink-soft); }
-.s-open { color: var(--gold); }
+.s-open { color: var(--project-accent); }
 .s-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 110px); align-items: start; }
 .s-big { font-size: var(--step-3); font-weight: 250; margin-bottom: 22px; }
 .s-big .serif-italic { color: var(--gold); font-stretch: normal; }
@@ -127,11 +127,11 @@ const stillSrc = "/images/fold-still.webp"
 .s-timeline { list-style: none; padding: 0; }
 .s-timeline li { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--line); }
 .s-timeline .mono { color: var(--ink-faint); }
-.s-portrait { max-width: 360px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: #ecdcc2; }
-.s-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 0%; filter: sepia(0.28) contrast(1.04); mix-blend-mode: multiply; transform: scale(1.8); transform-origin: 54% 5%; }
-.s-contact { background: linear-gradient(172deg, #f9efdc 0%, #f6dfb4 58%, #edbd78 100%); color: var(--espresso); padding: clamp(64px, 14vh, 160px) var(--gutter) var(--gutter); }
+.s-portrait { max-width: 360px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--espresso); }
+.s-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: none; mix-blend-mode: normal; }
+.s-contact { background: radial-gradient(80% 75% at 90% 0%, rgba(47, 180, 99, 0.18), transparent 68%), linear-gradient(145deg, var(--espresso), #1a251e 72%, var(--espresso)); color: var(--ivory); padding: clamp(64px, 14vh, 160px) var(--gutter) var(--gutter); border-top: 2px solid var(--amber); }
 .s-final { font-size: clamp(2.4rem, 0.8rem + 6.6vw, 8.6rem); font-weight: 250; letter-spacing: -0.03em; margin: 22px 0 28px; max-width: 14ch; }
-.s-avail { margin-bottom: 30px; color: rgba(21, 14, 10, 0.84); }
+.s-avail { margin-bottom: 30px; color: var(--ink-soft); }
 .colophon { margin-top: 26px; opacity: 0.82; }
 @media (max-width: 800px) {
   .s-hero, .s-two, .s-work { grid-template-columns: 1fr; }

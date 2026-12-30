@@ -100,7 +100,7 @@ export const FloorReflectorShader = {
       uBand: { value: new Color(palette.amber) },
       uDusk: { value: 0 },
       uPond: { value: 0 },
-      uGlint: { value: new Color('#fff0cf') },
+      uGlint: { value: new Color(palette.gold) },
       // Pond ripples: x, z, age in seconds, strength
       uRipples: { value: Array.from({ length: RIPPLES }, () => new Vector4(0, 0, 99, 0)) }
     }
@@ -171,13 +171,13 @@ export function skyMaterial() {
   return new ShaderMaterial({
     name: 'sky',
     uniforms: {
-      uTop: { value: new Color('#0b0705') },
-      uHorizon: { value: new Color('#1c110a') },
-      uBottom: { value: new Color('#080504') },
+      uTop: { value: new Color(palette.espresso) },
+      uHorizon: { value: new Color('#191c1a') },
+      uBottom: { value: new Color(palette.espresso) },
       uSunDir: { value: new Vector3(0, 0.1, -1).normalize() },
       uBand: { value: new Color(palette.amber) },
       uDusk: { value: 0 },
-      uSunColor: { value: new Color('#ffdf9f') },
+      uSunColor: { value: new Color(palette.gold) },
       uSun: { value: 0 }
     },
     vertexShader: /* glsl */`varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = projectionMatrix * modelViewMatrix * vec4(position,1.); gl_Position = p.xyww; }`,
@@ -204,7 +204,7 @@ export function skyMaterial() {
 export function dustMaterial(pixelRatio = 1) {
   return new ShaderMaterial({
     name: 'dust',
-    uniforms: { uTime: { value: 0 }, uOpacity: { value: 0.6 }, uScale: { value: 22 * pixelRatio }, uColor: { value: new Color('#f3dcb4') } },
+    uniforms: { uTime: { value: 0 }, uOpacity: { value: 0.6 }, uScale: { value: 22 * pixelRatio }, uColor: { value: new Color(palette.gold) } },
     vertexShader: /* glsl */`
       attribute float aSeed; uniform float uTime, uScale; varying float vA;
       void main(){ vec3 p = position;
@@ -342,7 +342,7 @@ export function portalMaterial() {
         float skin = smoothstep(edge, edge + .5, r);
         float lip = smoothstep(edge - .05, edge + .12, r) * (1. - smoothstep(edge + .12, edge + .75, r)) * step(.001, uOpen);
         float fall = 1. - smoothstep(1.4, 5.6, r);
-        vec3 col = mix(uAmber, uGold, n) * (.16 + rings * .42) * skin * fall + uGold * exp(-r * r * .9) * .55 * skin + vec3(1., .66, .24) * lip * .95;
+        vec3 col = mix(uAmber, uGold, n) * (.16 + rings * .42) * skin * fall + uGold * exp(-r * r * .9) * .55 * skin + vec3(0.82, .96, .87) * lip * .95;
         // Fades out above the floor, so the plane never shows as a hard line where it meets it
         gl_FragColor = vec4(col * uPortal * smoothstep(-3.35, -1.3, vP.y), 1.);
         #include <colorspace_fragment>
@@ -364,7 +364,7 @@ export const GradeShader = {
     uVignette: { value: 0.32 },
     uGrain: { value: 0.03 },
     uAberration: { value: 0.0012 },
-    uLift: { value: new Color('#2f1e14') },
+    uLift: { value: new Color(palette.espresso) },
     uLiftAmount: { value: 0.06 },
     uFlash: { value: 0 },
     uZoom: { value: 0 }

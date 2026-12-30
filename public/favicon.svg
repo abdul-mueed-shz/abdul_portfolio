@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
   <defs>
-    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F8E2AF"/><stop offset="1" stop-color="#D09C41"/></linearGradient>
-    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C98A34"/><stop offset="1" stop-color="#8A4713"/></linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2FB463"/><stop offset="1" stop-color="#147B3E"/></linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E0181B"/><stop offset="1" stop-color="#8F1113"/></linearGradient>
   </defs>
-  <rect width="120" height="120" rx="28" fill="#150E0A"/>
+  <rect width="120" height="120" rx="28" fill="#121314"/>
   <!-- An A made of two folded plates, creased at the top -->
   <path d="M60 22 26 98h20l14-33z" fill="url(#a)"/>
   <path d="M60 22 94 98H74L60 65z" fill="url(#b)"/>
-  <path d="M60 22v43" stroke="#F0923A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 22v43" stroke="#E0181B" stroke-width="3" stroke-linecap="round"/>
 </svg>

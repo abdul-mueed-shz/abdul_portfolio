@@ -44,7 +44,7 @@ defineExpose({ focusMenuButton: () => menuButton.value?.focus() })
   transition: color 0.8s var(--ease-out), opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
 /* The menu scrolls under the header: fade its text out before it reaches the buttons */
-.site-header.over-menu::before { content: ''; position: absolute; inset: 0 0 -14px; z-index: -1; background: linear-gradient(#150e0a 62%, transparent); }
+.site-header.over-menu::before { content: ''; position: absolute; inset: 0 0 -14px; z-index: -1; background: linear-gradient(var(--espresso) 62%, transparent); }
 .site-header.is-light { color: var(--espresso); }
 .site-header.is-hidden { opacity: 0; transform: translateY(-12px); }
 .site-header > * { pointer-events: auto; }

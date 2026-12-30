@@ -18,6 +18,7 @@
   --ink-faint: rgba(213, 232, 220, 0.68);
   --line: rgba(47, 180, 99, 0.24);
   --surface: #121314;
+  --portrait-backdrop: radial-gradient(ellipse at 48% 30%, rgba(47, 180, 99, 0.2), transparent 54%), radial-gradient(ellipse at 88% 82%, rgba(224, 24, 27, 0.16), transparent 48%), linear-gradient(145deg, #1a1d1b, #121314 62%, #181516);
 
   /* Liquid glass */
   --glass-tint: rgba(18, 19, 20, 0.74);

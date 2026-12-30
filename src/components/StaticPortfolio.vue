@@ -127,8 +127,8 @@ const stillSrc = "/images/fold-still.webp"
 .s-timeline { list-style: none; padding: 0; }
 .s-timeline li { display: grid; gap: 4px; padding: 18px 0; border-top: 1px solid var(--line); }
 .s-timeline .mono { color: var(--ink-faint); }
-.s-portrait { max-width: 360px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--espresso); }
-.s-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: none; mix-blend-mode: normal; }
+.s-portrait { max-width: 360px; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 16px; background: var(--portrait-backdrop); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28); }
+.s-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; filter: none; mix-blend-mode: normal; transform: scale(1.12); transform-origin: center 12%; }
 .s-contact { background: radial-gradient(80% 75% at 90% 0%, rgba(47, 180, 99, 0.18), transparent 68%), linear-gradient(145deg, var(--espresso), #1a251e 72%, var(--espresso)); color: var(--ivory); padding: clamp(64px, 14vh, 160px) var(--gutter) var(--gutter); border-top: 2px solid var(--amber); }
 .s-final { font-size: clamp(2.4rem, 0.8rem + 6.6vw, 8.6rem); font-weight: 250; letter-spacing: -0.03em; margin: 22px 0 28px; max-width: 14ch; }
 .s-avail { margin-bottom: 30px; color: var(--ink-soft); }

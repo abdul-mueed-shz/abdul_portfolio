@@ -301,8 +301,8 @@ function finalWordStyle(i) {
 
 /* Person */
 .person { position: absolute; left: var(--gutter); bottom: clamp(72px, 12vh, 130px); padding: clamp(20px, 2vw, 32px); display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 46ch); gap: clamp(24px, 3vw, 48px); align-items: end; color: var(--ivory); }
-.portrait { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; position: relative; background: var(--espresso); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: none; mix-blend-mode: normal; }
+.portrait { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; position: relative; background: var(--portrait-backdrop); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; filter: none; mix-blend-mode: normal; transform: scale(1.12); transform-origin: center 12%; }
 .portrait::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(47, 180, 99, 0.26), rgba(224, 24, 27, 0.18)); mix-blend-mode: soft-light; pointer-events: none; }
 .person .kicker { color: var(--gold); }
 .person-title { font-size: clamp(1.8rem, 1rem + 2.8vw, 3.8rem); font-weight: 250; margin-bottom: 18px; }

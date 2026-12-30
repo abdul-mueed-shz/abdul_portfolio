@@ -54,8 +54,8 @@ defineProps({ uid: { type: String, default: 'glance' } })
 <style scoped>
 .glance { display: grid; gap: 22px; padding: clamp(20px, 2.4vw, 32px); }
 .g-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; }
-.g-face { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: var(--espresso); box-shadow: 0 0 0 1px var(--gold); }
-.g-face img { width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: none; mix-blend-mode: normal; }
+.g-face { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: var(--portrait-backdrop); box-shadow: 0 0 0 1px var(--gold), 0 8px 24px rgba(0, 0, 0, 0.25); }
+.g-face img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; filter: none; mix-blend-mode: normal; transform: scale(1.3); transform-origin: center 12%; }
 .g-kicker { color: var(--gold); margin-bottom: 10px; }
 .g-title { font-size: var(--step-2); font-stretch: 112%; font-weight: 300; line-height: 1.1; }
 .g-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 0; }

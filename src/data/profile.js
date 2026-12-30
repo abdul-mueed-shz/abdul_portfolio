@@ -14,7 +14,7 @@ export const profile = {
     github: 'https://github.com/abdul-mueed-shz',
     resume: '/resume/resume.html'
   },
-  portrait: '/profile.png'
+  portrait: '/profile-refined.png'
 }
 
 export const contactLinks = [

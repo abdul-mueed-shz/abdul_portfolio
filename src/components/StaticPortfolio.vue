@@ -25,15 +25,18 @@
       <h2 id="s-work" class="mono s-h">03 — Selected Work</h2>
       <ol class="s-work">
         <li v-for="(p, i) in projects" :key="p.id" :style="{ '--project-accent': p.accent }">
-          <a :href="`#/work/${p.id}`" class="s-item">
-            <span class="s-media">
+          <div class="s-item">
+            <a :href="`#/work/${p.id}`" class="s-media" :aria-label="`Read the ${p.title} case study`">
               <InkImage :src="p.concept ? conceptDataURL(p.id) : p.image" :alt="p.concept ? `Conceptual illustration for ${p.title}` : `${p.title} — public home page`" width="1440" height="960" :seed="i * 2.3" decoding="async" />
-            </span>
+            </a>
             <span class="mono s-idx">{{ p.index }} — {{ p.kicker }}</span>
-            <span class="display s-title">{{ p.title }}</span>
+            <span class="display s-title">
+              <a v-if="p.links[0]" :href="p.links[0].href" target="_blank" rel="noopener noreferrer">{{ p.title }}<span class="sr-only"> (opens project website in a new tab)</span></a>
+              <template v-else>{{ p.title }}</template>
+            </span>
             <span class="s-role-line">{{ p.role }}</span>
-            <span class="mono s-open">Read the case study →</span>
-          </a>
+            <a class="mono s-open" :href="p.links[0]?.href || `#/work/${p.id}`" :target="p.links[0] ? '_blank' : null" :rel="p.links[0] ? 'noopener noreferrer' : null">{{ p.links[0] ? `${p.links[0].label} ↗` : 'Read the case study →' }}</a>
+          </div>
         </li>
       </ol>
     </section>
@@ -117,6 +120,8 @@ const stillSrc = "/images/fold-still.webp"
 .s-item:hover :deep(img) { transform: scale(1.03); }
 .s-idx { color: var(--project-accent); margin-top: 8px; }
 .s-title { font-size: var(--step-3); font-weight: 250; }
+.s-title a { color: inherit; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.s-title a:hover, .s-title a:focus-visible { text-decoration-color: var(--project-accent); }
 .s-role-line { color: var(--ink-soft); }
 .s-open { color: var(--project-accent); }
 .s-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 110px); align-items: start; }

@@ -35,7 +35,7 @@
           <div class="frame">
             <InkImage :key="project.id" :src="heroSrc" :alt="heroAlt" :seed="idx * 2.3" :delay="650" width="1440" height="960" decoding="async" />
           </div>
-          <figcaption class="mono">{{ project.imageCaption || `Illustrative portfolio artwork for ${project.title}; project imagery can be added later.` }}</figcaption>
+          <figcaption class="mono">{{ project.imageCaption || `Concept visualization for ${project.title}.` }}</figcaption>
         </figure>
 
         <div class="case-body">

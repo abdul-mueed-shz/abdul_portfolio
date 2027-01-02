@@ -80,7 +80,7 @@ footer{margin-top:40px;color:rgba(213, 232, 220, .6);font:400 .78rem/1.6 "Geist 
     <div><dt class="k">Context</dt><dd>${esc(p.org)}</dd></div>
     <div><dt class="k">Period</dt><dd>${esc(p.period)}</dd></div>
   </dl>
-  ${p.image ? `<figure><img src="${p.image}" alt="${esc(p.title)} — illustrative portfolio artwork" width="1440" height="960" /><figcaption class="k">Illustrative portfolio artwork for ${esc(p.title)}; project imagery can be added later.</figcaption></figure>` : `<p class="k" style="margin:0 0 48px">${esc(p.conceptNote)}</p>`}
+  ${p.image ? `<figure><img src="${p.image}" alt="${esc(p.title)} — ${p.concept ? 'concept visualization' : 'project thumbnail'}" width="1440" height="960" /><figcaption class="k">${p.concept ? `Concept visualization for ${esc(p.title)}.` : `${esc(p.title)} project thumbnail.`}</figcaption></figure>` : `<p class="k" style="margin:0 0 48px">${esc(p.conceptNote)}</p>`}
   <p class="lead">${esc(p.overview)}</p>
   <section><h2 class="k">The problem</h2><p>${esc(p.problem)}</p></section>
   <section><h2 class="k">My role</h2><p>${esc(p.responsibility)}</p></section>

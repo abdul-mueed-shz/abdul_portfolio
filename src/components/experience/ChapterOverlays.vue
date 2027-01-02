@@ -45,7 +45,10 @@
         :inert="captionOpacity(i) > 0.5 ? null : true"
       >
         <p class="mono c-kicker"><span class="c-idx">{{ proj.index }} / {{ String(projects.length).padStart(2, '0') }}</span> {{ proj.kicker }}</p>
-        <h3 class="display c-title">{{ proj.title }}</h3>
+        <h3 class="display c-title">
+          <a v-if="proj.links[0]" :href="proj.links[0].href" target="_blank" rel="noopener noreferrer">{{ proj.title }}<span class="sr-only"> (opens project website in a new tab)</span></a>
+          <template v-else>{{ proj.title }}</template>
+        </h3>
         <p class="c-role">{{ proj.role }}</p>
         <p class="c-text">{{ firstSentence(proj.overview) }}</p>
         <div class="c-actions">
@@ -267,6 +270,8 @@ function finalWordStyle(i) {
 .c-kicker { color: var(--ink-soft); display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
 .c-idx { color: var(--project-accent); }
 .c-title { max-width: 100%; font-size: clamp(1.75rem, 2.4vw, 3.1rem); font-weight: 250; letter-spacing: -0.02em; line-height: 1.02; overflow-wrap: anywhere; }
+.c-title a { color: inherit; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.12em; transition: text-decoration-color 0.2s; }
+.c-title a:hover, .c-title a:focus-visible { text-decoration-color: var(--project-accent); }
 .c-role { margin-top: 16px; color: var(--ink-soft); font-size: var(--step--1); letter-spacing: 0.02em; }
 .caption.glass { background: linear-gradient(140deg, rgba(255,255,255,.07), rgba(18,19,20,.94) 55%), rgba(18, 19, 20, 0.9); border-color: color-mix(in srgb, var(--project-accent) 48%, transparent); }
 .caption.glass::after { background: linear-gradient(135deg, color-mix(in srgb, var(--project-accent) 72%, white), transparent 38%, color-mix(in srgb, var(--project-accent) 55%, transparent)); }

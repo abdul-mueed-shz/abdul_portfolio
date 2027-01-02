@@ -12,7 +12,7 @@ export const profile = {
     email: 'mailto:abdulmueedshahbaz@gmail.com',
     linkedin: 'https://www.linkedin.com/in/-abdulmueed/',
     github: 'https://github.com/abdul-mueed-shz',
-    resume: '/resume/resume.html'
+    resume: 'https://drive.google.com/file/d/1OetSpTTJdi7NVHDkbozIPcnBH4TKVEck/view?usp=sharing'
   },
   portrait: '/profile-refined.png'
 }
@@ -21,7 +21,7 @@ export const contactLinks = [
   { id: 'email', label: 'Email', value: profile.email, href: profile.links.email },
   { id: 'linkedin', label: 'LinkedIn', value: 'abdul-mueed', href: profile.links.linkedin, external: true },
   { id: 'github', label: 'GitHub', value: 'abdul-mueed-shz', href: profile.links.github, external: true },
-  { id: 'resume', label: 'Resume', value: 'HTML', href: profile.links.resume, external: true }
+  { id: 'resume', label: 'Resume', value: 'CV', href: profile.links.resume, external: true }
 ]
 
 export const story = [
@@ -82,7 +82,8 @@ export const projects = [
     ['Coordinating service boundaries across a large backend.', 'Keeping data synchronization and API behavior reliable.'],
     ['Spring Boot and Apache Kafka services.', 'Apache Ignite, MySQL and Hibernate.', 'Flyway and Liquibase migrations; Vue.js application integration.'],
     ['Managed and directed 22 microservices.', 'Built more than 100 REST APIs for the platform.'],
-    ['Spring Boot', 'Kafka', 'Apache Ignite', 'MySQL', 'Hibernate', 'Flyway', 'Liquibase', 'Vue.js']),
+    ['Spring Boot', 'Kafka', 'Apache Ignite', 'MySQL', 'Hibernate', 'Flyway', 'Liquibase', 'Vue.js'],
+    [{ label: 'OrderLab website', href: 'https://orderlab.com/' }]),
   project('btmt', 1, 'BTMT', 'Enterprise access management', 'Nakisa', 'Feb 2025 — Oct 2025', 'Full Stack Java Developer',
     'An enterprise platform for access requests, approvals, authorization and notifications.',
     'Access requests required a clear approval path connected to enterprise identity and role data.',
@@ -92,7 +93,7 @@ export const projects = [
     ['Spring Boot and Spring Cloud with Hexagonal Architecture.', 'Apache Kafka asynchronous processing.', 'Vue.js and Quasar components following Atomic Design.'],
     ['Reduced API response time from 2 minutes to 30 seconds.', 'Delivered more than 100 reusable Vue.js and Quasar components.'],
     ['Java', 'Spring Boot', 'Spring Cloud', 'Kafka', 'Microsoft Graph API', 'Vue.js', 'Quasar']),
-  project('oscgrid', 2, 'Real-World Power Grid ML', 'Graduate research · OscGrid', 'FAU Pattern Recognition Lab', 'Graduate research project', 'Research project · 10 ECTS',
+  project('oscgrid', 2, 'GridML · Power Grid Oscillograms', 'Graduate research · OscGrid', 'FAU Pattern Recognition Lab', 'Oct 2026 — Mar 2027', 'Research project · 10 ECTS',
     'A machine-learning study on classifying real-world power-grid oscillograms.',
     'Grid monitoring needs to distinguish benign switching events from emergency short circuits while limiting false alarms.',
     'Conducting the research end to end: preparing data, modeling classifiers directly on oscillogram signals and evaluating results.',
@@ -100,7 +101,8 @@ export const projects = [
     ['Preparing real-world signal data for reliable comparison.', 'Balancing fault detection with minimizing false positives.'],
     ['Python data preparation with NumPy, SciPy and Pandas.', 'Classifier modeling and evaluation with Scikit-Learn.'],
     ['Research is underway as an FAU machine-learning project.'],
-    ['Python', 'NumPy', 'SciPy', 'Pandas', 'Scikit-Learn']),
+    ['Python', 'NumPy', 'SciPy', 'Pandas', 'Scikit-Learn'],
+    [{ label: 'GridML research project', href: 'https://lme.tf.fau.de/thesis/machine-learning-on-real-world-power-grid-oscillograms/' }]),
   project('rcbt', 3, 'rCBT', 'Online examination platform', 'Redmath', 'Aug 2022 — Feb 2025', 'Full-stack developer',
     'A remote and on-premises examination platform with AI-assisted invigilation and smart marking.',
     'Online assessments need dependable exam workflows, monitoring and timely evaluation.',
@@ -109,7 +111,8 @@ export const projects = [
     ['Connecting exam workflows to asynchronous AI services.', 'Building reusable UI modules across the platform.'],
     ['Vue.js frontend with 80+ reusable components.', 'Django REST Framework with 40 REST APIs.', 'MySQL, Kafka and a FastAPI AI microservice.'],
     ['Delivered 80+ UI components and 40 REST APIs.'],
-    ['Vue.js', 'Django REST Framework', 'MySQL', 'Kafka', 'FastAPI']),
+    ['Vue.js', 'Django REST Framework', 'MySQL', 'Kafka', 'FastAPI'],
+    [{ label: 'rCBT website', href: 'https://redmarker.io/rcbt' }]),
   project('servicesphere', 4, 'ServiceSphere', 'Event-driven microservices', 'Open-source project', 'Personal project', 'Architect and developer',
     'A microservices ecosystem demonstrating distributed event-driven communication and service orchestration.',
     'Service boundaries and event flows are easier to reason about when represented in a concrete, reusable system.',
@@ -155,8 +158,41 @@ export const projects = [
     ['Delivering a complete backend and frontend within a technical evaluation.'],
     ['Spring Boot API.', 'Vue 3 and Quasar interface with TypeScript.'],
     ['Completed as an end-to-end technical evaluation deliverable.'],
-    ['Spring Boot', 'Vue 3', 'Quasar', 'TypeScript'])
+    ['Spring Boot', 'Vue 3', 'Quasar', 'TypeScript']),
+  project('rtestgen', 9, 'rTestGen', 'Multilingual assessment authoring', 'RedMarker Systems', 'Aug 2022 — Feb 2025', 'Software engineering contributor',
+    'A multilingual question-bank and assessment-authoring platform for building structured examination papers.',
+    'Assessment teams need to create, review and reuse questions while keeping papers aligned with learning outcomes.',
+    'Contributed to product engineering for question-bank and assessment workflows.',
+    ['Multilingual question authoring.', 'Question banks organized by subject, topic and learning outcome.', 'Reusable paper assembly and randomized variants.'],
+    ['Supporting consistent assessment structure across reusable items.', 'Keeping authoring and review workflows clear for examination teams.'],
+    ['Product engineering across assessment workflows and platform services.'],
+    ['Public product overview available from RedMarker Systems.'],
+    ['Assessment workflows', 'Question banks', 'Multilingual authoring'],
+    [{ label: 'rTestGen website', href: 'https://redmarker.io/rtestgen' }]),
+  project('radmin', 10, 'rAdmin', 'Administration platform', 'RedMarker Systems', 'Aug 2022 — Feb 2025', 'Software engineering contributor',
+    'An administration interface for managing platform operations and access workflows.',
+    'Operational teams need a centralized way to manage users, permissions and administrative tasks.',
+    'Contributed to product engineering for administrative workflows.',
+    ['Centralized administration workflows.', 'Role and access management.', 'Operational visibility for platform administrators.'],
+    ['Keeping privileged actions controlled and auditable.', 'Making administrative workflows understandable.'],
+    ['Product engineering for an internal administration platform.'],
+    ['Internal product interface.'],
+    ['Java', 'Spring Boot', 'Web application'],
+    [{ label: 'rAdmin', href: 'https://test.redmarker.io:11005/rAdmin/' }])
 ]
+
+// Use the original local product artwork when it matches; use tailored concept art for the rest.
+const productArt = {
+  btmt: '/images/products/btmt.jpeg',
+  servicesphere: '/images/products/service-sphere.jpeg'
+}
+for (const item of projects) {
+  if (productArt[item.id]) item.image = productArt[item.id]
+  else {
+    item.concept = true
+    item.image = `/images/products/${item.id}-concept.webp`
+  }
+}
 
 export const projectById = id => projects.find(p => p.id === id)
 

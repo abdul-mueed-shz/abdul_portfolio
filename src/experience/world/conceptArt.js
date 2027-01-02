@@ -100,9 +100,89 @@ function attendanceConcept() {
   return c
 }
 
+const productConcepts = {
+  orderlab: { brand: 'ORDERLAB', title: 'Procurement overview', label: 'SUPPLY NETWORK', metrics: [['OPEN ORDERS', '1,284'], ['SUPPLIERS', '86'], ['FULFILMENT', '98.4%']], rows: ['Purchase orders', 'Supplier activity', 'Warehouse sync'] },
+  oscgrid: { brand: 'GRIDML', title: 'Oscillogram analysis', label: 'POWER GRID · EVENT CLASSIFICATION', metrics: [['RECORDINGS', '50,000+'], ['LABELLED', '480'], ['MODELS', '04']], wave: true },
+  rcbt: { brand: 'rCBT', title: 'Examination operations', label: 'LIVE ASSESSMENT', metrics: [['CANDIDATES', '1,248'], ['IN PROGRESS', '86'], ['SUBMITTED', '1,162']], rows: ['Candidate monitoring', 'Assessment sessions', 'Marking queue'] },
+  rtestgen: { brand: 'rTestGen', title: 'Assessment authoring', label: 'QUESTION BANK', metrics: [['ITEMS', '2,408'], ['LANGUAGES', '05'], ['PAPERS', '32']], rows: ['Learning outcomes', 'Question review', 'Paper assembly'] },
+  radmin: { brand: 'rAdmin', title: 'Access administration', label: 'CONTROL CENTRE', metrics: [['ACTIVE USERS', '1,284'], ['PENDING', '08'], ['ROLES', '16']], rows: ['Access requests', 'Role assignments', 'Audit activity'] },
+  'councily-stackworld': { brand: 'COUNCILY', title: 'Case management', label: 'WORKSPACE OVERVIEW', metrics: [['OPEN CASES', '248'], ['IN REVIEW', '36'], ['TENANTS', '12']], rows: ['Resident services', 'Case activity', 'Team workload'] },
+  'incident-mind': { brand: 'INCIDENT MIND', title: 'Incident intelligence', label: 'POSTMORTEM INDEX', metrics: [['INCIDENTS', '184'], ['TAGS', '42'], ['SEARCH', 'READY']], rows: ['Recent postmortems', 'Service signals', 'Follow-up actions'] },
+  ezbridge: { brand: 'EZBRIDGE', title: 'Campaign workspace', label: 'BRAND COLLABORATION', metrics: [['CAMPAIGNS', '42'], ['CREATORS', '186'], ['IN REVIEW', '09']], rows: ['Campaign activity', 'Creator profiles', 'Payment status'] },
+  'music-metadata-service': { brand: 'MUSIC METADATA', title: 'Catalogue explorer', label: 'MEDIA LIBRARY', metrics: [['RECORDINGS', '8,420'], ['ARTISTS', '1,206'], ['ALBUMS', '938']], rows: ['Recently updated', 'Artist catalogue', 'Metadata quality'] }
+}
+
+/** Polished, explicitly conceptual product artwork for projects without supplied screenshots. */
+function productDashboardConcept(id) {
+  const data = productConcepts[id] || productConcepts.orderlab
+  const [c, g] = canvas(1440, 960)
+  const bg = g.createLinearGradient(0, 0, 1440, 960)
+  bg.addColorStop(0, '#1a211d'); bg.addColorStop(1, palette.espresso)
+  g.fillStyle = bg; g.fillRect(0, 0, 1440, 960)
+  g.fillStyle = 'rgba(255,255,255,0.025)'; g.fillRect(0, 0, 1440, 82)
+  g.font = `500 27px ${FONT_DISPLAY}`; g.fillStyle = palette.ivory; g.fillText(data.brand, 54, 53)
+  g.font = `400 15px ${FONT_MONO}`; g.fillStyle = 'rgba(213,232,220,.62)'; g.fillText('PRODUCT WORKSPACE  /  OVERVIEW', 335, 51)
+  g.fillStyle = palette.gold; g.beginPath(); g.arc(1372, 42, 7, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#171a18'; g.fillRect(0, 82, 220, 878)
+  const nav = ['Overview', 'Workspace', 'Activity', 'Reports', 'Settings']
+  nav.forEach((s, i) => {
+    const y = 154 + i * 62
+    if (i === 0) { g.fillStyle = 'rgba(47,180,99,.13)'; g.fillRect(20, y - 28, 180, 44); g.fillStyle = palette.gold }
+    else g.fillStyle = 'rgba(213,232,220,.56)'
+    g.font = `400 16px ${FONT_DISPLAY}`; g.fillText(s, 48, y)
+    g.fillStyle = i === 0 ? palette.gold : 'rgba(213,232,220,.22)'; g.beginPath(); g.arc(31, y - 5, 3.5, 0, Math.PI * 2); g.fill()
+  })
+  g.fillStyle = 'rgba(213,232,220,.38)'; g.font = `400 13px ${FONT_MONO}`; g.fillText('CONCEPT UI · NOT A PRODUCT SCREENSHOT', 54, 912)
+  g.fillStyle = palette.ivory; g.font = `400 48px ${FONT_SERIF}`; g.fillText(data.title, 270, 160)
+  g.fillStyle = palette.gold; g.font = `400 14px ${FONT_MONO}`; g.fillText(data.label, 272, 198)
+  const cardY = 236, cardW = 350
+  data.metrics.forEach(([label, value], i) => {
+    const x = 270 + i * 372
+    g.fillStyle = 'rgba(255,255,255,.035)'; g.strokeStyle = 'rgba(47,180,99,.2)'; g.lineWidth = 1
+    g.beginPath(); g.roundRect(x, cardY, cardW, 116, 10); g.fill(); g.stroke()
+    g.fillStyle = 'rgba(213,232,220,.6)'; g.font = `400 13px ${FONT_MONO}`; g.fillText(label, x + 20, cardY + 34)
+    g.fillStyle = palette.ivory; g.font = `400 34px ${FONT_DISPLAY}`; g.fillText(value, x + 20, cardY + 82)
+  })
+  // Main visualization panel and a side activity panel.
+  g.fillStyle = 'rgba(255,255,255,.035)'; g.strokeStyle = 'rgba(47,180,99,.18)'
+  g.beginPath(); g.roundRect(270, 386, 740, 410, 10); g.fill(); g.stroke()
+  g.beginPath(); g.roundRect(1034, 386, 356, 410, 10); g.fill(); g.stroke()
+  g.fillStyle = palette.ivory; g.font = `400 24px ${FONT_DISPLAY}`; g.fillText(data.wave ? 'Signal patterns' : 'Recent activity', 300, 432)
+  g.fillStyle = 'rgba(213,232,220,.55)'; g.font = `400 13px ${FONT_MONO}`; g.fillText(data.wave ? 'VOLTAGE · CURRENT · TIME' : 'UPDATED JUST NOW', 300, 460)
+  if (data.wave) {
+    for (let k = 0; k < 5; k++) {
+      const y0 = 524 + k * 48
+      g.strokeStyle = 'rgba(213,232,220,.1)'; g.beginPath(); g.moveTo(300, y0); g.lineTo(980, y0); g.stroke()
+      g.strokeStyle = k % 2 ? palette.amber : palette.gold; g.lineWidth = 2; g.beginPath()
+      for (let x = 0; x <= 670; x += 3) { const y = y0 - Math.sin(x * (0.035 + k * .002) + k) * (8 + k) - (x > 310 && x < 355 ? Math.sin((x - 310) / 45 * Math.PI) * 28 : 0); if (!x) g.moveTo(310 + x, y); else g.lineTo(310 + x, y) }
+      g.stroke()
+    }
+  } else {
+    const rows = data.rows || []
+    rows.forEach((s, i) => {
+      const y = 526 + i * 76
+      g.fillStyle = i % 2 ? 'rgba(255,255,255,.025)' : 'rgba(47,180,99,.055)'; g.beginPath(); g.roundRect(300, y - 25, 680, 54, 6); g.fill()
+      g.fillStyle = palette.ivory; g.font = `400 17px ${FONT_DISPLAY}`; g.fillText(s, 320, y + 6)
+      g.fillStyle = i === 1 ? palette.amber : palette.gold; g.beginPath(); g.arc(944, y + 1, 5, 0, Math.PI * 2); g.fill()
+      g.fillStyle = 'rgba(213,232,220,.35)'; g.fillRect(320, y + 18, 210 + (i * 73) % 260, 3)
+    })
+    g.strokeStyle = 'rgba(47,180,99,.45)'; g.lineWidth = 3; g.beginPath()
+    for (let x = 0; x <= 620; x += 8) { const y = 752 - Math.sin(x * .018) * 22 - Math.sin(x * .047) * 7; if (!x) g.moveTo(320 + x, y); else g.lineTo(320 + x, y) }
+    g.stroke()
+  }
+  g.fillStyle = palette.ivory; g.font = `400 20px ${FONT_DISPLAY}`; g.fillText('Workspace signals', 1060, 432)
+  for (let i = 0; i < 7; i++) {
+    const y = 490 + i * 39
+    g.fillStyle = i % 3 === 0 ? palette.amber : palette.gold; g.beginPath(); g.arc(1068, y - 4, 4, 0, Math.PI * 2); g.fill()
+    g.fillStyle = 'rgba(213,232,220,.62)'; g.fillRect(1084, y - 10, 248 - (i % 3) * 35, 7)
+    g.fillStyle = 'rgba(213,232,220,.22)'; g.fillRect(1084, y + 4, 164, 4)
+  }
+  return c
+}
+
 /** Canvas for a project's conceptual illustration (used by WebGL exhibits and case-study pages). */
 export function drawConcept(id) {
-  return id === 'agent-workspace' ? workspaceConcept() : attendanceConcept()
+  return productConcepts[id] ? productDashboardConcept(id) : id === 'agent-workspace' ? workspaceConcept() : attendanceConcept()
 }
 
 const cache = {}

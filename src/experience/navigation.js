@@ -2,11 +2,11 @@
  * Narrative timing shared by the DOM and the engine. Kept free of three.js so the static fallback and
  * overlays never pull the WebGL bundle.
  */
-export const EXHIBIT_COUNT = 9
+export const EXHIBIT_COUNT = 11
 /** side = +1: exhibit stands right of the visitor (caption goes left); -1: the reverse. */
 export const exhibitSide = i => (i % 2 === 0 ? 1 : -1)
 /** Progress at which the camera rests in front of exhibit i. */
-export const exhibitProgress = i => 0.515 + i * 0.026
+export const exhibitProgress = i => 0.515 + i * 0.021
 
 export const CHAPTERS = [
   { id: 'arrival', label: 'Arrival', index: '01', start: 0.0 },

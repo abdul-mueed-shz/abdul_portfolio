@@ -121,6 +121,7 @@
         </li>
       </ul>
       <p v-if="moreCerts" class="cert-more">Also: {{ moreCerts }}</p>
+      <a class="certs-explore" :href="certificationDirectory.href" target="_blank" rel="noopener noreferrer">{{ certificationDirectory.label }} ↗</a>
     </section>
 
     <!-- 06 Final scene -->
@@ -164,7 +165,7 @@
 
 <script setup>
 import { computed, reactive, watch } from 'vue'
-import { certifications, expertise, experience, profile, projectDirectories, projects, story } from '../../data/profile.js'
+import { certificationDirectory, certifications, expertise, experience, profile, projectDirectories, projects, story } from '../../data/profile.js'
 import { CHAPTERS, exhibitProgress, exhibitSide } from '../../experience/navigation.js'
 import ContactLinks from '../ui/ContactLinks.vue'
 import ClientOffer from '../ui/ClientOffer.vue'
@@ -333,6 +334,8 @@ function finalWordStyle(i) {
 .certs a:hover .cert-name { color: var(--copper); }
 .cert-issuer, .cert-more { color: var(--ink-faint); }
 .cert-more { margin-top: 12px; font-size: 0.76rem; line-height: 1.4; }
+.certs-explore { display: inline-flex; align-items: center; min-height: 34px; margin-top: 12px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ivory); text-decoration: none; font-size: 0.72rem; }
+.certs-explore:hover, .certs-explore:focus-visible { color: var(--espresso); background: var(--gold); border-color: var(--gold); }
 .certs-link { display: none; margin-top: 12px; color: var(--copper); }
 
 /* Final */

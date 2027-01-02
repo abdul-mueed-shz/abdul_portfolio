@@ -101,7 +101,8 @@ export const projects = [
     ['Integrating multiple social networks and payment flows.', 'Keeping the application maintainable through structured logging and clean architecture.'],
     ['Vue.js component library using the Decorator Pattern.', 'Stripe API.', 'Facebook, Instagram and YouTube Graph APIs.'],
     ['Delivered a commercial collaboration platform with reusable UI primitives and structured logging.'],
-    ['Vue.js', 'Stripe', 'Facebook Graph API', 'Instagram Graph API', 'YouTube Graph API']),
+    ['Vue.js', 'Stripe', 'Facebook Graph API', 'Instagram Graph API', 'YouTube Graph API'],
+    [{ label: 'EzBridge website', href: 'https://www.ezbridge.io/' }]),
   project('btmt', 3, 'BTMT', 'Enterprise access management', 'Nakisa', 'Feb 2025 — Oct 2025', 'Full Stack Java Developer',
     'An enterprise platform for access requests, approvals, authorization and notifications.',
     'Access requests required a clear approval path connected to enterprise identity and role data.',
@@ -177,12 +178,18 @@ export const approach = [
 ]
 
 export const certifications = [
-  { name: 'React Advanced', issuer: 'Coursera · Meta', image: '/images/certificates/advanced-react.webp', href: '/images/certificates/advanced-react.webp' },
-  { name: 'Azure Fundamentals', issuer: 'Microsoft', image: '/images/certificates/azure-fundamentals.png', href: '/images/certificates/azure-fundamentals.png' },
-  { name: 'Core Team Member', issuer: 'Google Developer Student Clubs · 2020–2021', image: '/images/certificates/gdsc-core-member.jpeg', href: '/images/certificates/gdsc-core-member.jpeg' },
-  { name: 'Introduction to Java', issuer: 'Coursera · LearnQuest', image: '/images/certificates/java.webp', href: '/images/certificates/java.webp' },
-  { name: 'Introduction to Programming Using Python', issuer: 'Microsoft · 2021', image: '/images/certificates/mta-python.png', href: '/images/certificates/mta-python.png' }
+  { name: 'React Advanced', issuer: 'Coursera · Meta', image: '/images/certificates/advanced-react.webp', href: 'https://coursera.org/share/96a67932b7b57cd7131287028cb5aae1' },
+  { name: 'Azure Fundamentals', issuer: 'Microsoft', image: '/images/certificates/azure-fundamentals.png', href: 'https://www.youracclaim.com/badges/501215c7-b72a-46b9-b14b-7c0cf22dde50?source=linked_in_profile' },
+  { name: 'Core Team Member', issuer: 'Google Developer Student Clubs · 2020–2021', image: '/images/certificates/gdsc-core-member.jpeg', href: 'https://app.omniquotient.com/c/CF1B3079E16E' },
+  { name: 'Introduction to Java', issuer: 'Coursera · LearnQuest', image: '/images/certificates/java.webp', href: 'https://coursera.org/share/841697ae3c736a1d79d13c556959aed2' },
+  { name: 'Initiating and Planning Projects', issuer: 'Coursera', image: '/images/certificates/initiating-and-planning-projects.webp', href: 'https://coursera.org/verify/44D7SAN5X2LG' },
+  { name: 'Introduction to Programming Using Python', issuer: 'Microsoft · 2021', image: '/images/certificates/mta-python.png', href: 'https://www.youracclaim.com/badges/99e03eb7-cbb0-4b83-bad8-25d880517b10?source=linked_in_profile' }
 ]
+
+export const certificationDirectory = {
+  label: 'Explore more certificates',
+  href: 'https://www.linkedin.com/in/-abdulmueed/details/certifications/'
+}
 
 export const offer = {
   title: 'Where I can contribute',

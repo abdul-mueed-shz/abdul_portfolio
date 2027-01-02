@@ -34,6 +34,7 @@
         <span class="g-issuer">{{ c.issuer }}</span>
       </li>
     </ul>
+    <a class="g-certs-more" :href="certificationDirectory.href" target="_blank" rel="noopener noreferrer">{{ certificationDirectory.label }} ↗</a>
     <div class="g-actions">
       <a class="btn-gold" :href="profile.links.resume" target="_blank" rel="noopener noreferrer" @click="trackContact('resume')">
         View resume <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
@@ -45,7 +46,7 @@
 </template>
 
 <script setup>
-import { approach, atAGlance, certifications, profile } from '../../data/profile.js'
+import { approach, atAGlance, certificationDirectory, certifications, profile } from '../../data/profile.js'
 import { trackContact } from '../../utils/tracking.js'
 
 defineProps({ uid: { type: String, default: 'glance' } })
@@ -74,6 +75,8 @@ defineProps({ uid: { type: String, default: 'glance' } })
 .g-certs a:hover, .g-certs a:focus-visible { color: var(--gold); }
 .g-certs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; object-position: center; padding: 4px; background: #f1f3f2; border-radius: 10px; border: 1px solid var(--line); margin-bottom: 8px; }
 .g-issuer { display: block; color: var(--ink-faint); }
+.g-certs-more { justify-self: start; display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; color: var(--ivory); text-decoration: none; }
+.g-certs-more:hover, .g-certs-more:focus-visible { color: var(--espresso); background: var(--gold); border-color: var(--gold); }
 .g-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
 @media (max-width: 560px) { .g-facts, .g-steps { grid-template-columns: 1fr; } .g-certs { gap: 18px 14px; } }
 </style>

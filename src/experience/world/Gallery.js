@@ -46,7 +46,8 @@ export class Gallery {
       g.add(label)
 
       const sig = signatureObject(project.id, mats)
-      sig.position.set(layout.side > 0 ? 0.55 : -0.55, -2.6 + 0.95, 0.1)
+      // Keep the decorative signature beside the screen so it cannot cover its image.
+      sig.position.set(layout.side * 2.85, -0.2, 0.1)
       sig.userData.projectId = project.id
       g.add(sig)
 

@@ -60,6 +60,11 @@
       </article>
     </div>
 
+    <nav class="project-explore glass" :style="fade(0.49, 0.505, 0.725, 0.745)" :inert="vis(0.49, 0.505, 0.725, 0.745) ? null : true" aria-label="Explore more projects">
+      <span class="mono">Explore more</span>
+      <a v-for="directory in projectDirectories" :key="directory.href" class="mono ink-link" :href="directory.href" target="_blank" rel="noopener noreferrer">{{ directory.label }} ↗</a>
+    </nav>
+
     <nav class="rail" :style="fade(0.49, 0.505, 0.745, 0.76)" :inert="vis(0.49, 0.505, 0.745, 0.76) ? null : true" aria-label="Exhibits">
       <button
         v-for="(proj, i) in projects"
@@ -110,12 +115,12 @@
         <li v-for="c in shownCerts" :key="c.name">
           <a :href="c.href" target="_blank" rel="noopener noreferrer">
             <img :src="c.image" alt="" width="720" height="480" loading="lazy" decoding="async" />
-            <span class="cert-name">{{ c.name }} ↗<span class="sr-only"> (verify certificate, opens in a new tab)</span></span>
+            <span class="cert-name">{{ c.name }} ↗<span class="sr-only"> (opens certificate image in a new tab)</span></span>
             <span class="cert-issuer">{{ c.issuer }}</span>
           </a>
         </li>
       </ul>
-      <p class="cert-more">Also: {{ moreCerts }}</p>
+      <p v-if="moreCerts" class="cert-more">Also: {{ moreCerts }}</p>
     </section>
 
     <!-- 06 Final scene -->
@@ -159,7 +164,7 @@
 
 <script setup>
 import { computed, reactive, watch } from 'vue'
-import { certifications, expertise, experience, profile, projects, story } from '../../data/profile.js'
+import { certifications, expertise, experience, profile, projectDirectories, projects, story } from '../../data/profile.js'
 import { CHAPTERS, exhibitProgress, exhibitSide } from '../../experience/navigation.js'
 import ContactLinks from '../ui/ContactLinks.vue'
 import ClientOffer from '../ui/ClientOffer.vue'
@@ -281,6 +286,11 @@ function finalWordStyle(i) {
 .c-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin-top: 26px; }
 .c-live { color: var(--ink-soft); }
 
+.project-explore { position: absolute; left: 0; right: 0; bottom: 76px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); margin-inline: auto; padding: 10px 18px; border: 1px solid var(--line); }
+.project-explore > span { color: var(--ink-faint); }
+.project-explore a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ivory); text-decoration: none; transition: background .25s, color .25s, border-color .25s; }
+.project-explore a:hover, .project-explore a:focus-visible { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
+
 .rail { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
 .rail button { background: none; border: 0; cursor: pointer; padding: 10px 8px; min-width: 44px; min-height: 44px; color: var(--ink-faint); display: grid; place-items: center; }
 .rail button span { padding-bottom: 6px; border-bottom: 1px solid transparent; transition: color 0.3s, border-color 0.3s; }
@@ -316,9 +326,9 @@ function finalWordStyle(i) {
 
 .certs { position: absolute; right: var(--gutter); bottom: clamp(72px, 12vh, 130px); width: min(390px, 28vw); padding: clamp(16px, 1.5vw, 24px); color: var(--ivory); }
 .certs-title { color: var(--copper); font-weight: 400; margin-bottom: 12px; }
-.certs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; }
+.certs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .certs a { display: grid; gap: 1px; text-decoration: none; color: inherit; font-size: 0.8rem; line-height: 1.3; }
-.certs img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: top; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 5px; transition: transform 0.5s var(--ease-out); }
+.certs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; object-position: center; padding: 3px; background: #f1f3f2; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 5px; transition: transform 0.5s var(--ease-out); }
 .certs a:hover img, .certs a:focus-visible img { transform: translateY(-3px); }
 .certs a:hover .cert-name { color: var(--copper); }
 .cert-issuer, .cert-more { color: var(--ink-faint); }
@@ -363,7 +373,8 @@ function finalWordStyle(i) {
 .mobile .k1 { text-align: left; top: auto; bottom: 34vh; }
 .mobile .k0 { top: 18vh; }
 .mobile .k2 { bottom: 14vh; }
-.mobile .caption { top: auto; bottom: 74px; margin-top: 0; left: 12px; right: 12px; width: auto; padding: 20px; }
+.mobile .caption { top: auto; bottom: clamp(132px, 18vh, 170px); margin-top: 0; left: 12px; right: 12px; width: auto; padding: 20px; }
+.mobile .project-explore { left: 12px; right: 12px; bottom: 36px; width: auto; max-width: none; padding: 8px 12px; gap: 6px 12px; }
 .mobile .c-title { font-size: clamp(1.9rem, 8.4vw, 2.8rem); }
 .mobile .c-text { display: none; }
 .mobile .c-actions { margin-top: 16px; }
@@ -432,6 +443,7 @@ function finalWordStyle(i) {
   .final-plate { padding: 6px 18px 0; }
   .c-text { display: none; }
   .rail { display: none; }
+  .project-explore { bottom: 12px; }
   .engineer .timeline { display: none; }
   .person .portrait, .certs { display: none; }
   .person { grid-template-columns: minmax(0, 60ch); bottom: 44px; padding: 14px 20px; }

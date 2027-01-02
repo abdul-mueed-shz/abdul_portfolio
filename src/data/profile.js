@@ -74,7 +74,16 @@ const project = (id, index, title, kicker, org, period, role, overview, problem,
 })
 
 export const projects = [
-  project('orderlab', 0, 'OrderLab', 'B2B order platform', 'Redmath', 'Aug 2022 — Feb 2025', 'System Analyst & Backend Lead',
+  project('siemens-omterra', 0, 'Pacts Formation Engine', 'Serverless event-driven platform', 'Siemens Energy / Omterra · Erlangen, Germany', 'Mar 2026 — Present', 'Backend Software Engineer',
+    'A Kotlin-based formation engine coordinating cloud-native workflows and updates across distributed ledgers.',
+    'The service needed maintainable domain logic, reliable asynchronous message delivery and predictable serverless execution.',
+    'Refined the Pacts Formation engine with functional Kotlin patterns, strict aggregate boundaries and cloud-native orchestration.',
+    ['Functional Kotlin patterns reduced boilerplate by 25%.', 'Cloud triggers and managed queues coordinate asynchronous messages with zero message loss.', 'Strict aggregate roots improved write-heavy operation speed by 30%.', 'Provisioned Concurrency keeps critical serverless logic below one-second cold starts.'],
+    ['Maintaining transactional integrity across distributed ledgers.', 'Improving write throughput without weakening aggregate boundaries.', 'Keeping serverless cold starts predictable for critical workflows.'],
+    ['Kotlin functional programming patterns.', 'Cloud-native triggers and managed queues.', 'Strict Aggregate Roots.', 'Serverless execution with Provisioned Concurrency.'],
+    ['25% less boilerplate code.', '30% faster write-heavy operations.', 'Zero message loss across asynchronous flows.', 'Sub-second cold starts for critical business logic.'],
+    ['Kotlin', 'Functional Programming', 'Managed Queues', 'Cloud-Native Triggers', 'Serverless', 'Provisioned Concurrency']),
+  project('orderlab', 1, 'OrderLab', 'B2B order platform', 'Redmath', 'Aug 2022 — Feb 2025', 'System Analyst & Backend Lead',
     'A B2B order-processing platform synchronizing data across multiple warehouses.',
     'Orders and inventory needed to stay consistent across distributed services and warehouse operations.',
     'Led backend development across 22 microservices, authored and maintained 100–120+ REST APIs, and conducted code reviews.',
@@ -84,7 +93,16 @@ export const projects = [
     ['Managed and directed 22 microservices.', 'Built more than 100 REST APIs for the platform.'],
     ['Spring Boot', 'Kafka', 'Apache Ignite', 'MySQL', 'Hibernate', 'Flyway', 'Liquibase', 'Vue.js'],
     [{ label: 'OrderLab website', href: 'https://orderlab.com/' }]),
-  project('btmt', 1, 'BTMT', 'Enterprise access management', 'Nakisa', 'Feb 2025 — Oct 2025', 'Full Stack Java Developer',
+  project('ezbridge', 2, 'EzBridge', 'Influencer-brand collaboration', 'EzBridge', 'Jun 2021 — Aug 2022', 'Software Engineer · Remote',
+    'A platform connecting brands and influencers through campaign workflows, chat and payment features.',
+    'Campaign collaboration required a shared place for communication, social profiles and secure payouts.',
+    'Built campaign and chat features, authentication, Stripe escrow flows, social API integrations and reusable Vue.js components.',
+    ['Campaign workflows and chat.', 'Stripe escrow payment flows.', 'Social portfolio imports and analytics.'],
+    ['Integrating multiple social networks and payment flows.', 'Keeping the application maintainable through structured logging and clean architecture.'],
+    ['Vue.js component library using the Decorator Pattern.', 'Stripe API.', 'Facebook, Instagram and YouTube Graph APIs.'],
+    ['Delivered a commercial collaboration platform with reusable UI primitives and structured logging.'],
+    ['Vue.js', 'Stripe', 'Facebook Graph API', 'Instagram Graph API', 'YouTube Graph API']),
+  project('btmt', 3, 'BTMT', 'Enterprise access management', 'Nakisa', 'Feb 2025 — Oct 2025', 'Full Stack Java Developer',
     'An enterprise platform for access requests, approvals, authorization and notifications.',
     'Access requests required a clear approval path connected to enterprise identity and role data.',
     'Built the Microsoft Graph approval workflow, RBAC and localization layers, notification services, and Kafka-based asynchronous processing.',
@@ -93,7 +111,7 @@ export const projects = [
     ['Spring Boot and Spring Cloud with Hexagonal Architecture.', 'Apache Kafka asynchronous processing.', 'Vue.js and Quasar components following Atomic Design.'],
     ['Reduced API response time from 2 minutes to 30 seconds.', 'Delivered more than 100 reusable Vue.js and Quasar components.'],
     ['Java', 'Spring Boot', 'Spring Cloud', 'Kafka', 'Microsoft Graph API', 'Vue.js', 'Quasar']),
-  project('oscgrid', 2, 'GridML · Power Grid Oscillograms', 'Graduate research · OscGrid', 'FAU Pattern Recognition Lab', 'Oct 2026 — Mar 2027', 'Research project · 10 ECTS',
+  project('oscgrid', 4, 'OscGrid', 'Machine learning · Power grid oscillograms', 'FAU Pattern Recognition Lab', 'Oct 2026 — Mar 2027', 'Research project · 10 ECTS',
     'A machine-learning study on classifying real-world power-grid oscillograms.',
     'Grid monitoring needs to distinguish benign switching events from emergency short circuits while limiting false alarms.',
     'Conducting the research end to end: preparing data, modeling classifiers directly on oscillogram signals and evaluating results.',
@@ -103,7 +121,7 @@ export const projects = [
     ['Research is underway as an FAU machine-learning project.'],
     ['Python', 'NumPy', 'SciPy', 'Pandas', 'Scikit-Learn'],
     [{ label: 'GridML research project', href: 'https://lme.tf.fau.de/thesis/machine-learning-on-real-world-power-grid-oscillograms/' }]),
-  project('rcbt', 3, 'rCBT', 'Online examination platform', 'Redmath', 'Aug 2022 — Feb 2025', 'Full-stack developer',
+  project('rcbt', 5, 'rCBT', 'Online examination platform', 'Redmath', 'Aug 2022 — Feb 2025', 'Full-stack developer',
     'A remote and on-premises examination platform with AI-assisted invigilation and smart marking.',
     'Online assessments need dependable exam workflows, monitoring and timely evaluation.',
     'Built frontend modules, backend APIs and event-driven integration with the AI microservice.',
@@ -112,87 +130,23 @@ export const projects = [
     ['Vue.js frontend with 80+ reusable components.', 'Django REST Framework with 40 REST APIs.', 'MySQL, Kafka and a FastAPI AI microservice.'],
     ['Delivered 80+ UI components and 40 REST APIs.'],
     ['Vue.js', 'Django REST Framework', 'MySQL', 'Kafka', 'FastAPI'],
-    [{ label: 'rCBT website', href: 'https://redmarker.io/rcbt' }]),
-  project('servicesphere', 4, 'ServiceSphere', 'Event-driven microservices', 'Open-source project', 'Personal project', 'Architect and developer',
-    'A microservices ecosystem demonstrating distributed event-driven communication and service orchestration.',
-    'Service boundaries and event flows are easier to reason about when represented in a concrete, reusable system.',
-    'Designed and developed the core architecture, event streams and microservice boundaries.',
-    ['Distributed service communication.', 'Event streams and service orchestration.', 'Containerized local development.'],
-    ['Keeping service responsibilities clear.', 'Making asynchronous interactions observable and reproducible.'],
-    ['Java and Spring Boot services.', 'Spring Cloud Stream and Apache Kafka.', 'Docker-based development.'],
-    ['Reusable reference architecture for event-driven JVM services.'],
-    ['Java', 'Spring Boot', 'Spring Cloud Stream', 'Apache Kafka', 'Docker'],
-    [{ label: 'GitHub profile', href: 'https://github.com/abdul-mueed-shz' }]),
-  project('councily-stackworld', 5, 'councily / StackWorld', 'Multi-tenant council SaaS', 'Personal project', 'Personal project', 'Full-stack developer',
-    'A multi-tenant council case-management SaaS application for workflows and records.',
-    'Council teams need structured case workflows with tenant isolation and repeatable infrastructure.',
-    'Built full-stack application features, authentication integration and infrastructure-as-code definitions.',
-    ['Tenant-aware case workflows and records.', 'Authentication integration.', 'Reproducible cloud provisioning.'],
-    ['Maintaining tenant isolation across product layers.', 'Keeping application and infrastructure configuration aligned.'],
-    ['Next.js and Spring Boot.', 'Clerk authentication.', 'Azure, Terraform and Terragrunt.'],
-    ['Established an end-to-end multi-tenant SaaS baseline.'],
-    ['Next.js', 'Spring Boot', 'Clerk', 'Azure', 'Terraform', 'Terragrunt']),
-  project('incident-mind', 6, 'Incident Mind', 'Postmortem indexing tool', 'Personal project', 'Personal project', 'Architect and developer',
-    'A parser and indexing pipeline for Markdown postmortem documents with YAML frontmatter.',
-    'Incident notes are useful only when their information can be validated and retrieved consistently.',
-    'Architected and implemented document parsing, validation and indexing.',
-    ['Parse Markdown and YAML frontmatter.', 'Validate document structure against schemas.', 'Index structured postmortem records for retrieval.'],
-    ['Handling malformed or incomplete source documents.', 'Turning flexible Markdown into dependable structured data.'],
-    ['Python parsing and indexing pipeline.', 'Pydantic schema validation.', 'Markdown and YAML processing.'],
-    ['Turns unstructured postmortem notes into queryable, schema-validated records.'],
-    ['Python', 'Pydantic', 'Markdown', 'YAML']),
-  project('ezbridge', 7, 'EzBridge', 'Influencer-brand collaboration', 'EzBridge', 'Jun 2021 — Aug 2022', 'Software Engineer · Remote',
-    'A platform connecting brands and influencers through campaign workflows, chat and payment features.',
-    'Campaign collaboration required a shared place for communication, social profiles and secure payouts.',
-    'Built campaign and chat features, authentication, Stripe escrow flows, social API integrations and reusable Vue.js components.',
-    ['Campaign workflows and chat.', 'Stripe escrow payment flows.', 'Social portfolio imports and analytics.'],
-    ['Integrating multiple social networks and payment flows.', 'Keeping the application maintainable through structured logging and clean architecture.'],
-    ['Vue.js component library using the Decorator Pattern.', 'Stripe API.', 'Facebook, Instagram and YouTube Graph APIs.'],
-    ['Delivered a commercial collaboration platform with reusable UI primitives and structured logging.'],
-    ['Vue.js', 'Stripe', 'Facebook Graph API', 'Instagram Graph API', 'YouTube Graph API']),
-  project('music-metadata-service', 8, 'Music Metadata Service', 'Full-stack technical project', 'ICE Services · take-home project', 'Technical evaluation', 'Backend and frontend developer',
-    'A full-stack service for managing and browsing music metadata.',
-    'The evaluation called for a cohesive service and user interface for music metadata.',
-    'Built both the backend API layer and frontend client.',
-    ['Browse and manage music metadata.', 'Connect a Vue client to a Spring Boot API.'],
-    ['Delivering a complete backend and frontend within a technical evaluation.'],
-    ['Spring Boot API.', 'Vue 3 and Quasar interface with TypeScript.'],
-    ['Completed as an end-to-end technical evaluation deliverable.'],
-    ['Spring Boot', 'Vue 3', 'Quasar', 'TypeScript']),
-  project('rtestgen', 9, 'rTestGen', 'Multilingual assessment authoring', 'RedMarker Systems', 'Aug 2022 — Feb 2025', 'Software engineering contributor',
-    'A multilingual question-bank and assessment-authoring platform for building structured examination papers.',
-    'Assessment teams need to create, review and reuse questions while keeping papers aligned with learning outcomes.',
-    'Contributed to product engineering for question-bank and assessment workflows.',
-    ['Multilingual question authoring.', 'Question banks organized by subject, topic and learning outcome.', 'Reusable paper assembly and randomized variants.'],
-    ['Supporting consistent assessment structure across reusable items.', 'Keeping authoring and review workflows clear for examination teams.'],
-    ['Product engineering across assessment workflows and platform services.'],
-    ['Public product overview available from RedMarker Systems.'],
-    ['Assessment workflows', 'Question banks', 'Multilingual authoring'],
-    [{ label: 'rTestGen website', href: 'https://redmarker.io/rtestgen' }]),
-  project('radmin', 10, 'rAdmin', 'Administration platform', 'RedMarker Systems', 'Aug 2022 — Feb 2025', 'Software engineering contributor',
-    'An administration interface for managing platform operations and access workflows.',
-    'Operational teams need a centralized way to manage users, permissions and administrative tasks.',
-    'Contributed to product engineering for administrative workflows.',
-    ['Centralized administration workflows.', 'Role and access management.', 'Operational visibility for platform administrators.'],
-    ['Keeping privileged actions controlled and auditable.', 'Making administrative workflows understandable.'],
-    ['Product engineering for an internal administration platform.'],
-    ['Internal product interface.'],
-    ['Java', 'Spring Boot', 'Web application'],
-    [{ label: 'rAdmin', href: 'https://test.redmarker.io:11005/rAdmin/' }])
+    [{ label: 'rCBT website', href: 'https://redmarker.io/rcbt' }])
 ]
 
-// Use the original local product artwork when it matches; use tailored concept art for the rest.
-const productArt = {
-  btmt: '/images/products/btmt.jpeg',
-  servicesphere: '/images/products/service-sphere.jpeg'
+const projectArt = {
+  'siemens-omterra': '/images/products/siemens-energy-omterra.webp',
+  orderlab: '/images/products/orderlab.webp',
+  ezbridge: '/images/products/ezbridge.webp',
+  btmt: '/images/products/btmt-display.webp',
+  oscgrid: '/images/products/oscgrid-display.webp',
+  rcbt: '/images/products/rcbt-display.webp'
 }
-for (const item of projects) {
-  if (productArt[item.id]) item.image = productArt[item.id]
-  else {
-    item.concept = true
-    item.image = `/images/products/${item.id}-concept.webp`
-  }
-}
+for (const item of projects) item.image = projectArt[item.id]
+
+export const projectDirectories = [
+  { label: 'LinkedIn projects', href: 'https://www.linkedin.com/in/-abdulmueed/details/projects/' },
+  { label: 'GitHub repositories', href: 'https://github.com/abdul-mueed-shz?tab=repositories' }
+]
 
 export const projectById = id => projects.find(p => p.id === id)
 
@@ -223,9 +177,11 @@ export const approach = [
 ]
 
 export const certifications = [
-  { name: 'React Advanced', issuer: 'Coursera' },
-  { name: 'Introduction to Java', issuer: 'Coursera' },
-  { name: 'MTA: Introduction to Programming Using Python', issuer: 'Microsoft, 2021' }
+  { name: 'React Advanced', issuer: 'Coursera · Meta', image: '/images/certificates/advanced-react.webp', href: '/images/certificates/advanced-react.webp' },
+  { name: 'Azure Fundamentals', issuer: 'Microsoft', image: '/images/certificates/azure-fundamentals.png', href: '/images/certificates/azure-fundamentals.png' },
+  { name: 'Core Team Member', issuer: 'Google Developer Student Clubs · 2020–2021', image: '/images/certificates/gdsc-core-member.jpeg', href: '/images/certificates/gdsc-core-member.jpeg' },
+  { name: 'Introduction to Java', issuer: 'Coursera · LearnQuest', image: '/images/certificates/java.webp', href: '/images/certificates/java.webp' },
+  { name: 'Introduction to Programming Using Python', issuer: 'Microsoft · 2021', image: '/images/certificates/mta-python.png', href: '/images/certificates/mta-python.png' }
 ]
 
 export const offer = {

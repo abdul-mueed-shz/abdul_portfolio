@@ -88,7 +88,7 @@ export class Gallery {
     for (let i = 0; i < this.exhibits.length; i++) {
       const ex = this.exhibits[i]
       // Distance culling: beyond ~46 m the fog has fully absorbed an exhibit.
-      // Hidden at the arrival, where the first screen would show as a dark box behind the sculpture
+      // Hidden at the arrival, where the first screen would show as a dark box behind the sculpture.
       const visible = progress > 0.3 && (!camera || camera.position.distanceTo(ex.layout.position) < 46)
       ex.group.visible = visible
       if (!visible) continue

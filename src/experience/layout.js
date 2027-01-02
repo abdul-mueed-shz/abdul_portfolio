@@ -11,11 +11,15 @@ export const ATRIUM = new Vector3(-3, 0, -100)
 
 export const EXHIBIT_Y = 2.6
 export const EXHIBIT_SIZE = { w: 4.5, h: 3.0 }
+// Keep the original 10 m spacing between exhibits. With the shorter project list,
+// the gallery now ends before the engineer chapter's camera path.
+const EXHIBIT_SPAN = 50
 
 /** Portfolio exhibits alternate sides of the hall. side = +1 means right of the visitor (x > 0). */
 export const EXHIBITS = Array.from({ length: EXHIBIT_COUNT }, (_, i) => {
   const side = exhibitSide(i)
-  return { side, position: new Vector3(side * 5.6, EXHIBIT_Y, -24 - i * 10) }
+  const depth = i * (EXHIBIT_SPAN / (EXHIBIT_COUNT - 1))
+  return { side, position: new Vector3(side * 5.6, EXHIBIT_Y, -24 - depth) }
 })
 
 export { exhibitProgress, CHAPTERS, NAV_TARGETS, chapterAt } from './navigation.js'

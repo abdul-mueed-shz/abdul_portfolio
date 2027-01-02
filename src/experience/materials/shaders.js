@@ -276,7 +276,8 @@ export function exhibitImageMaterial(map) {
         vec3 col = vec3(texture2D(map, uv + vec2(ca,0.)).r, texture2D(map, uv).g, texture2D(map, uv - vec2(ca,0.)).b);
         float lum = dot(col, vec3(.299,.587,.114));
         col = mix(vec3(lum) * vec3(1.0,.9,.76), col, 0.35 + 0.65 * uFocus);
-        col *= 0.55 + 0.45 * uFocus;
+        // Keep captured product screens subdued in the gallery, even when focused.
+        col *= (0.55 + 0.45 * uFocus) * 0.72;
         if (uReveal < 0.999) {
           vec2 q = (vUv - uDrop) * vec2(1.5, 1.);
           float ink = length(q) * .72 + fbm(vUv * vec2(6., 4.) + uSeed) * .62 + fbm(vUv * 22. + uSeed) * .07;

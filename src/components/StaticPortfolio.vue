@@ -27,7 +27,7 @@
         <li v-for="(p, i) in projects" :key="p.id" :style="{ '--project-accent': p.accent }">
           <div class="s-item">
             <a :href="`#/work/${p.id}`" class="s-media" :aria-label="`Read the ${p.title} case study`">
-              <InkImage :src="p.concept ? conceptDataURL(p.id) : p.image" :alt="p.concept ? `Conceptual illustration for ${p.title}` : `${p.title} — public home page`" width="1440" height="960" :seed="i * 2.3" decoding="async" />
+              <InkImage :src="p.concept ? conceptDataURL(p.id) : p.image" :alt="`${p.title} — project display image`" width="1440" height="960" :seed="i * 2.3" decoding="async" />
             </a>
             <span class="mono s-idx">{{ p.index }} — {{ p.kicker }}</span>
             <span class="display s-title">
@@ -39,6 +39,10 @@
           </div>
         </li>
       </ol>
+      <nav class="s-explore" aria-label="Explore more projects">
+        <span class="mono s-explore-label">Explore more</span>
+        <a v-for="directory in projectDirectories" :key="directory.href" :href="directory.href" target="_blank" rel="noopener noreferrer">{{ directory.label }} ↗</a>
+      </nav>
     </section>
 
     <section id="experience" class="s-section s-two" aria-labelledby="s-eng">
@@ -80,7 +84,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { expertise, experience, profile, projects, story } from '../data/profile.js'
+import { expertise, experience, profile, projectDirectories, projects, story } from '../data/profile.js'
 import { conceptDataURL } from '../experience/world/conceptArt.js'
 import ContactLinks from './ui/ContactLinks.vue'
 import AtAGlance from './ui/AtAGlance.vue'
@@ -124,6 +128,10 @@ const stillSrc = "/images/fold-still.webp"
 .s-title a:hover, .s-title a:focus-visible { text-decoration-color: var(--project-accent); }
 .s-role-line { color: var(--ink-soft); }
 .s-open { color: var(--project-accent); }
+.s-explore { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: clamp(32px, 5vw, 64px); padding-top: 22px; border-top: 1px solid var(--line); }
+.s-explore-label { color: var(--ink-faint); margin-right: 4px; }
+.s-explore a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ivory); text-decoration: none; transition: background .25s, color .25s, border-color .25s; }
+.s-explore a:hover, .s-explore a:focus-visible { background: var(--gold); border-color: var(--gold); color: var(--espresso); }
 .s-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 110px); align-items: start; }
 .s-big { font-size: var(--step-3); font-weight: 250; margin-bottom: 22px; }
 .s-big .serif-italic { color: var(--gold); font-stretch: normal; }

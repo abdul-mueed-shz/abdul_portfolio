@@ -161,7 +161,7 @@ export const atAGlance = {
     { label: 'Cloud', value: 'AWS, Kubernetes, Terraform, Terragrunt' },
     { label: 'Based in', value: 'Erlangen, Germany' },
     { label: 'Looking for', value: 'High-impact engineering leadership roles in Germany' },
-    { label: 'Languages', value: 'English (C1/C2), Urdu (native)' }
+    { label: 'Languages', value: 'English (C1/C2), Urdu (native), German (A1)' }
   ],
   highlights: [
     'Led backend work across 22 microservices and 100–120+ REST APIs for a B2B platform.',

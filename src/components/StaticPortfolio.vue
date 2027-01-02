@@ -66,7 +66,7 @@
       <figure class="s-portrait"><img :src="profile.portrait" :alt="`Portrait of ${profile.name}`" width="810" height="1080" loading="lazy" /></figure>
       <div>
         <h2 id="s-about" class="mono s-h">05 — The Person</h2>
-        <p class="display s-big">Product founder, <span class="serif-italic">enterprise engineer.</span></p>
+        <p class="display s-big">AI/ML/<span class="serif-italic">Enterprise Engineer</span></p>
         <p v-for="(line, i) in story" :key="i" class="s-soft">{{ line }}</p>
       </div>
     </section>
